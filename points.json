@@ -1,0 +1,373 @@
+{
+ "checked": "2026-12-17",
+ "sites": [
+  {
+   "id": "colorectal",
+   "name": "Colorectal",
+   "live": true
+  },
+  {
+   "id": "breast",
+   "name": "Breast",
+   "live": false
+  },
+  {
+   "id": "lung",
+   "name": "Lung",
+   "live": false
+  },
+  {
+   "id": "upper-gi",
+   "name": "Oesophagus and stomach",
+   "live": false
+  },
+  {
+   "id": "hcc-pancreas",
+   "name": "Liver, biliary and pancreas",
+   "live": false
+  },
+  {
+   "id": "head-neck",
+   "name": "Head and neck",
+   "live": false
+  },
+  {
+   "id": "gu",
+   "name": "Prostate, kidney and bladder",
+   "live": false
+  },
+  {
+   "id": "gyn",
+   "name": "Ovary, cervix and endometrium",
+   "live": false
+  },
+  {
+   "id": "lymphoma",
+   "name": "Lymphoma and myeloma",
+   "live": false
+  }
+ ],
+ "days": {
+  "colorectal": [
+   {
+    "theme": "Epidemiology and screening",
+    "q": "crc-q1",
+    "f": [
+     "crc-f1",
+     "crc-f2"
+    ]
+   },
+   {
+    "theme": "Workup and staging",
+    "q": "crc-q2",
+    "f": [
+     "crc-f3",
+     "crc-f4"
+    ]
+   },
+   {
+    "theme": "Biomarkers and first-line mCRC",
+    "q": "crc-q3",
+    "f": [
+     "crc-f5",
+     "crc-f6"
+    ],
+    "alt": "crc-x1"
+   },
+   {
+    "theme": "Adjuvant therapy for colon cancer",
+    "q": "crc-q4",
+    "f": [
+     "crc-f7",
+     "crc-f8"
+    ]
+   },
+   {
+    "theme": "Locally advanced rectal cancer",
+    "q": "crc-q5",
+    "f": [
+     "crc-f9",
+     "crc-f10"
+    ],
+    "alt": "crc-x2"
+   },
+   {
+    "theme": "Later lines and BRAF V600E",
+    "q": "crc-q6",
+    "f": [
+     "crc-f11",
+     "crc-f12"
+    ]
+   },
+   {
+    "theme": "Follow-up and survivorship",
+    "q": "crc-q7",
+    "f": [
+     "crc-f13",
+     "crc-f14"
+    ]
+   }
+  ]
+ },
+ "points": [
+  {
+   "id": "crc-q1",
+   "site": "colorectal",
+   "kind": "quiz",
+   "domain": "Epi",
+   "level": "Guideline",
+   "title": "USPSTF: at what age should average-risk adults start colorectal cancer screening?",
+   "answer": "Age 45. Grade B for ages 45 to 49, grade A for 50 to 75, and grade C (selective) for 76 to 85.",
+   "source": "USPSTF recommendation, May 2021",
+   "url": "https://www.uspreventiveservicestaskforce.org/uspstf/recommendation/colorectal-cancer-screening"
+  },
+  {
+   "id": "crc-f1",
+   "site": "colorectal",
+   "kind": "fact",
+   "domain": "Epi",
+   "level": "Registry",
+   "title": "About 1.93 million new colorectal cancers and 0.9 million deaths worldwide in 2022",
+   "detail": "Colorectal cancer is the second leading cause of cancer death. If 2022 rates hold, new cases reach about 2.36 million by 2050, a 22.5% rise.",
+   "source": "BMC Cancer 2025 · Wu (GLOBOCAN 2022)",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12619147/"
+  },
+  {
+   "id": "crc-f2",
+   "site": "colorectal",
+   "kind": "fact",
+   "domain": "Epi",
+   "level": "Registry",
+   "title": "Early-onset CRC: people under 55 now make up 1 in 5 US cases",
+   "detail": "Their share rose from 11% in 1995 to 20% in 2019. Diagnoses at an advanced stage rose from 52% in the mid-2000s to 60% in 2019.",
+   "source": "Siegel et al. · CA Cancer J Clin 2023;73:233",
+   "url": "https://acsjournals.onlinelibrary.wiley.com/doi/10.3322/caac.21772"
+  },
+  {
+   "id": "crc-q2",
+   "site": "colorectal",
+   "kind": "quiz",
+   "domain": "Workup",
+   "level": "Guideline",
+   "title": "Resected colon cancer: what is the minimum number of lymph nodes that should be examined?",
+   "answer": "At least 12 lymph nodes, when feasible.",
+   "source": "Ann Oncol 2020 · Argilés (ESMO localised colon)",
+   "url": "https://doi.org/10.1016/j.annonc.2020.06.022"
+  },
+  {
+   "id": "crc-f3",
+   "site": "colorectal",
+   "kind": "fact",
+   "domain": "Workup",
+   "level": "Guideline",
+   "title": "Stage II colon: MSI/MMR status drives the adjuvant decision",
+   "detail": "ESMO calls MSI/MMR the only validated molecular marker for adjuvant decision-making and advises testing in stage II [IV, A]. In stage III it is used to detect Lynch syndrome.",
+   "source": "Ann Oncol 2020 · Argilés (ESMO localised colon)",
+   "url": "https://doi.org/10.1016/j.annonc.2020.06.022"
+  },
+  {
+   "id": "crc-f4",
+   "site": "colorectal",
+   "kind": "fact",
+   "domain": "Workup",
+   "level": "Guideline",
+   "title": "Rectal cancer: MRI is the preferred local staging test",
+   "detail": "ESMO prefers MRI for cT and cN staging, with ERUS or CT as alternatives, and uses it to sub-classify T3 depth. A circumferential resection margin under 1 mm counts as involved.",
+   "source": "ESMO rectal cancer guideline slide set · Glynne-Jones",
+   "url": "https://www.esmo.org/content/download/178876/3265837/1/Clinical-Practice-Guidelines-Slideset-Rectal-Cancer.pdf"
+  },
+  {
+   "id": "crc-q3",
+   "site": "colorectal",
+   "kind": "quiz",
+   "domain": "Tx",
+   "level": "Ph III",
+   "title": "KEYNOTE-177, dMMR/MSI-H mCRC first line: median PFS with pembrolizumab vs chemotherapy?",
+   "answer": "16.5 vs 8.2 months (HR 0.59). Median OS: not reached vs 36.7 months (HR 0.74), not significant, with about 60% crossover. Grade 3+ treatment-related AEs 22% vs 66%.",
+   "source": "Lancet Oncol 2022 · Diaz (final analysis)",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9533375/"
+  },
+  {
+   "id": "crc-f5",
+   "site": "colorectal",
+   "kind": "fact",
+   "domain": "Workup",
+   "level": "Consensus",
+   "title": "Metastatic CRC: test RAS, BRAF, MSI and HER2 at diagnosis",
+   "detail": "RAS guides anti-EGFR use. BRAF gives prognosis and shapes treatment. MSI identifies anti-PD-1 candidates. HER2 is a predictive factor before first-line anti-EGFR therapy.",
+   "source": "Cancers 2023 · Bonilla (Ibero-American consensus)",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10487247"
+  },
+  {
+   "id": "crc-f6",
+   "site": "colorectal",
+   "kind": "fact",
+   "domain": "Tx",
+   "level": "Ph III",
+   "survival": true,
+   "title": "PARADIGM: in left-sided RAS wild-type mCRC, panitumumab beats bevacizumab",
+   "detail": "With mFOLFOX6, median OS 37.9 vs 34.3 months (HR 0.82) in left-sided tumours. Right-sided, exploratory: 20.2 vs 23.2 months.",
+   "source": "JAMA 2023 · Watanabe",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10114040/"
+  },
+  {
+   "id": "crc-x1",
+   "site": "colorectal",
+   "kind": "fact",
+   "domain": "Tx",
+   "level": "Ph III",
+   "survival": true,
+   "title": "CheckMate 8HW: first-line nivolumab plus ipilimumab in MSI-H/dMMR mCRC",
+   "detail": "Versus chemotherapy: PFS HR 0.21. 24-month PFS 72% vs 14%; median PFS not reached vs 5.9 months.",
+   "source": "André et al. · NEJM 2024;391:2014 (figures checked via ASCO GI 2024 and ESMO reports)",
+   "url": "https://ascopost.com/issues/march-10-2024/nivolumab-plus-ipilimumab-improves-progression-free-survival-in-first-line-setting-of-metastatic-colorectal-cancer/"
+  },
+  {
+   "id": "crc-q4",
+   "site": "colorectal",
+   "kind": "quiz",
+   "domain": "Tx",
+   "level": "Ph III",
+   "title": "IDEA, stage III colon, low risk (T1-3 N1): did 3 months of oxaliplatin doublet match 6 months?",
+   "answer": "Yes. 3-year DFS 83.1% vs 83.3% (HR 1.01). Overall, CAPOX met non-inferiority (HR 0.95) but FOLFOX did not (HR 1.16). Grade 2+ neurotoxicity with CAPOX: 14.2% vs 44.9%.",
+   "source": "NEJM 2018 · Grothey (IDEA)",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6426127/"
+  },
+  {
+   "id": "crc-f7",
+   "site": "colorectal",
+   "kind": "fact",
+   "domain": "Tx",
+   "level": "Ph III",
+   "survival": true,
+   "title": "MOSAIC: adding oxaliplatin gives 8% more 10-year survival in stage III",
+   "detail": "FOLFOX4 vs LV5FU2: 10-year OS 67.1% vs 59.0% in stage III (HR 0.80). No gain in stage II: 78.4% vs 79.5%.",
+   "source": "J Clin Oncol 2015 · André",
+   "url": "https://doi.org/10.1200/JCO.2015.63.4238"
+  },
+  {
+   "id": "crc-f8",
+   "site": "colorectal",
+   "kind": "fact",
+   "domain": "Tx",
+   "level": "Ph II",
+   "title": "DYNAMIC: ctDNA-guided adjuvant therapy halves chemo use in stage II colon",
+   "detail": "Chemo given to 15% in the ctDNA-guided arm vs 28% with standard care. 5-year RFS 88.3% vs 87.2%; OS 93.8% vs 93.3%. In the ctDNA-guided arm, 5-year RFS was 76.7% if ctDNA-positive vs 90.4% if negative.",
+   "source": "Tie et al. · Nat Med 2025;31:1509 (5-year DYNAMIC results)",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12974608/"
+  },
+  {
+   "id": "crc-q5",
+   "site": "colorectal",
+   "kind": "quiz",
+   "domain": "Tx",
+   "level": "Ph II",
+   "title": "OPRA: which TNT order preserved more rectums, induction chemo then CRT or CRT then consolidation chemo?",
+   "answer": "CRT then consolidation chemo: 3-year TME-free survival 53% vs 41%. 3-year DFS was the same, 76% in both arms.",
+   "source": "J Clin Oncol 2022 · Garcia-Aguilar",
+   "url": "https://doi.org/10.1200/JCO.22.00032"
+  },
+  {
+   "id": "crc-f9",
+   "site": "colorectal",
+   "kind": "fact",
+   "domain": "Tx",
+   "level": "Ph III",
+   "title": "RAPIDO: short-course RT then chemo lowers disease-related treatment failure",
+   "detail": "5 × 5 Gy, then 6 cycles of CAPOX or 9 of FOLFOX4, then TME vs long-course CRT: 3-year disease-related treatment failure 23.7% vs 30.4% (HR 0.75).",
+   "source": "Lancet Oncol 2021 · RAPIDO",
+   "url": "https://doi.org/10.1016/S1470-2045(20)30555-6"
+  },
+  {
+   "id": "crc-f10",
+   "site": "colorectal",
+   "kind": "fact",
+   "domain": "Tx",
+   "level": "Ph III",
+   "survival": true,
+   "title": "PRODIGE 23: FOLFIRINOX before chemoradiotherapy improves DFS",
+   "detail": "6 cycles of mFOLFIRINOX, then CRT (50 Gy with capecitabine) vs CRT alone: 3-year DFS 76% vs 69% (HR 0.69, 95% CI 0.49–0.97).",
+   "source": "Conroy et al. · Lancet Oncol 2021;22:702",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/33862000/"
+  },
+  {
+   "id": "crc-x2",
+   "site": "colorectal",
+   "kind": "fact",
+   "domain": "Tx",
+   "level": "Ph II",
+   "title": "dMMR rectal cancer: dostarlimab alone gave a clinical complete response in 12 of 12",
+   "detail": "Dostarlimab 500 mg every 3 weeks for 6 months (9 cycles). All 12 who finished had a clinical complete response, with no grade 3+ adverse events (median follow-up 12 months).",
+   "source": "NEJM 2022 · Cercek",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9492301/"
+  },
+  {
+   "id": "crc-q6",
+   "site": "colorectal",
+   "kind": "quiz",
+   "domain": "Tx",
+   "level": "Ph III",
+   "title": "BEACON, pretreated BRAF V600E mCRC: median OS with encorafenib plus cetuximab vs control?",
+   "answer": "8.4 vs 5.4 months (HR 0.60). Adding binimetinib: 9.0 months (HR 0.52 vs control). Response rate 20% with the doublet vs 2% with control (cetuximab plus irinotecan or FOLFIRI).",
+   "source": "Kopetz et al. · NEJM 2019;381:1632 (figures checked via a 2020 review)",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7260582/"
+  },
+  {
+   "id": "crc-f11",
+   "site": "colorectal",
+   "kind": "fact",
+   "domain": "Tx",
+   "level": "Ph III",
+   "survival": true,
+   "title": "SUNLIGHT: adding bevacizumab to trifluridine/tipiracil in refractory mCRC",
+   "detail": "Median OS 10.8 vs 7.5 months (HR 0.61). Median PFS 5.6 vs 2.4 months (HR 0.44).",
+   "source": "Prager et al. · NEJM 2023;388:1657",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/37133585/"
+  },
+  {
+   "id": "crc-f12",
+   "site": "colorectal",
+   "kind": "fact",
+   "domain": "Tx",
+   "level": "Ph III",
+   "title": "FRESCO-2: fruquintinib in heavily pretreated mCRC",
+   "detail": "Fruquintinib vs placebo: median OS 7.4 vs 4.8 months (HR 0.66); median PFS 3.7 vs 1.8 months (HR 0.32).",
+   "source": "Dasari et al. · Lancet 2023;402:41 (figures checked via a 2025 follow-on paper)",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12836649/"
+  },
+  {
+   "id": "crc-q7",
+   "site": "colorectal",
+   "kind": "quiz",
+   "domain": "F/U",
+   "level": "Guideline",
+   "title": "After curative surgery for colon cancer, when is surveillance colonoscopy due?",
+   "answer": "At year 1, then every 3 to 5 years [III, B].",
+   "source": "Ann Oncol 2020 · Argilés (ESMO localised colon)",
+   "url": "https://doi.org/10.1016/j.annonc.2020.06.022"
+  },
+  {
+   "id": "crc-f13",
+   "site": "colorectal",
+   "kind": "fact",
+   "domain": "F/U",
+   "level": "Guideline",
+   "title": "Colon cancer follow-up: CEA every 3 to 6 months for 3 years",
+   "detail": "Then every 6 to 12 months in years 4 and 5. CT chest and abdomen every 6 to 12 months for the first 3 years in higher-risk patients [II, B].",
+   "source": "Ann Oncol 2020 · Argilés (ESMO localised colon)",
+   "url": "https://doi.org/10.1016/j.annonc.2020.06.022"
+  },
+  {
+   "id": "crc-f14",
+   "site": "colorectal",
+   "kind": "fact",
+   "domain": "F/U",
+   "level": "Ph III",
+   "survival": true,
+   "title": "CHALLENGE: a 3-year exercise programme after adjuvant chemo improves survival",
+   "detail": "Stage III or high-risk stage II colon cancer: 5-year DFS 80.3% vs 73.9% (HR 0.72); 8-year OS 90% vs 83% (HR 0.63).",
+   "source": "Courneya et al. · NEJM 2025;393:13 (figures checked via reviews and the ASCO 2025 report)",
+   "url": "https://ascopost.com/issues/june-10-2025/structured-exercise-program-improves-survival-outcomes-in-patients-with-stage-iii-or-high-risk-stage-ii-colon-cancer/"
+  }
+ ]
+}

@@ -1,0 +1,15 @@
+{
+  "name": "Oncology 3",
+  "short_name": "Oncology 3",
+  "description": "Three oncology points a day for residents: one quiz and two facts, with evidence tags and sources.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#0d8080",
+  "icons": [
+    {"src": "icon-192.png", "sizes": "192x192", "type": "image/png"},
+    {"src": "icon-512.png", "sizes": "512x512", "type": "image/png"},
+    {"src": "icon-maskable.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}
+  ]
+}

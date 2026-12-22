@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Oncology 3</title>
+<meta name="claude:search" content="Oncology 3 is a daily study app for medical oncology residents: three points a day, one quiz with a tap-to-reveal answer and two facts, each with an evidence tag and a source link. It follows a weekly tumour-site plan, has a browse view with search and a review list, and uses a white page by day and a dark page at night with teal highlights. Like a flashcard or daily-learning app.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0d8080">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Oncology 3">
+<style>
+:root{color-scheme:light;--bg:#fff;--ink:#11181c;--mute:#5b6770;--line:#e3e8ea;--card:#f5f8f8;--teal:#0d8080;--teal2:#0a6b6b;--tealbg:#e2f4f3;--tag:#ffffff;--warn:#9a5b00}
+:root.night:not([data-theme]),:root[data-theme=dark]{color-scheme:dark;--bg:#0d1315;--ink:#e8eef0;--mute:#97a6ad;--line:#22302f;--card:#152022;--teal:#3cc7c2;--teal2:#6fdad6;--tealbg:#11312f;--tag:#0d1315;--warn:#f0b45a}
+:root[data-theme=light]{color-scheme:light}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;overflow-x:clip}
+a{color:var(--teal)}
+button{font:inherit;color:inherit}
+.wrap{max-width:760px;margin:0 auto;padding:0 max(16px,env(safe-area-inset-left,0px)) 40px max(16px,env(safe-area-inset-right,0px))}
+header{background:var(--teal);color:#fff}
+:root.night:not([data-theme]) header,:root[data-theme=dark] header{background:#0f2e2d}
+header .wrap{padding-top:28px;padding-bottom:0}
+h1{font-size:clamp(32px,7vw,46px);line-height:1.05;margin:0;font-weight:750;letter-spacing:-.01em}
+.sub{margin:8px 0 0;opacity:.92;font-size:16px}
+.sub b{font-weight:650}
+nav{display:flex;gap:4px;margin-top:20px}
+nav a{flex:1;text-align:center;padding:12px 8px;min-height:44px;color:#fff;text-decoration:none;font-weight:600;border-radius:12px 12px 0 0;opacity:.85}
+nav a[aria-current=page]{background:var(--bg);color:var(--teal);opacity:1}
+nav a:focus-visible,button:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid var(--teal2);outline-offset:2px}
+section{padding-top:22px}
+section[hidden]{display:none}
+h2{font-size:20px;line-height:1.2;margin:0 0 12px}
+.theme{color:var(--mute);margin:0 0 16px}
+.row{display:grid;grid-template-columns:72px minmax(0,1fr);gap:0;border:1px solid var(--line);border-radius:14px;margin-bottom:14px;overflow:hidden;background:var(--card)}
+.tab{background:var(--teal);color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;padding:14px 4px;gap:6px;font-weight:700;font-size:14px;text-align:center}
+.tab.Epi{background:#0d8080}.tab.Workup{background:#2f6f9f}.tab.Tx{background:#0a5f5f}.tab.FU{background:#5d6b2f}
+:root.night:not([data-theme]) .tab,:root[data-theme=dark] .tab{filter:saturate(.9) brightness(.9)}
+.tab small{font-weight:600;font-size:13px;opacity:.9}
+.body{padding:14px 16px 16px}
+.meta{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center;font-size:13px;color:var(--mute);margin-bottom:4px}
+.lvl{border:1.5px solid var(--teal);color:var(--teal);border-radius:999px;padding:1px 9px;font-weight:700;font-size:13px;background:var(--tag)}
+.kind{font-weight:700;color:var(--teal)}
+.title{font-size:17px;font-weight:650;line-height:1.35;margin:2px 0 6px}
+.detail{margin:0 0 8px;font-size:16px}
+.src{font-size:14px;color:var(--mute);margin:0}
+.src a{word-break:normal}
+.reveal{margin-top:6px;min-height:44px;padding:10px 18px;border-radius:999px;border:0;background:var(--teal);color:#fff;font-weight:650;cursor:pointer}
+.ans{border-left:4px solid var(--teal);background:var(--tealbg);padding:10px 12px;border-radius:0 10px 10px 0;margin:8px 0}
+.ans p{margin:0 0 6px}
+.mark{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.mark button{min-height:44px;padding:8px 14px;border-radius:999px;border:1.5px solid var(--line);background:var(--bg);cursor:pointer;font-size:15px}
+.mark button[aria-pressed=true]{border-color:var(--teal);color:var(--teal);font-weight:700}
+.note{font-size:14px;color:var(--mute);border-top:1px solid var(--line);padding-top:14px;margin-top:22px}
+.note b{color:var(--ink)}
+.days{list-style:none;margin:0;padding:0}
+.days li{border-bottom:1px solid var(--line)}
+.days a{display:grid;grid-template-columns:54px minmax(0,1fr);gap:12px;padding:12px 4px;text-decoration:none;color:var(--ink);min-height:44px}
+.days .dn{font-weight:750;color:var(--teal);font-size:15px}
+.days .dt{font-weight:650}
+.days .dp{display:block;color:var(--mute);font-size:14px}
+.days li.now a{background:var(--tealbg);border-radius:10px}
+.sites{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 20px;padding:0;list-style:none}
+.sites li{border:1.5px solid var(--line);border-radius:999px;padding:6px 12px;font-size:14px;color:var(--mute)}
+.sites li.live{border-color:var(--teal);color:var(--teal);font-weight:700}
+.bar{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
+.bar input{flex:1 1 220px;font-size:16px;min-height:44px;padding:8px 12px;border-radius:12px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink)}
+.chips{display:flex;gap:8px;overflow-x:auto;padding-bottom:4px;margin-bottom:12px}
+.chips button{flex:none;min-height:40px;padding:6px 14px;border-radius:999px;border:1.5px solid var(--line);background:var(--bg);cursor:pointer;font-size:15px}
+.chips button[aria-pressed=true]{background:var(--teal);border-color:var(--teal);color:#fff;font-weight:650}
+.count{color:var(--mute);font-size:14px;margin:0 0 10px}
+.install{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin-top:22px}
+.install h3{margin:0 0 6px;font-size:17px}
+.install p{margin:0 0 6px;font-size:15px}
+#installBtn{display:none}
+@media(prefers-reduced-motion:no-preference){.ans{animation:fade .2s ease}@keyframes fade{from{opacity:0}to{opacity:1}}}
+@media(max-width:420px){.row{grid-template-columns:58px minmax(0,1fr)}.tab{font-size:13px}}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <h1>Oncology 3</h1>
+    <p class="sub" id="sub">Three things to learn today in oncology</p>
+    <nav aria-label="Sections">
+      <a href="#today" id="nav-today">Today</a>
+      <a href="#week" id="nav-week">Week plan</a>
+      <a href="#browse" id="nav-browse">Browse</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <section id="today">
+    <h2 id="dayHead">Today</h2>
+    <p class="theme" id="dayTheme"></p>
+    <div id="todayList"><p class="theme">Loading points…</p></div>
+  </section>
+
+  <section id="week" hidden>
+    <h2>Tumour-site plan</h2>
+    <p class="theme">One site a week, from epidemiology to follow-up. Only colorectal points are written so far, so colorectal runs every week until the next site is ready.</p>
+    <ul class="sites" id="sites"></ul>
+    <h2 id="weekHead">This week</h2>
+    <ol class="days" id="days"></ol>
+    <div class="install">
+      <h3>Put it on your home screen</h3>
+      <p>Android, in Chrome: open the menu and choose Install app or Add to Home screen.</p>
+      <p>iPhone, in Safari: tap Share, then Add to Home Screen.</p>
+      <p>Once installed from its own web address, it works offline.</p>
+      <button class="reveal" id="installBtn" type="button">Install Oncology 3</button>
+    </div>
+  </section>
+
+  <section id="browse" hidden>
+    <h2>All points</h2>
+    <div class="bar"><input id="q" type="search" placeholder="Search trials, drugs, topics" aria-label="Search points"></div>
+    <div class="chips" id="chips" role="group" aria-label="Filter"></div>
+    <p class="count" id="count"></p>
+    <div id="allList"></div>
+  </section>
+
+  <p class="note"><b>For education only.</b> Every figure was checked against the linked source on <span id="checked">17 Dec 2026</span>, but guidelines and doses change. Check the current guideline and the full paper before using a point in patient care.</p>
+</main>
+
+<script>
+{
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const root = document.documentElement;
+const DAYS = ['Mon','Tue','Wed','Thu','Fri','Sat','Sun'];
+const DOMAIN = {Epi:'Epi', Workup:'Workup', Tx:'Tx', 'F/U':'F/U'};
+let bank = null, byId = {}, marks = {}, filter = 'All', viewDay = null;
+
+// Day and night: white from 6 am to 7 pm, dark otherwise, unless the viewer sets a theme.
+function setNight(){ const h = new Date().getHours(); root.classList.toggle('night', h < 6 || h >= 19); }
+setNight(); setInterval(setNight, 60000);
+
+try { marks = JSON.parse(localStorage.getItem('onc3-marks') || '{}') || {}; } catch(e) { marks = {}; }
+function saveMarks(){ try { localStorage.setItem('onc3-marks', JSON.stringify(marks)); } catch(e) {} }
+
+function isoWeek(d){ const t = new Date(Date.UTC(d.getFullYear(), d.getMonth(), d.getDate())); const n = t.getUTCDay() || 7; t.setUTCDate(t.getUTCDate() + 4 - n); const y = new Date(Date.UTC(t.getUTCFullYear(),0,1)); return Math.ceil(((t - y) / 86400000 + 1) / 7); }
+const today = new Date();
+const todayIdx = (today.getDay() + 6) % 7;
+const week = isoWeek(today);
+
+function liveSite(){ return bank.sites.find(s => s.live); }
+function dayPoints(site, i){
+  const d = bank.days[site.id][i];
+  const f = d.f.slice();
+  if (d.alt && week % 2 === 0) f[1] = d.alt; // alternate a fact on even weeks
+  return {d, ids: [d.q, ...f]};
+}
+
+function tabClass(dom){ return dom === 'F/U' ? 'FU' : dom; }
+function card(p, opts = {}){
+  const isQuiz = p.kind === 'quiz';
+  const m = marks[p.id];
+  const src = `<p class="src">${esc(p.source)}${p.url ? ` · <a href="${esc(p.url)}" target="_blank" rel="noopener">Open source</a>` : ' · <span>link not available</span>'}</p>`;
+  const answer = isoQuizAnswer(p, m);
+  return `<article class="row" id="pt-${esc(p.id)}">
+    <div class="tab ${esc(tabClass(p.domain))}">${esc(DOMAIN[p.domain] || p.domain)}${opts.n ? `<small>${opts.n}</small>` : ''}</div>
+    <div class="body">
+      <div class="meta"><span class="lvl">${esc(p.level)}</span><span class="kind">${isQuiz ? 'Quiz' : (p.survival ? 'Survival data' : 'Fact')}</span></div>
+      <p class="title">${esc(p.title)}</p>
+      ${isQuiz ? `<div data-ans="${esc(p.id)}">${answer}</div>` : `<p class="detail">${esc(p.detail)}</p>${src}`}
+    </div></article>`;
+}
+function isoQuizAnswer(p, m){ return `<button class="reveal" type="button" data-show="${esc(p.id)}" aria-expanded="false">Show answer</button>`; }
+function shownAnswer(p){
+  const m = marks[p.id];
+  return `<div class="ans"><p>${esc(p.answer)}</p><p class="src">${esc(p.source)}${p.url ? ` · <a href="${esc(p.url)}" target="_blank" rel="noopener">Open source</a>` : ''}</p></div>
+  <div class="mark"><button type="button" data-mark="got" data-id="${esc(p.id)}" aria-pressed="${m==='got'}">I knew it</button><button type="button" data-mark="again" data-id="${esc(p.id)}" aria-pressed="${m==='again'}">Review again</button></div>`;
+}
+
+function renderToday(){
+  const site = liveSite();
+  const i = viewDay ?? todayIdx;
+  const {d, ids} = dayPoints(site, i);
+  const dateTxt = today.toLocaleDateString(undefined, {weekday:'long', day:'numeric', month:'long'});
+  $('sub').innerHTML = `${esc(dateTxt)} · <b>${esc(site.name)} week</b>`;
+  $('dayHead').textContent = viewDay === null ? `Today · day ${i + 1} of 7` : `${DAYS[i]} · day ${i + 1} of 7`;
+  $('dayTheme').textContent = d.theme + (viewDay !== null && viewDay !== todayIdx ? ' (preview of another day)' : '');
+  $('todayList').innerHTML = ids.map((id, n) => card(byId[id], {n: n + 1})).join('') +
+    (viewDay !== null && viewDay !== todayIdx ? `<p><a href="#today" id="backToday">Back to today</a></p>` : '');
+}
+
+function renderWeek(){
+  const site = liveSite();
+  $('sites').innerHTML = bank.sites.map(s => `<li class="${s.live ? 'live' : ''}">${esc(s.name)}${s.live ? ' · this week' : ' · coming soon'}</li>`).join('');
+  $('weekHead').textContent = `${site.name}: this week`;
+  $('days').innerHTML = bank.days[site.id].map((d, i) => {
+    const {ids} = dayPoints(site, i);
+    const titles = ids.map(id => byId[id].kind === 'quiz' ? 'Quiz: ' + byId[id].title : byId[id].title);
+    return `<li class="${i === todayIdx ? 'now' : ''}"><a href="#day-${i + 1}"><span class="dn">${DAYS[i]}</span><span><span class="dt">${esc(d.theme)}</span>${titles.map(t => `<span class="dp">${esc(t)}</span>`).join('')}</span></a></li>`;
+  }).join('');
+}
+
+const FILTERS = ['All','Quizzes','Epi','Workup','Tx','F/U','Survival data','To review'];
+function matches(p){
+  if (filter === 'Quizzes' && p.kind !== 'quiz') return false;
+  if (['Epi','Workup','Tx','F/U'].includes(filter) && p.domain !== filter) return false;
+  if (filter === 'Survival data' && !p.survival) return false;
+  if (filter === 'To review' && marks[p.id] !== 'again') return false;
+  const q = $('q').value.trim().toLowerCase();
+  if (q && ![p.title, p.detail, p.answer, p.source, p.level].join(' ').toLowerCase().includes(q)) return false;
+  return true;
+}
+function renderBrowse(){
+  $('chips').innerHTML = FILTERS.map(f => `<button type="button" data-filter="${esc(f)}" aria-pressed="${f === filter}">${esc(f)}${f === 'To review' ? ` (${Object.values(marks).filter(v => v === 'again').length})` : ''}</button>`).join('');
+  const list = bank.points.filter(matches);
+  $('count').textContent = `${list.length} of ${bank.points.length} points · ${liveSite().name}`;
+  $('allList').innerHTML = list.map(p => card(p)).join('') || '<p class="theme">No points match. Try another word or filter.</p>';
+}
+
+function route(){
+  let h = location.hash.slice(1) || 'today';
+  const m = h.match(/^day-([1-7])$/);
+  if (m) { viewDay = +m[1] - 1; h = 'today'; } else if (h === 'today') { viewDay = null; }
+  if (!['today','week','browse'].includes(h)) h = 'today';
+  for (const s of ['today','week','browse']) { $(s).hidden = s !== h; $('nav-' + s).toggleAttribute('aria-current', s === h); if (s === h) $('nav-' + s).setAttribute('aria-current','page'); }
+  if (!bank) return;
+  if (h === 'today') renderToday(); else if (h === 'week') renderWeek(); else renderBrowse();
+  window.scrollTo(0, 0);
+}
+
+document.addEventListener('click', e => {
+  const show = e.target.closest('[data-show]');
+  if (show) { const p = byId[show.dataset.show]; show.parentElement.innerHTML = shownAnswer(p); return; }
+  const mk = e.target.closest('[data-mark]');
+  if (mk) {
+    const id = mk.dataset.id, v = mk.dataset.mark;
+    marks[id] = marks[id] === v ? undefined : v; if (!marks[id]) delete marks[id]; saveMarks();
+    mk.parentElement.querySelectorAll('[data-mark]').forEach(b => b.setAttribute('aria-pressed', String(marks[id] === b.dataset.mark)));
+    if (!$('browse').hidden) { const keep = $('q').value; renderBrowse(); $('q').value = keep; }
+    return;
+  }
+  const fb = e.target.closest('[data-filter]');
+  if (fb) { filter = fb.dataset.filter; renderBrowse(); }
+});
+$('q').addEventListener('input', () => renderBrowse());
+addEventListener('hashchange', route);
+
+addEventListener('claude:export', e => {
+  if (!bank) return;
+  e.detail.setRows('#allList', bank.points.map(p => ({Type: p.kind === 'quiz' ? 'Quiz' : 'Fact', Domain: p.domain, Evidence: p.level, Point: p.title, Answer: p.answer || p.detail, Source: p.source, Link: p.url || '', 'My mark': marks[p.id] || ''})));
+});
+
+// Install prompt on Android Chrome, when hosted on its own address
+let deferred = null;
+addEventListener('beforeinstallprompt', e => { e.preventDefault(); deferred = e; $('installBtn').style.display = 'inline-block'; });
+$('installBtn').addEventListener('click', async () => { if (!deferred) return; deferred.prompt(); try { await deferred.userChoice; } catch(e) {} deferred = null; $('installBtn').style.display = 'none'; });
+
+// Offline support: works when hosted on its own https address; refused quietly inside Claude's preview.
+try { if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js').catch(() => {}); } catch(e) {}
+
+route();
+fetch('points.json').then(r => { if (!r.ok) throw new Error(r.status); return r.json(); }).then(data => {
+  bank = data; byId = Object.fromEntries(bank.points.map(p => [p.id, p]));
+  const c = new Date(bank.checked + 'T00:00:00');
+  if (!isNaN(c)) $('checked').textContent = c.toLocaleDateString(undefined, {day:'numeric', month:'short', year:'numeric'});
+  route();
+}).catch(() => { $('todayList').innerHTML = '<p class="theme">The points could not load. Check your connection and open the app again.</p>'; });
+}
+</script>
+</body>
+</html>
