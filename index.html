@@ -65,7 +65,9 @@ h2{font-size:20px;line-height:1.2;margin:0 0 12px}
 .days li.now a{background:var(--tealbg);border-radius:10px}
 .sites{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 20px;padding:0;list-style:none}
 .sites li{border:1.5px solid var(--line);border-radius:999px;padding:6px 12px;font-size:14px;color:var(--mute)}
-.sites li.live{border-color:var(--teal);color:var(--teal);font-weight:700}
+.sites li.live{border-color:var(--teal);color:var(--teal);font-weight:700;padding:0}
+.sites li.live a{display:block;padding:8px 14px;min-height:40px;color:inherit;text-decoration:none}
+.sites li.sel{background:var(--tealbg)}
 .bar{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
 .bar input{flex:1 1 220px;font-size:16px;min-height:44px;padding:8px 12px;border-radius:12px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink)}
 .chips{display:flex;gap:8px;overflow-x:auto;padding-bottom:4px;margin-bottom:12px}
@@ -102,7 +104,7 @@ h2{font-size:20px;line-height:1.2;margin:0 0 12px}
 
   <section id="week" hidden>
     <h2>Tumour-site plan</h2>
-    <p class="theme">One site a week, from epidemiology to follow-up. Only colorectal points are written so far, so colorectal runs every week until the next site is ready.</p>
+    <p class="theme">One site a week, from epidemiology to follow-up. The written sites take turns each Monday; the others are added once their points are checked. Tap a written site to see its week.</p>
     <ul class="sites" id="sites"></ul>
     <h2 id="weekHead">This week</h2>
     <ol class="days" id="days"></ol>
@@ -118,12 +120,13 @@ h2{font-size:20px;line-height:1.2;margin:0 0 12px}
   <section id="browse" hidden>
     <h2>All points</h2>
     <div class="bar"><input id="q" type="search" placeholder="Search trials, drugs, topics" aria-label="Search points"></div>
+    <div class="chips" id="siteChips" role="group" aria-label="Tumour site"></div>
     <div class="chips" id="chips" role="group" aria-label="Filter"></div>
     <p class="count" id="count"></p>
     <div id="allList"></div>
   </section>
 
-  <p class="note"><b>For education only.</b> Every figure was checked against the linked source on <span id="checked">17 Dec 2026</span>, but guidelines and doses change. Check the current guideline and the full paper before using a point in patient care.</p>
+  <p class="note"><b>For education only.</b> Every figure was checked against the linked source <span id="checked">(colorectal on 17 Dec 2026, breast on 22 Dec 2026)</span>, but guidelines and doses change. Check the current guideline and the full paper before using a point in patient care.</p>
 </main>
 
 <script>
@@ -133,7 +136,7 @@ const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt
 const root = document.documentElement;
 const DAYS = ['Mon','Tue','Wed','Thu','Fri','Sat','Sun'];
 const DOMAIN = {Epi:'Epi', Workup:'Workup', Tx:'Tx', 'F/U':'F/U'};
-let bank = null, byId = {}, marks = {}, filter = 'All', viewDay = null;
+let bank = null, byId = {}, marks = {}, filter = 'All', siteFilter = 'all', viewDay = null, viewSite = null, planSite = null;
 
 // Day and night: white from 6 am to 7 pm, dark otherwise, unless the viewer sets a theme.
 function setNight(){ const h = new Date().getHours(); root.classList.toggle('night', h < 6 || h >= 19); }
@@ -142,34 +145,44 @@ setNight(); setInterval(setNight, 60000);
 try { marks = JSON.parse(localStorage.getItem('onc3-marks') || '{}') || {}; } catch(e) { marks = {}; }
 function saveMarks(){ try { localStorage.setItem('onc3-marks', JSON.stringify(marks)); } catch(e) {} }
 
-function isoWeek(d){ const t = new Date(Date.UTC(d.getFullYear(), d.getMonth(), d.getDate())); const n = t.getUTCDay() || 7; t.setUTCDate(t.getUTCDate() + 4 - n); const y = new Date(Date.UTC(t.getUTCFullYear(),0,1)); return Math.ceil(((t - y) / 86400000 + 1) / 7); }
+// Weeks run Monday to Sunday and are counted from Monday 21 Dec 2026 (a colorectal week).
+// Written sites take turns in the order they are listed in points.json.
+const WEEK = 7 * 86400000, ANCHOR = Date.UTC(2026, 11, 21);
+function weekIndex(d){ const t = Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()) - ((d.getDay() + 6) % 7) * 86400000; return Math.round((t - ANCHOR) / WEEK); }
 const today = new Date();
 const todayIdx = (today.getDay() + 6) % 7;
-const week = isoWeek(today);
+const wk = weekIndex(today);
+const mod = (a, n) => ((a % n) + n) % n;
 
-function liveSite(){ return bank.sites.find(s => s.live); }
-function dayPoints(site, i){
+function liveSites(){ return bank.sites.filter(s => s.live && bank.days[s.id]); }
+function siteFor(w){ const l = liveSites(); return l[mod(w, l.length)]; }
+function liveSite(){ return siteFor(wk); }
+function siteById(id){ return liveSites().find(s => s.id === id); }
+function siteName(id){ const s = bank.sites.find(s => s.id === id); return s ? s.name : id; }
+// The week a site is shown now or next.
+function weekFor(site){ const n = liveSites().length; for (let w = wk; w < wk + n; w++) if (siteFor(w).id === site.id) return w; return wk; }
+function whenLabel(site){ const off = weekFor(site) - wk; return off === 0 ? 'this week' : off === 1 ? 'next week' : `in ${off} weeks`; }
+function dayPoints(site, i, w = weekFor(site)){
   const d = bank.days[site.id][i];
   const f = d.f.slice();
-  if (d.alt && week % 2 === 0) f[1] = d.alt; // alternate a fact on even weeks
+  const l = liveSites(), turn = Math.floor(w / l.length), idx = l.findIndex(s => s.id === site.id);
+  if (d.alt && mod(turn + idx, 2) === 0) f[1] = d.alt; // alternate a fact on every other turn of a site
   return {d, ids: [d.q, ...f]};
 }
 
 function tabClass(dom){ return dom === 'F/U' ? 'FU' : dom; }
 function card(p, opts = {}){
   const isQuiz = p.kind === 'quiz';
-  const m = marks[p.id];
   const src = `<p class="src">${esc(p.source)}${p.url ? ` · <a href="${esc(p.url)}" target="_blank" rel="noopener">Open source</a>` : ' · <span>link not available</span>'}</p>`;
-  const answer = isoQuizAnswer(p, m);
   return `<article class="row" id="pt-${esc(p.id)}">
     <div class="tab ${esc(tabClass(p.domain))}">${esc(DOMAIN[p.domain] || p.domain)}${opts.n ? `<small>${opts.n}</small>` : ''}</div>
     <div class="body">
-      <div class="meta"><span class="lvl">${esc(p.level)}</span><span class="kind">${isQuiz ? 'Quiz' : (p.survival ? 'Survival data' : 'Fact')}</span></div>
+      <div class="meta"><span class="lvl">${esc(p.level)}</span><span class="kind">${isQuiz ? 'Quiz' : (p.survival ? 'Survival data' : 'Fact')}</span>${opts.site ? `<span>${esc(siteName(p.site))}</span>` : ''}</div>
       <p class="title">${esc(p.title)}</p>
-      ${isQuiz ? `<div data-ans="${esc(p.id)}">${answer}</div>` : `<p class="detail">${esc(p.detail)}</p>${src}`}
+      ${isQuiz ? `<div data-ans="${esc(p.id)}">${quizButton(p)}</div>` : `<p class="detail">${esc(p.detail)}</p>${src}`}
     </div></article>`;
 }
-function isoQuizAnswer(p, m){ return `<button class="reveal" type="button" data-show="${esc(p.id)}" aria-expanded="false">Show answer</button>`; }
+function quizButton(p){ return `<button class="reveal" type="button" data-show="${esc(p.id)}" aria-expanded="false">Show answer</button>`; }
 function shownAnswer(p){
   const m = marks[p.id];
   return `<div class="ans"><p>${esc(p.answer)}</p><p class="src">${esc(p.source)}${p.url ? ` · <a href="${esc(p.url)}" target="_blank" rel="noopener">Open source</a>` : ''}</p></div>
@@ -177,49 +190,65 @@ function shownAnswer(p){
 }
 
 function renderToday(){
-  const site = liveSite();
+  const cur = liveSite();
+  const site = (viewSite && siteById(viewSite)) || cur;
+  const other = site.id !== cur.id;
   const i = viewDay ?? todayIdx;
   const {d, ids} = dayPoints(site, i);
   const dateTxt = today.toLocaleDateString(undefined, {weekday:'long', day:'numeric', month:'long'});
-  $('sub').innerHTML = `${esc(dateTxt)} · <b>${esc(site.name)} week</b>`;
-  $('dayHead').textContent = viewDay === null ? `Today · day ${i + 1} of 7` : `${DAYS[i]} · day ${i + 1} of 7`;
-  $('dayTheme').textContent = d.theme + (viewDay !== null && viewDay !== todayIdx ? ' (preview of another day)' : '');
+  $('sub').innerHTML = `${esc(dateTxt)} · <b>${esc(cur.name)} week</b>`;
+  $('dayHead').textContent = other ? `${site.name} · ${DAYS[i]} · day ${i + 1} of 7` : (viewDay === null ? `Today · day ${i + 1} of 7` : `${DAYS[i]} · day ${i + 1} of 7`);
+  const preview = other ? ` (preview of ${site.name.toLowerCase()} week, ${whenLabel(site)})` : (viewDay !== null && viewDay !== todayIdx ? ' (preview of another day)' : '');
+  $('dayTheme').textContent = d.theme + preview;
   $('todayList').innerHTML = ids.map((id, n) => card(byId[id], {n: n + 1})).join('') +
-    (viewDay !== null && viewDay !== todayIdx ? `<p><a href="#today" id="backToday">Back to today</a></p>` : '');
+    (other || (viewDay !== null && viewDay !== todayIdx) ? `<p><a href="#today" id="backToday">Back to today</a></p>` : '');
 }
 
 function renderWeek(){
-  const site = liveSite();
-  $('sites').innerHTML = bank.sites.map(s => `<li class="${s.live ? 'live' : ''}">${esc(s.name)}${s.live ? ' · this week' : ' · coming soon'}</li>`).join('');
-  $('weekHead').textContent = `${site.name}: this week`;
+  const cur = liveSite();
+  const site = (planSite && siteById(planSite)) || cur;
+  const isCur = site.id === cur.id;
+  $('sites').innerHTML = bank.sites.map(s => {
+    if (!(s.live && bank.days[s.id])) return `<li>${esc(s.name)} · coming soon</li>`;
+    return `<li class="live${s.id === site.id ? ' sel' : ''}"><a href="#week-${esc(s.id)}"${s.id === site.id ? ' aria-current="true"' : ''}>${esc(s.name)} · ${esc(whenLabel(s))}</a></li>`;
+  }).join('');
+  $('weekHead').textContent = `${site.name}: ${whenLabel(site)}`;
   $('days').innerHTML = bank.days[site.id].map((d, i) => {
     const {ids} = dayPoints(site, i);
     const titles = ids.map(id => byId[id].kind === 'quiz' ? 'Quiz: ' + byId[id].title : byId[id].title);
-    return `<li class="${i === todayIdx ? 'now' : ''}"><a href="#day-${i + 1}"><span class="dn">${DAYS[i]}</span><span><span class="dt">${esc(d.theme)}</span>${titles.map(t => `<span class="dp">${esc(t)}</span>`).join('')}</span></a></li>`;
+    const href = isCur ? `#day-${i + 1}` : `#day-${i + 1}-${site.id}`;
+    return `<li class="${isCur && i === todayIdx ? 'now' : ''}"><a href="${esc(href)}"><span class="dn">${DAYS[i]}</span><span><span class="dt">${esc(d.theme)}</span>${titles.map(t => `<span class="dp">${esc(t)}</span>`).join('')}</span></a></li>`;
   }).join('');
 }
 
 const FILTERS = ['All','Quizzes','Epi','Workup','Tx','F/U','Survival data','To review'];
 function matches(p){
+  if (siteFilter !== 'all' && p.site !== siteFilter) return false;
   if (filter === 'Quizzes' && p.kind !== 'quiz') return false;
   if (['Epi','Workup','Tx','F/U'].includes(filter) && p.domain !== filter) return false;
   if (filter === 'Survival data' && !p.survival) return false;
   if (filter === 'To review' && marks[p.id] !== 'again') return false;
   const q = $('q').value.trim().toLowerCase();
-  if (q && ![p.title, p.detail, p.answer, p.source, p.level].join(' ').toLowerCase().includes(q)) return false;
+  if (q && ![p.title, p.detail, p.answer, p.source, p.level, siteName(p.site)].join(' ').toLowerCase().includes(q)) return false;
   return true;
 }
 function renderBrowse(){
+  const sites = liveSites();
+  $('siteChips').innerHTML = [{id:'all', name:'All sites'}, ...sites].map(s => `<button type="button" data-site="${esc(s.id)}" aria-pressed="${s.id === siteFilter}">${esc(s.name)}</button>`).join('');
   $('chips').innerHTML = FILTERS.map(f => `<button type="button" data-filter="${esc(f)}" aria-pressed="${f === filter}">${esc(f)}${f === 'To review' ? ` (${Object.values(marks).filter(v => v === 'again').length})` : ''}</button>`).join('');
+  const pool = bank.points.filter(p => siteFilter === 'all' || p.site === siteFilter);
   const list = bank.points.filter(matches);
-  $('count').textContent = `${list.length} of ${bank.points.length} points · ${liveSite().name}`;
-  $('allList').innerHTML = list.map(p => card(p)).join('') || '<p class="theme">No points match. Try another word or filter.</p>';
+  $('count').textContent = `${list.length} of ${pool.length} points · ${siteFilter === 'all' ? sites.map(s => s.name).join(' and ') : siteName(siteFilter)}`;
+  $('allList').innerHTML = list.map(p => card(p, {site: siteFilter === 'all'})).join('') || '<p class="theme">No points match. Try another word or filter.</p>';
 }
 
 function route(){
   let h = location.hash.slice(1) || 'today';
-  const m = h.match(/^day-([1-7])$/);
-  if (m) { viewDay = +m[1] - 1; h = 'today'; } else if (h === 'today') { viewDay = null; }
+  let m;
+  if ((m = h.match(/^day-([1-7])(?:-([a-z0-9-]+))?$/))) { viewDay = +m[1] - 1; viewSite = m[2] || null; h = 'today'; }
+  else if ((m = h.match(/^week-([a-z0-9-]+)$/))) { planSite = m[1]; h = 'week'; }
+  else if (h === 'today') { viewDay = null; viewSite = null; }
+  else if (h === 'week') { planSite = null; }
   if (!['today','week','browse'].includes(h)) h = 'today';
   for (const s of ['today','week','browse']) { $(s).hidden = s !== h; $('nav-' + s).toggleAttribute('aria-current', s === h); if (s === h) $('nav-' + s).setAttribute('aria-current','page'); }
   if (!bank) return;
@@ -239,14 +268,16 @@ document.addEventListener('click', e => {
     return;
   }
   const fb = e.target.closest('[data-filter]');
-  if (fb) { filter = fb.dataset.filter; renderBrowse(); }
+  if (fb) { filter = fb.dataset.filter; renderBrowse(); return; }
+  const sb = e.target.closest('[data-site]');
+  if (sb) { siteFilter = sb.dataset.site; renderBrowse(); }
 });
 $('q').addEventListener('input', () => renderBrowse());
 addEventListener('hashchange', route);
 
 addEventListener('claude:export', e => {
   if (!bank) return;
-  e.detail.setRows('#allList', bank.points.map(p => ({Type: p.kind === 'quiz' ? 'Quiz' : 'Fact', Domain: p.domain, Evidence: p.level, Point: p.title, Answer: p.answer || p.detail, Source: p.source, Link: p.url || '', 'My mark': marks[p.id] || ''})));
+  e.detail.setRows('#allList', bank.points.map(p => ({Site: siteName(p.site), Type: p.kind === 'quiz' ? 'Quiz' : 'Fact', Domain: p.domain, Evidence: p.level, Point: p.title, Answer: p.answer || p.detail, Source: p.source, Link: p.url || '', 'My mark': marks[p.id] || ''})));
 });
 
 // Install prompt on Android Chrome, when hosted on its own address
@@ -257,11 +288,13 @@ $('installBtn').addEventListener('click', async () => { if (!deferred) return; d
 // Offline support: works when hosted on its own https address; refused quietly inside Claude's preview.
 try { if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js').catch(() => {}); } catch(e) {}
 
+const fmtDate = s => { const c = new Date(s + 'T00:00:00'); return isNaN(c) ? '' : c.toLocaleDateString(undefined, {day:'numeric', month:'short', year:'numeric'}); };
 route();
 fetch('points.json').then(r => { if (!r.ok) throw new Error(r.status); return r.json(); }).then(data => {
   bank = data; byId = Object.fromEntries(bank.points.map(p => [p.id, p]));
-  const c = new Date(bank.checked + 'T00:00:00');
-  if (!isNaN(c)) $('checked').textContent = c.toLocaleDateString(undefined, {day:'numeric', month:'short', year:'numeric'});
+  const dated = liveSites().filter(s => s.checked && fmtDate(s.checked));
+  if (dated.length) $('checked').textContent = '(' + dated.map(s => `${s.name.toLowerCase()} on ${fmtDate(s.checked)}`).join(', ') + ')';
+  else if (fmtDate(bank.checked)) $('checked').textContent = 'on ' + fmtDate(bank.checked);
   route();
 }).catch(() => { $('todayList').innerHTML = '<p class="theme">The points could not load. Check your connection and open the app again.</p>'; });
 }

@@ -1,15 +1,17 @@
 {
- "checked": "2026-12-17",
+ "checked": "2026-12-22",
  "sites": [
   {
    "id": "colorectal",
    "name": "Colorectal",
-   "live": true
+   "live": true,
+   "checked": "2026-12-17"
   },
   {
    "id": "breast",
    "name": "Breast",
-   "live": false
+   "live": true,
+   "checked": "2026-12-22"
   },
   {
    "id": "lung",
@@ -105,6 +107,66 @@
     "f": [
      "crc-f13",
      "crc-f14"
+    ]
+   }
+  ],
+  "breast": [
+   {
+    "theme": "Epidemiology, risk and screening",
+    "q": "brc-q1",
+    "f": [
+     "brc-f1",
+     "brc-f2"
+    ]
+   },
+   {
+    "theme": "Pathology and biomarkers",
+    "q": "brc-q2",
+    "f": [
+     "brc-f3",
+     "brc-f4"
+    ]
+   },
+   {
+    "theme": "HER2-positive early breast cancer",
+    "q": "brc-q3",
+    "f": [
+     "brc-f5",
+     "brc-f6"
+    ]
+   },
+   {
+    "theme": "HR-positive early breast cancer",
+    "q": "brc-q4",
+    "f": [
+     "brc-f7",
+     "brc-f8"
+    ]
+   },
+   {
+    "theme": "Triple-negative breast cancer",
+    "q": "brc-q5",
+    "f": [
+     "brc-f9",
+     "brc-f10"
+    ],
+    "alt": "brc-x1"
+   },
+   {
+    "theme": "Metastatic HR-positive and HER2-positive disease",
+    "q": "brc-q6",
+    "f": [
+     "brc-f11",
+     "brc-f12"
+    ],
+    "alt": "brc-x2"
+   },
+   {
+    "theme": "Follow-up and survivorship",
+    "q": "brc-q7",
+    "f": [
+     "brc-f13",
+     "brc-f14"
     ]
    }
   ]
@@ -368,6 +430,270 @@
    "detail": "Stage III or high-risk stage II colon cancer: 5-year DFS 80.3% vs 73.9% (HR 0.72); 8-year OS 90% vs 83% (HR 0.63).",
    "source": "Courneya et al. · NEJM 2025;393:13 (figures checked via reviews and the ASCO 2025 report)",
    "url": "https://ascopost.com/issues/june-10-2025/structured-exercise-program-improves-survival-outcomes-in-patients-with-stage-iii-or-high-risk-stage-ii-colon-cancer/"
+  },
+  {
+   "id": "brc-q1",
+   "site": "breast",
+   "kind": "quiz",
+   "domain": "Epi",
+   "level": "Guideline",
+   "title": "USPSTF 2024: who should have screening mammography, and how often?",
+   "answer": "Women aged 40 to 74, every 2 years (grade B). Evidence is insufficient (grade I) for women 75 and older, and for extra ultrasound or MRI in dense breasts.",
+   "source": "USPSTF recommendation, April 2024",
+   "url": "https://www.uspreventiveservicestaskforce.org/uspstf/recommendation/breast-cancer-screening"
+  },
+  {
+   "id": "brc-f1",
+   "site": "breast",
+   "kind": "fact",
+   "domain": "Epi",
+   "level": "Registry",
+   "title": "About 2.3 million new breast cancers and 666,000 deaths in women worldwide in 2022",
+   "detail": "India: 192,020 new cases and 98,337 deaths in 2022, an age-standardised incidence of 26.6 per 100,000.",
+   "source": "World Cancer Research Fund · GLOBOCAN 2022",
+   "url": "https://www.wcrf.org/preventing-cancer/cancer-types/breast-cancer/global-breast-cancer-statistics/"
+  },
+  {
+   "id": "brc-f2",
+   "site": "breast",
+   "kind": "fact",
+   "domain": "Epi",
+   "level": "Cohort",
+   "title": "BRCA1 and BRCA2 carriers: about 7 in 10 get breast cancer by age 80",
+   "detail": "Cumulative breast cancer risk to 80: 72% for BRCA1 and 69% for BRCA2. Ovarian cancer: 44% and 17%. Contralateral breast cancer 20 years after a first: 40% and 26%.",
+   "source": "Kuchenbaecker et al. · JAMA 2017 (figures checked via NCI report)",
+   "url": "https://www.cancer.gov/news-events/cancer-currents-blog/2017/brca-mutation-cancer-risk"
+  },
+  {
+   "id": "brc-q2",
+   "site": "breast",
+   "kind": "quiz",
+   "domain": "Workup",
+   "level": "Guideline",
+   "title": "ASCO/CAP: which HER2 IHC result is positive, and what do you do with IHC 2+?",
+   "answer": "IHC 3+ is positive: complete, intense circumferential membrane staining in more than 10% of tumour cells. IHC 2+ (weak to moderate complete staining in more than 10%) is equivocal: reflex ISH on the same specimen, or a new test on a new specimen.",
+   "source": "Wolff et al. · J Clin Oncol 2018;36:2105 (ASCO/CAP HER2 update)",
+   "url": "https://old-prod.asco.org/sites/new-www.asco.org/files/content-files/practice-and-guidelines/documents/2018-her2-testing-algorithms.pdf"
+  },
+  {
+   "id": "brc-f3",
+   "site": "breast",
+   "kind": "fact",
+   "domain": "Workup",
+   "level": "Guideline",
+   "title": "ER staining of 1% to 10% is reported as 'ER-low positive'",
+   "detail": "ASCO/CAP treats 1% to 100% ER staining as positive and eligible for endocrine therapy. Tumours at 1% to 10% carry a low-positive comment, because data are limited and the benefit appears modest.",
+   "source": "Allison et al. · J Clin Oncol 2020 (ASCO/CAP ER/PgR update; checked via ASCO Post report)",
+   "url": "https://ascopost.com/articles/2020/03-march/asco-and-cap-release-updated-guideline-on-estrogen-and-progesterone-testing-in-breast-cancer/"
+  },
+  {
+   "id": "brc-f4",
+   "site": "breast",
+   "kind": "fact",
+   "domain": "Workup",
+   "level": "Ph III",
+   "title": "TAILORx: node-negative HR+ disease with recurrence score 11 to 25 can usually skip chemotherapy",
+   "detail": "6,711 women randomised: endocrine therapy alone was non-inferior to chemoendocrine therapy (IDFS HR 1.08); 9-year IDFS 83.3% vs 84.3%. Exploratory: some chemotherapy benefit at age 50 or under with scores of 16 to 25.",
+   "source": "Sparano et al. · NEJM 2018;379:111",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6172658/"
+  },
+  {
+   "id": "brc-q3",
+   "site": "breast",
+   "kind": "quiz",
+   "domain": "Tx",
+   "level": "Ph III",
+   "title": "KATHERINE: residual invasive disease after neoadjuvant HER2 therapy. What did switching to T-DM1 do to 7-year IDFS and OS?",
+   "answer": "7-year IDFS 80.8% vs 67.1% with trastuzumab (HR 0.54). 7-year OS 89.1% vs 84.4% (HR 0.66). 1,486 patients, median follow-up about 8.4 years.",
+   "source": "Geyer et al. · NEJM 2025 (final OS; checked via ASCO Post report)",
+   "url": "https://ascopost.com/articles/2025/02-february/adjuvant-t-dm1-vs-trastuzumab-for-residual-her2-positive-breast-cancer-overall-survival-in-katherine/"
+  },
+  {
+   "id": "brc-f5",
+   "site": "breast",
+   "kind": "fact",
+   "domain": "Tx",
+   "level": "Ph II",
+   "title": "APT: 12 weeks of paclitaxel plus a year of trastuzumab for small node-negative HER2+ cancer",
+   "detail": "Tumours up to 3 cm, node-negative, 406 patients. Weekly paclitaxel 80 mg/m² with trastuzumab for 12 weeks, then trastuzumab to complete a year. 10-year IDFS 91.3%, recurrence-free interval 96.3%, OS 94.3%.",
+   "source": "Tolaney et al. · Lancet Oncol 2023 (10-year results; checked via ASCO Post report)",
+   "url": "https://ascopost.com/articles/2023/03-march/adjuvant-paclitaxel-and-trastuzumab-in-node-negative-her2-positive-breast-cancer-long-term-follow-up/"
+  },
+  {
+   "id": "brc-f6",
+   "site": "breast",
+   "kind": "fact",
+   "domain": "Tx",
+   "level": "Ph III",
+   "survival": true,
+   "title": "APHINITY: adjuvant pertuzumab helps node-positive, not node-negative, disease",
+   "detail": "6-year IDFS 91% vs 88% overall (HR 0.76). Node-positive: 88% vs 83% (HR 0.72). Node-negative: 95% in both arms (HR 1.02). OS HR 0.85, not significant.",
+   "source": "Piccart et al. · J Clin Oncol 2021 (6-year follow-up; checked via ASCO Post report)",
+   "url": "https://ascopost.com/articles/2021/02-february/addition-of-adjuvant-pertuzumab-to-chemotherapy-plus-trastuzumab-in-early-her2-positive-breast-cancer/"
+  },
+  {
+   "id": "brc-q4",
+   "site": "breast",
+   "kind": "quiz",
+   "domain": "Tx",
+   "level": "Ph III",
+   "title": "monarchE: high-risk node-positive HR+/HER2− early breast cancer. What did 2 years of abemaciclib add?",
+   "answer": "7-year IDFS 77.4% vs 70.9% (HR 0.73) and 7-year OS 86.8% vs 85.0% (HR 0.84). Abemaciclib 150 mg twice daily for 2 years with endocrine therapy. Cohort 1 high risk: 4 or more nodes, or 1 to 3 nodes with grade 3 or a tumour of 5 cm or more.",
+   "source": "Johnston et al. · Ann Oncol 2025 (OS analysis; checked via OncLive report)",
+   "url": "https://www.onclive.com/view/abemaciclib-plus-endocrine-therapy-provides-os-benefit-in-hr-her2-negative-breast-cancer"
+  },
+  {
+   "id": "brc-f7",
+   "site": "breast",
+   "kind": "fact",
+   "domain": "Tx",
+   "level": "Ph III",
+   "survival": true,
+   "title": "TEXT and SOFT: exemestane beats tamoxifen when given with ovarian suppression",
+   "detail": "4,690 premenopausal women, median follow-up 13 years. 12-year DFS 4.6 points better (HR 0.79); distant recurrence-free interval 1.8 points better (HR 0.83). OS 90.1% vs 89.1%, not significant overall, but 3.3 points better in those who had chemotherapy.",
+   "source": "TEXT and SOFT investigators · J Clin Oncol 2023;41:1376",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/36521078/"
+  },
+  {
+   "id": "brc-f8",
+   "site": "breast",
+   "kind": "fact",
+   "domain": "Tx",
+   "level": "Ph III",
+   "survival": true,
+   "title": "OlympiA: a year of olaparib for germline BRCA, high-risk HER2− early breast cancer",
+   "detail": "Olaparib 300 mg twice daily for 1 year after standard therapy, 1,836 patients. OS benefit significant (HR 0.68). At 6 years: IDFS 79.6% vs 70.3% and OS 87.5% vs 83.2%.",
+   "source": "Geyer et al. · Ann Oncol 2022;33:1250 (6-year figures from SABCS 2024, via ASCO Post)",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10207856/"
+  },
+  {
+   "id": "brc-q5",
+   "site": "breast",
+   "kind": "quiz",
+   "domain": "Tx",
+   "level": "Ph III",
+   "title": "KEYNOTE-522, early TNBC: what did adding pembrolizumab to neoadjuvant chemotherapy do to pCR and 5-year OS?",
+   "answer": "pCR 64.8% vs 51.2%. 5-year OS 86.6% vs 81.7% (HR 0.66); 5-year EFS 81.2% vs 72.2% (HR 0.65). Paclitaxel plus carboplatin, then AC or EC, with pembrolizumab continued for up to 9 adjuvant cycles.",
+   "source": "Schmid et al. · NEJM 2024 (OS analysis; checked via ASCO Post report)",
+   "url": "https://ascopost.com/articles/2024/12-december/overall-survival-analysis-confirms-pembrolizumab-regimen-as-standard-of-care-for-triple-negative-breast-cancer/"
+  },
+  {
+   "id": "brc-f9",
+   "site": "breast",
+   "kind": "fact",
+   "domain": "Tx",
+   "level": "Ph III",
+   "survival": true,
+   "title": "CREATE-X: capecitabine for residual disease after neoadjuvant chemotherapy, biggest gain in TNBC",
+   "detail": "910 HER2− patients. 5-year DFS 74.1% vs 67.6% (HR 0.70); OS 89.2% vs 83.6% (HR 0.59). TNBC subgroup: DFS 69.8% vs 56.1%, OS 78.8% vs 70.3%. Hand-foot syndrome in 73.4%.",
+   "source": "Masuda et al. · NEJM 2017;376:2147 (checked via Kyoto University report)",
+   "url": "https://www.kyoto-u.ac.jp/en/research/research_results/2017/170601_2.html"
+  },
+  {
+   "id": "brc-f10",
+   "site": "breast",
+   "kind": "fact",
+   "domain": "Tx",
+   "level": "Ph III",
+   "survival": true,
+   "title": "ASCENT: sacituzumab govitecan in pretreated metastatic TNBC",
+   "detail": "After 2 or more chemotherapy regimens: median OS 12.1 vs 6.7 months (HR 0.48); PFS 5.6 vs 1.7 months (HR 0.41); response 35% vs 5%. Dose 10 mg/kg on days 1 and 8 every 21 days.",
+   "source": "Bardia et al. · NEJM 2021;384:1529 (checked via ASCO Post report)",
+   "url": "https://ascopost.com/articles/2021/08-august/sacituzumab-govitecan-hziy-vs-single-agent-chemotherapy-in-relapsed-or-refractory-metastatic-triple-negative-breast-cancer/"
+  },
+  {
+   "id": "brc-x1",
+   "site": "breast",
+   "kind": "fact",
+   "domain": "Tx",
+   "level": "Ph III",
+   "survival": true,
+   "title": "KEYNOTE-355: first-line pembrolizumab plus chemotherapy in metastatic TNBC with PD-L1 CPS 10 or more",
+   "detail": "CPS 10 or more: median OS 23.0 vs 16.1 months (HR 0.73). CPS 1 or more: 17.6 vs 16.0 months (HR 0.86), not significant.",
+   "source": "Cortes et al. · NEJM 2022 (final OS; checked via ASCO Post report)",
+   "url": "https://ascopost.com/articles/2022/07-july/overall-survival-with-the-addition-of-pembrolizumab-to-chemotherapy-in-advanced-triple-negative-breast-cancer/"
+  },
+  {
+   "id": "brc-q6",
+   "site": "breast",
+   "kind": "quiz",
+   "domain": "Tx",
+   "level": "Ph III",
+   "title": "DESTINY-Breast04: what counts as HER2-low, and what did T-DXd achieve over chemotherapy?",
+   "answer": "HER2-low is IHC 1+, or IHC 2+ without ISH amplification. In 557 patients after 1 or 2 chemotherapy lines: median PFS 9.9 vs 5.1 months and OS 23.4 vs 16.8 months. Any-grade ILD in 12.1%.",
+   "source": "Modi et al. · NEJM 2022 (checked via ASCO Post report)",
+   "url": "https://ascopost.com/articles/2022/06-june/destiny-breast04-trial-t-dxd-significantly-improves-survival-in-patients-with-her2-low-metastatic-breast-cancer/"
+  },
+  {
+   "id": "brc-f11",
+   "site": "breast",
+   "kind": "fact",
+   "domain": "Tx",
+   "level": "Ph III",
+   "survival": true,
+   "title": "MONALEESA-2: first-line ribociclib plus letrozole adds a year of median survival",
+   "detail": "HR+/HER2− advanced disease, 668 patients: median OS 63.9 vs 51.4 months (HR 0.76). 6-year OS 44.2% vs 32.0%.",
+   "source": "Hortobagyi et al. · NEJM 2022 (final OS; checked via ASCO Post report)",
+   "url": "https://ascopost.com/articles/2022/03-march/final-overall-survival-analysis-of-monaleesa-2/"
+  },
+  {
+   "id": "brc-f12",
+   "site": "breast",
+   "kind": "fact",
+   "domain": "Tx",
+   "level": "Ph III",
+   "survival": true,
+   "title": "CLEOPATRA: pertuzumab, trastuzumab and docetaxel first line in HER2+ metastatic disease",
+   "detail": "Median OS 57.1 vs 40.8 months (HR 0.69). 8-year OS 37% vs 23%.",
+   "source": "Swain et al. · Lancet Oncol 2020 (end-of-study results; checked via ASCO Post report)",
+   "url": "https://ascopost.com/articles/2020/03-march/end-of-study-results-from-cleopatra/"
+  },
+  {
+   "id": "brc-x2",
+   "site": "breast",
+   "kind": "fact",
+   "domain": "Tx",
+   "level": "Ph III",
+   "survival": true,
+   "title": "DESTINY-Breast03: T-DXd beats T-DM1 after trastuzumab and a taxane",
+   "detail": "Median PFS 28.8 vs 6.8 months (HR 0.33). OS HR 0.64; 24-month OS 77.4% vs 69.9%. Drug-related ILD 15% vs 3%.",
+   "source": "Hurvitz et al. · Lancet 2023;401:105 (checked via ASCO Post report)",
+   "url": "https://ascopost.com/articles/2023/03-march/destiny-breast03-t-dxd-improves-overall-survival-vs-t-dm1-in-previously-treated-her2-positive-metastatic-breast-cancer/"
+  },
+  {
+   "id": "brc-q7",
+   "site": "breast",
+   "kind": "quiz",
+   "domain": "F/U",
+   "level": "Guideline",
+   "title": "After curative treatment, what routine follow-up does ASCO advise for an asymptomatic patient?",
+   "answer": "History and exam every 3 to 6 months for 3 years, every 6 to 12 months in years 4 and 5, then yearly, with yearly mammography. No routine tumour markers (CEA, CA 15-3, CA 27.29), blood counts, liver tests, or CT, bone or PET scans.",
+   "source": "ASCO surveillance guideline, summarised in Smith · J Oncol Pract 2013;9:65",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3545667/"
+  },
+  {
+   "id": "brc-f13",
+   "site": "breast",
+   "kind": "fact",
+   "domain": "F/U",
+   "level": "Ph III",
+   "survival": true,
+   "title": "ATLAS: 10 years of tamoxifen beats 5 in ER-positive disease",
+   "detail": "Years 5 to 14: breast cancer mortality 12.2% vs 15.0%, recurrence 21.4% vs 25.1%. Endometrial cancer 3.1% vs 1.6% across all women.",
+   "source": "Davies et al. · Lancet 2013;381:805",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3596060/"
+  },
+  {
+   "id": "brc-f14",
+   "site": "breast",
+   "kind": "fact",
+   "domain": "F/U",
+   "level": "Meta-analysis",
+   "survival": true,
+   "title": "Adjuvant bisphosphonates cut bone recurrence and breast cancer deaths after menopause",
+   "detail": "18,766 women in 26 trials. Postmenopausal women over 10 years: bone recurrence 6.6% vs 8.8%, breast cancer death 14.7% vs 18.0%. No effect before menopause.",
+   "source": "EBCTCG · Lancet 2015 (checked via NCI summary)",
+   "url": "https://www.cancer.gov/types/breast/research/adjuvant-bisphosphonates-meta-analysis"
   }
  ]
 }
