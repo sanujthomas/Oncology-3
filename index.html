@@ -24,6 +24,8 @@ button{font:inherit;color:inherit}
 header{background:var(--teal);color:#fff}
 :root.night:not([data-theme]) header,:root[data-theme=dark] header{background:#0f2e2d}
 header .wrap{padding-top:28px;padding-bottom:0}
+.brand{display:flex;align-items:center;gap:14px}
+.brand img{flex:none;width:clamp(52px,13vw,64px);height:auto;filter:drop-shadow(0 2px 6px rgba(0,0,0,.22))}
 h1{font-size:clamp(32px,7vw,46px);line-height:1.05;margin:0;font-weight:750;letter-spacing:-.01em}
 .sub{margin:8px 0 0;opacity:.92;font-size:16px}
 .sub b{font-weight:650}
@@ -95,7 +97,7 @@ h2{font-size:20px;line-height:1.2;margin:0 0 12px}
 <body>
 <header>
   <div class="wrap">
-    <h1>Oncology 3</h1>
+    <div class="brand"><img src="logo.png" alt="" width="64" height="64"><h1>Oncology 3</h1></div>
     <p class="sub" id="sub">Three things to learn today in oncology</p>
     <nav aria-label="Sections">
       <a href="#today" id="nav-today">Today</a>
