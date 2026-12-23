@@ -535,7 +535,12 @@ addEventListener('beforeinstallprompt', e => { e.preventDefault(); deferred = e;
 $('installBtn').addEventListener('click', async () => { if (!deferred) return; deferred.prompt(); try { await deferred.userChoice; } catch(e) {} deferred = null; $('installBtn').style.display = 'none'; });
 
 // Offline support: works when hosted on its own https address; refused quietly inside Claude's preview.
-try { if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js').catch(() => {}); } catch(e) {}
+try { if ('serviceWorker' in navigator && location.protocol === 'https:') {
+  // When a newer version takes over an already-open page, reload once so the new page shows straight away.
+  const hadSW = !!navigator.serviceWorker.controller; let reloaded = false;
+  navigator.serviceWorker.addEventListener('controllerchange', () => { if (hadSW && !reloaded) { reloaded = true; location.reload(); } });
+  navigator.serviceWorker.register('sw.js', {updateViaCache: 'none'}).then(r => r.update()).catch(() => {});
+} } catch(e) {}
 
 const fmtDate = s => { const c = new Date(s + 'T00:00:00'); return isNaN(c) ? '' : c.toLocaleDateString(undefined, {day:'numeric', month:'short', year:'numeric'}); };
 route();

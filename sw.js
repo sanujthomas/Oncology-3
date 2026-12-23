@@ -1,9 +1,12 @@
 // Oncology 3 offline cache. Bump VERSION when points.json, scores.json or the page changes.
-const VERSION = 'onc3-v14';
+const VERSION = 'onc3-v15';
 const FILES = ['./', './index.html', './privacy.html', './points.json', './scores.json', './manifest.webmanifest',
   './logo.png', './icon-192.png', './icon-512.png', './icon-maskable.png', './apple-touch-icon.png'];
 self.addEventListener('install', e => {
-  e.waitUntil(caches.open(VERSION).then(c => c.addAll(FILES)).then(() => self.skipWaiting()));
+  // cache: 'reload' skips the browser's own HTTP cache, so a new version never stores an old copy.
+  e.waitUntil(caches.open(VERSION)
+    .then(c => c.addAll(FILES.map(f => new Request(f, {cache: 'reload'}))))
+    .then(() => self.skipWaiting()));
 });
 self.addEventListener('activate', e => {
   e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== VERSION).map(k => caches.delete(k))))
@@ -12,12 +15,18 @@ self.addEventListener('activate', e => {
 self.addEventListener('fetch', e => {
   const u = new URL(e.request.url);
   if (e.request.method !== 'GET' || u.origin !== location.origin) return;
-  // Network first for the point bank and scores so updates arrive; cache first for the rest.
-  if (u.pathname.endsWith('points.json') || u.pathname.endsWith('scores.json')) {
-    e.respondWith(fetch(e.request).then(r => {
-      const copy = r.clone(); caches.open(VERSION).then(c => c.put(e.request, copy)); return r;
-    }).catch(() => caches.match(e.request)));
+  const p = u.pathname;
+  const fresh = e.request.mode === 'navigate' || p.endsWith('/') || p.endsWith('.html') ||
+    p.endsWith('.json') || p.endsWith('.webmanifest');
+  if (fresh) {
+    // Network first for the pages and data, so changes show on the next open; cached copy when offline.
+    e.respondWith(fetch(u.href, {cache: 'no-cache'}).then(r => {
+      if (r.ok) { const copy = r.clone(); caches.open(VERSION).then(c => c.put(e.request, copy)); }
+      return r;
+    }).catch(() => caches.match(e.request, {ignoreSearch: true})
+      .then(m => m || caches.match('./index.html'))));
     return;
   }
-  e.respondWith(caches.match(e.request).then(m => m || fetch(e.request)));
+  // Cache first for pictures and other files that rarely change.
+  e.respondWith(caches.match(e.request, {ignoreSearch: true}).then(m => m || fetch(e.request)));
 });
