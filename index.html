@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>Oncology 3</title>
-<meta name="claude:search" content="Oncology 3 is a daily study app for medical oncology residents: three points a day, one quiz with a tap-to-reveal answer and two facts, each with an evidence tag and a source link. It follows a weekly tumour-site plan, has a browse view with search and a review list, and uses a white page by day and a dark page at night with teal highlights. Like a flashcard or daily-learning app.">
+<meta name="claude:search" content="Oncology 3 is a daily study app for medical oncology residents: three points a day, one quiz with a tap-to-reveal answer and two facts, each with an evidence tag and a source link. It follows a weekly tumour-site plan, has a browse view with search and a review list, and uses a white page from 6 am and a dark page from 6 pm with teal highlights. Like a flashcard or daily-learning app.">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#0d8080">
 <link rel="manifest" href="manifest.webmanifest">
@@ -90,6 +90,7 @@ h2{font-size:20px;line-height:1.2;margin:0 0 12px}
 @media(prefers-reduced-motion:no-preference){.ans{animation:fade .2s ease}@keyframes fade{from{opacity:0}to{opacity:1}}}
 @media(max-width:420px){.row{grid-template-columns:58px minmax(0,1fr)}.tab{font-size:13px}}
 </style>
+<script>{const h=new Date().getHours();if(h<6||h>=18){document.documentElement.classList.add('night');document.querySelector('meta[name=theme-color]').setAttribute('content','#0f2e2d');}}</script>
 </head>
 <body>
 <header>
@@ -160,9 +161,17 @@ const DAYS = ['Mon','Tue','Wed','Thu','Fri','Sat','Sun'];
 const DOMAIN = {Epi:'Epi', Workup:'Workup', Tx:'Tx', 'F/U':'F/U'};
 let bank = null, byId = {}, marks = {}, filter = 'All', siteFilter = 'all', viewDay = null, viewSite = null, planSite = null;
 
-// Day and night: white from 6 am to 7 pm, dark otherwise, unless the viewer sets a theme.
-function setNight(){ const h = new Date().getHours(); root.classList.toggle('night', h < 6 || h >= 19); }
+// Day and night on the phone's own clock: white from 6 am to 6 pm, dark from 6 pm to 6 am.
+// Checked every minute and whenever the app comes back on screen, so it switches without a reload.
+function setNight(){
+  const h = new Date().getHours(), night = h < 6 || h >= 18;
+  root.classList.toggle('night', night);
+  const m = document.querySelector('meta[name=theme-color]');
+  if (m) m.setAttribute('content', night ? '#0f2e2d' : '#0d8080');
+}
 setNight(); setInterval(setNight, 60000);
+document.addEventListener('visibilitychange', () => { if (!document.hidden) setNight(); });
+addEventListener('pageshow', setNight); addEventListener('focus', setNight);
 
 try { marks = JSON.parse(localStorage.getItem('onc3-marks') || '{}') || {}; } catch(e) { marks = {}; }
 function saveMarks(){ try { localStorage.setItem('onc3-marks', JSON.stringify(marks)); } catch(e) {} }

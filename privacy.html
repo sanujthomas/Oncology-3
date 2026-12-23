@@ -26,7 +26,7 @@ li{margin-bottom:6px}
 .box{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin-top:22px}
 .mute{color:var(--mute);font-size:14px}
 </style>
-<script>{const h=new Date().getHours();if(h<6||h>=19)document.documentElement.classList.add('night');}</script>
+<script>{const r=document.documentElement,f=()=>{const h=new Date().getHours(),n=h<6||h>=18;r.classList.toggle('night',n);const m=document.querySelector('meta[name=theme-color]');if(m)m.setAttribute('content',n?'#0f2e2d':'#0d8080');};f();setInterval(f,60000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)f();});}</script>
 </head>
 <body>
 <header>
