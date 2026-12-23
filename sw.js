@@ -1,5 +1,5 @@
 // Oncology 3 offline cache. Bump VERSION when points.json or the page changes.
-const VERSION = 'onc3-v6';
+const VERSION = 'onc3-v7';
 const FILES = ['./', './index.html', './privacy.html', './points.json', './manifest.webmanifest',
   './icon-192.png', './icon-512.png', './icon-maskable.png', './apple-touch-icon.png'];
 self.addEventListener('install', e => {
