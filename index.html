@@ -78,6 +78,15 @@ h2{font-size:20px;line-height:1.2;margin:0 0 12px}
 .install h3{margin:0 0 6px;font-size:17px}
 .install p{margin:0 0 6px;font-size:15px}
 #installBtn{display:none}
+.links{display:flex;flex-wrap:wrap;gap:4px 18px;margin-top:8px}
+.linkbtn{background:none;border:0;padding:0;color:var(--teal);text-decoration:underline;cursor:pointer;font-size:14px}
+.ack{position:fixed;inset:0;z-index:20;background:rgba(5,20,20,.55);display:flex;align-items:flex-end;justify-content:center;padding:16px}
+.ack[hidden]{display:none}
+.ack .panel{background:var(--bg);color:var(--ink);border-radius:18px;max-width:520px;width:100%;padding:20px 20px 18px;border-top:6px solid var(--teal);box-shadow:0 10px 40px rgba(0,0,0,.25);max-height:90vh;overflow:auto}
+.ack h2{margin:0 0 10px}
+.ack p{margin:0 0 10px;font-size:15px}
+.ack .reveal{width:100%;margin-top:8px}
+@media(min-width:600px){.ack{align-items:center}}
 @media(prefers-reduced-motion:no-preference){.ans{animation:fade .2s ease}@keyframes fade{from{opacity:0}to{opacity:1}}}
 @media(max-width:420px){.row{grid-template-columns:58px minmax(0,1fr)}.tab{font-size:13px}}
 </style>
@@ -126,8 +135,21 @@ h2{font-size:20px;line-height:1.2;margin:0 0 12px}
     <div id="allList"></div>
   </section>
 
-  <p class="note"><b>For education only.</b> Every figure was checked against the linked source <span id="checked">(colorectal on 17 Dec 2026, breast on 22 Dec 2026)</span>, but guidelines and doses change. Check the current guideline and the full paper before using a point in patient care.</p>
+  <div class="note">
+    <p style="margin:0"><b>For education only.</b> Oncology 3 is a study aid for clinicians in training. It is not medical advice and does not replace clinical judgement. Every figure was checked against the linked source <span id="checked">(colorectal on 17 Dec 2026, breast on 22 Dec 2026)</span>, but guidelines, approvals and doses change. Check the current guideline, drug label and full paper before using a point in patient care.</p>
+    <p class="links"><button type="button" class="linkbtn" id="showAck">Disclaimer</button><a href="privacy.html">Privacy policy</a></p>
+  </div>
 </main>
+
+<div class="ack" id="ack" role="dialog" aria-modal="true" aria-labelledby="ackHead" hidden>
+  <div class="panel">
+    <h2 id="ackHead">Before you start</h2>
+    <p>Oncology 3 is for <b>education only</b>, for doctors and other clinicians in training.</p>
+    <p>It is not medical advice and is not for patients to make treatment decisions. Guidelines, approvals and doses change, so check the current guideline and drug label before using any point in patient care.</p>
+    <p>The app has no accounts or tracking. Your quiz marks stay on this device. <a href="privacy.html">Privacy policy</a></p>
+    <button type="button" class="reveal" id="ackOk">I understand</button>
+  </div>
+</div>
 
 <script>
 {
@@ -279,6 +301,15 @@ addEventListener('claude:export', e => {
   if (!bank) return;
   e.detail.setRows('#allList', bank.points.map(p => ({Site: siteName(p.site), Type: p.kind === 'quiz' ? 'Quiz' : 'Fact', Domain: p.domain, Evidence: p.level, Point: p.title, Answer: p.answer || p.detail, Source: p.source, Link: p.url || '', 'My mark': marks[p.id] || ''})));
 });
+
+// Educational-use notice: shown on first open, and again from the footer.
+function openAck(){ $('ack').hidden = false; $('ackOk').focus(); }
+function closeAck(){ $('ack').hidden = true; try { localStorage.setItem('onc3-ack', '1'); } catch(e) {} }
+$('ackOk').addEventListener('click', closeAck);
+$('showAck').addEventListener('click', openAck);
+addEventListener('keydown', e => { if (e.key === 'Escape' && !$('ack').hidden) closeAck(); });
+let acked = false; try { acked = localStorage.getItem('onc3-ack') === '1'; } catch(e) {}
+if (!acked) openAck();
 
 // Install prompt on Android Chrome, when hosted on its own address
 let deferred = null;
