@@ -1,0 +1,3102 @@
+{
+ "checked": "2026-12-23",
+ "groups": [
+  {
+   "id": "general",
+   "name": "Fitness"
+  },
+  {
+   "id": "response",
+   "name": "Response"
+  },
+  {
+   "id": "tox",
+   "name": "Toxicity & support"
+  },
+  {
+   "id": "heme",
+   "name": "Lymphoma & myeloma"
+  },
+  {
+   "id": "gu",
+   "name": "Kidney, testis, prostate"
+  },
+  {
+   "id": "liver",
+   "name": "Liver & GI"
+  },
+  {
+   "id": "breast",
+   "name": "Breast"
+  },
+  {
+   "id": "sarcoma",
+   "name": "Sarcoma & GIST"
+  },
+  {
+   "id": "bone",
+   "name": "Bone & spine"
+  }
+ ],
+ "scores": [
+  {
+   "id": "ecog",
+   "group": "general",
+   "name": "ECOG performance status",
+   "use": "Fitness grade used for trial entry and most treatment decisions.",
+   "tables": [
+    {
+     "head": [
+      "ECOG",
+      "Definition",
+      "Karnofsky usually equated"
+     ],
+     "rows": [
+      [
+       "0",
+       "Fully active; carries on all pre-disease activity without restriction",
+       "100–90"
+      ],
+      [
+       "1",
+       "Restricted in strenuous activity but walking about; can do light or sedentary work",
+       "80–70"
+      ],
+      [
+       "2",
+       "Walking about and capable of all self-care, but unable to work; up and about more than 50% of waking hours",
+       "60–50"
+      ],
+      [
+       "3",
+       "Capable of only limited self-care; in bed or chair more than 50% of waking hours",
+       "40–30"
+      ],
+      [
+       "4",
+       "Completely disabled; no self-care; totally confined to bed or chair",
+       "20–10"
+      ],
+      [
+       "5",
+       "Dead",
+       "0"
+      ]
+     ]
+    }
+   ],
+   "notes": [
+    "ECOG-ACRIN gives the Karnofsky pairing as one commonly used mapping, not an exact conversion."
+   ],
+   "source": "Oken MM et al. Am J Clin Oncol 1982;5:649–55. Wording checked at ECOG-ACRIN's scale page.",
+   "url": "https://ecog-acrin.org/scale"
+  },
+  {
+   "id": "kps",
+   "group": "general",
+   "name": "Karnofsky performance status (KPS)",
+   "use": "0–100 fitness scale; used in IMDC, MSKCC and brain-metastasis tools.",
+   "tables": [
+    {
+     "head": [
+      "KPS",
+      "Definition"
+     ],
+     "rows": [
+      [
+       "100",
+       "Normal, no complaints, no evidence of disease"
+      ],
+      [
+       "90",
+       "Able to carry on normal activity; minor signs or symptoms"
+      ],
+      [
+       "80",
+       "Normal activity with effort; some signs or symptoms"
+      ],
+      [
+       "70",
+       "Cares for self; unable to carry on normal activity or active work"
+      ],
+      [
+       "60",
+       "Needs occasional help but cares for most personal needs"
+      ],
+      [
+       "50",
+       "Needs considerable help and frequent medical care"
+      ],
+      [
+       "40",
+       "Disabled; needs special care and help"
+      ],
+      [
+       "30",
+       "Severely disabled; hospital admission indicated, death not imminent"
+      ],
+      [
+       "20",
+       "Very sick; admission and active supportive care needed"
+      ],
+      [
+       "10",
+       "Moribund"
+      ],
+      [
+       "0",
+       "Dead"
+      ]
+     ]
+    }
+   ],
+   "source": "Karnofsky and Burchenal 1949. Wording checked at ECOG-ACRIN and ESMO OncologyPRO performance-scale pages.",
+   "url": "https://oncologypro.esmo.org/oncology-in-practice/practice-tools/performance-scales"
+  },
+  {
+   "id": "g8",
+   "group": "general",
+   "name": "G8 geriatric screening tool",
+   "use": "Screens older adults with cancer for who needs a full geriatric assessment.",
+   "calc": {
+    "type": "sum",
+    "items": [
+     {
+      "label": "Food intake fell over the last 3 months (appetite, digestion, chewing, swallowing)",
+      "options": [
+       {
+        "t": "Severe decrease",
+        "p": 0
+       },
+       {
+        "t": "Moderate decrease",
+        "p": 1
+       },
+       {
+        "t": "No decrease",
+        "p": 2
+       }
+      ]
+     },
+     {
+      "label": "Weight loss in the last 3 months",
+      "options": [
+       {
+        "t": "More than 3 kg",
+        "p": 0
+       },
+       {
+        "t": "Does not know",
+        "p": 1
+       },
+       {
+        "t": "1–3 kg",
+        "p": 2
+       },
+       {
+        "t": "None",
+        "p": 3
+       }
+      ]
+     },
+     {
+      "label": "Mobility",
+      "options": [
+       {
+        "t": "Bed or chair bound",
+        "p": 0
+       },
+       {
+        "t": "Out of bed or chair, does not go out",
+        "p": 1
+       },
+       {
+        "t": "Goes out",
+        "p": 2
+       }
+      ]
+     },
+     {
+      "label": "Neuropsychological problems",
+      "options": [
+       {
+        "t": "Severe dementia or depression",
+        "p": 0
+       },
+       {
+        "t": "Mild dementia",
+        "p": 1
+       },
+       {
+        "t": "None",
+        "p": 2
+       }
+      ]
+     },
+     {
+      "label": "BMI (kg/m²)",
+      "options": [
+       {
+        "t": "Under 19",
+        "p": 0
+       },
+       {
+        "t": "19 to under 21",
+        "p": 1
+       },
+       {
+        "t": "21 to under 23",
+        "p": 2
+       },
+       {
+        "t": "23 or more",
+        "p": 3
+       }
+      ]
+     },
+     {
+      "label": "More than 3 prescription drugs a day",
+      "options": [
+       {
+        "t": "Yes",
+        "p": 0
+       },
+       {
+        "t": "No",
+        "p": 1
+       }
+      ]
+     },
+     {
+      "label": "Own health compared with people of the same age",
+      "options": [
+       {
+        "t": "Not as good",
+        "p": 0
+       },
+       {
+        "t": "Does not know",
+        "p": 0.5
+       },
+       {
+        "t": "As good",
+        "p": 1
+       },
+       {
+        "t": "Better",
+        "p": 2
+       }
+      ]
+     },
+     {
+      "label": "Age",
+      "options": [
+       {
+        "t": "Over 85",
+        "p": 0
+       },
+       {
+        "t": "80–85",
+        "p": 1
+       },
+       {
+        "t": "Under 80",
+        "p": 2
+       }
+      ]
+     }
+    ],
+    "max": 17,
+    "bands": [
+     {
+      "min": 0,
+      "max": 14,
+      "label": "14 or less: abnormal",
+      "detail": "Do a comprehensive geriatric assessment."
+     },
+     {
+      "min": 14.5,
+      "max": 17,
+      "label": "Over 14: normal screen",
+      "detail": "Keep watching for frailty during treatment."
+     }
+    ]
+   },
+   "source": "Bellera CA et al. Ann Oncol 2012;23:2166–72. Item points checked at MDCalc; cut-off also at Harvard eFrailty (both secondary).",
+   "url": "https://www.mdcalc.com/calc/10426/g8-geriatric-screening-tool",
+   "secondary": true
+  },
+  {
+   "id": "recist",
+   "group": "response",
+   "name": "RECIST 1.1",
+   "use": "Response of solid tumours on CT or MRI.",
+   "tables": [
+    {
+     "caption": "What can be measured",
+     "head": [
+      "Item",
+      "Rule"
+     ],
+     "rows": [
+      [
+       "Measurable lesion",
+       "Longest diameter 10 mm or more on CT with slices of 5 mm or less (otherwise at least twice the slice thickness); 20 mm on chest X-ray"
+      ],
+      [
+       "Measurable lymph node",
+       "Short axis 15 mm or more"
+      ],
+      [
+       "Pathological but non-measurable node",
+       "Short axis 10 to under 15 mm"
+      ],
+      [
+       "Normal node",
+       "Short axis under 10 mm"
+      ],
+      [
+       "Target lesions",
+       "Up to 5 in total, up to 2 per organ"
+      ]
+     ]
+    },
+    {
+     "caption": "Target lesion response",
+     "head": [
+      "Response",
+      "Definition"
+     ],
+     "rows": [
+      [
+       "CR",
+       "All target lesions gone; any pathological node now under 10 mm short axis"
+      ],
+      [
+       "PR",
+       "At least 30% fall in the sum of diameters from baseline"
+      ],
+      [
+       "PD",
+       "At least 20% rise in the sum from the smallest sum on study (nadir) and at least 5 mm absolute rise; or any new lesion"
+      ],
+      [
+       "SD",
+       "Neither PR nor PD, judged against the nadir"
+      ]
+     ]
+    }
+   ],
+   "notes": [
+    "Confirmation of CR or PR (usually 4 weeks later) is needed only in non-randomised trials where response is the primary end point."
+   ],
+   "source": "Eisenhauer EA et al. Eur J Cancer 2009;45:228–47. Checked in the NCI/CTEP copy of the guideline.",
+   "url": "https://dctd.cancer.gov/research/ctep-trials/for-sites/recist-guidelines-v11.pdf"
+  },
+  {
+   "id": "irecist",
+   "group": "response",
+   "name": "iRECIST",
+   "use": "RECIST adapted for immunotherapy trials, allowing for pseudoprogression.",
+   "tables": [
+    {
+     "head": [
+      "Category",
+      "Meaning"
+     ],
+     "rows": [
+      [
+       "iCR, iPR, iSD",
+       "As CR, PR and SD in RECIST 1.1"
+      ],
+      [
+       "iUPD",
+       "Unconfirmed progression: meets RECIST 1.1 progression, not yet confirmed"
+      ],
+      [
+       "iCPD",
+       "Confirmed progression on the next scan, done 4–8 weeks after iUPD"
+      ]
+     ]
+    },
+    {
+     "caption": "What confirms iUPD",
+     "head": [
+      "Where progression started",
+      "Confirmed by"
+     ],
+     "rows": [
+      [
+       "Target lesions",
+       "Sum rises by 5 mm or more from the iUPD sum"
+      ],
+      [
+       "Non-target lesions",
+       "Further growth from iUPD"
+      ],
+      [
+       "New lesions",
+       "More new lesions, or growth of the new ones (5 mm or more in the sum of new target lesions, any growth of new non-target lesions)"
+      ],
+      [
+       "Another category",
+       "RECIST 1.1 progression appearing in a category that had not progressed before"
+      ]
+     ]
+    }
+   ],
+   "notes": [
+    "If the next scan shows iCR, iPR or iSD instead, the clock resets: progression must happen again against the nadir and be confirmed again."
+   ],
+   "source": "Seymour L et al. Lancet Oncol 2017;18:e143–52 (PMC full text).",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5648544"
+  },
+  {
+   "id": "lugano",
+   "group": "response",
+   "name": "Lugano response and the 5-point (Deauville) scale",
+   "use": "PET-CT and CT response in Hodgkin and non-Hodgkin lymphoma.",
+   "tables": [
+    {
+     "caption": "PET 5-point scale",
+     "head": [
+      "Score",
+      "FDG uptake"
+     ],
+     "rows": [
+      [
+       "1",
+       "No uptake above background"
+      ],
+      [
+       "2",
+       "Uptake at or below mediastinum"
+      ],
+      [
+       "3",
+       "Above mediastinum but at or below liver"
+      ],
+      [
+       "4",
+       "Moderately above liver"
+      ],
+      [
+       "5",
+       "Markedly above liver and/or new lesions"
+      ],
+      [
+       "X",
+       "New uptake unlikely to be lymphoma"
+      ]
+     ]
+    },
+    {
+     "caption": "PET-based response",
+     "head": [
+      "Response",
+      "Definition"
+     ],
+     "rows": [
+      [
+       "Complete metabolic",
+       "Score 1, 2 or 3, with or without a residual mass (score 3 depends on the setting)"
+      ],
+      [
+       "Partial metabolic",
+       "Score 4 or 5 with uptake lower than baseline"
+      ],
+      [
+       "No metabolic response",
+       "Score 4 or 5 with no real change from baseline"
+      ],
+      [
+       "Progressive metabolic",
+       "Score 4 or 5 with higher uptake and/or new FDG-avid lymphoma"
+      ]
+     ]
+    },
+    {
+     "caption": "CT-based response",
+     "head": [
+      "Response",
+      "Definition"
+     ],
+     "rows": [
+      [
+       "Partial",
+       "50% or greater fall in the sum of products of diameters (SPD) of up to 6 target lesions"
+      ],
+      [
+       "Stable",
+       "Less than 50% fall in SPD, no progression"
+      ],
+      [
+       "Progressive",
+       "A single node or lesion with longest diameter over 1.5 cm and product of diameters up 50% or more from nadir (plus a rise in a diameter of 0.5 cm for lesions up to 2 cm, 1.0 cm above 2 cm); or new or recurrent splenomegaly, a new node over 1.5 cm or a new extranodal site over 1.0 cm"
+      ]
+     ]
+    }
+   ],
+   "source": "Cheson BD et al. J Clin Oncol 2014;32:3059–67 (PMC full text). The paper calls it the 5-point scale.",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4979083"
+  },
+  {
+   "id": "ctcae",
+   "group": "tox",
+   "name": "CTCAE v5.0 grades",
+   "use": "General meaning of adverse-event grades 1 to 5.",
+   "tables": [
+    {
+     "head": [
+      "Grade",
+      "Meaning"
+     ],
+     "rows": [
+      [
+       "1",
+       "Mild; no or mild symptoms; clinical or test findings only; no intervention needed"
+      ],
+      [
+       "2",
+       "Moderate; minimal, local or non-invasive intervention; limits age-appropriate instrumental ADL"
+      ],
+      [
+       "3",
+       "Severe or medically significant but not immediately life-threatening; admission or longer stay; disabling; limits self-care ADL"
+      ],
+      [
+       "4",
+       "Life-threatening; urgent intervention needed"
+      ],
+      [
+       "5",
+       "Death related to the adverse event"
+      ]
+     ]
+    }
+   ],
+   "notes": [
+    "Instrumental ADL: cooking, shopping, using the phone, managing money. Self-care ADL: bathing, dressing, feeding, using the toilet, taking medicines, not bedridden.",
+    "Each event has its own grade definitions in the full CTCAE; these are the general rules. NCI has also published CTCAE v6.0."
+   ],
+   "source": "NCI Common Terminology Criteria for Adverse Events v5.0, 27 Nov 2017.",
+   "url": "https://dctd.cancer.gov/research/ctep-trials/for-sites/adverse-events/ctcae-v5-5x7.pdf"
+  },
+  {
+   "id": "mascc",
+   "group": "tox",
+   "name": "MASCC risk index (febrile neutropenia)",
+   "use": "Picks out low-risk febrile neutropenia that may suit oral or outpatient care.",
+   "calc": {
+    "type": "sum",
+    "items": [
+     {
+      "label": "Burden of illness (symptoms)",
+      "options": [
+       {
+        "t": "None or mild",
+        "p": 5
+       },
+       {
+        "t": "Moderate",
+        "p": 3
+       },
+       {
+        "t": "Severe",
+        "p": 0
+       }
+      ]
+     },
+     {
+      "label": "Blood pressure",
+      "options": [
+       {
+        "t": "Hypotension",
+        "p": 0
+       },
+       {
+        "t": "No hypotension",
+        "p": 5
+       }
+      ]
+     },
+     {
+      "label": "No COPD",
+      "options": [
+       {
+        "t": "Has COPD",
+        "p": 0
+       },
+       {
+        "t": "No COPD",
+        "p": 4
+       }
+      ]
+     },
+     {
+      "label": "Solid tumour, or blood cancer with no previous fungal infection",
+      "options": [
+       {
+        "t": "No",
+        "p": 0
+       },
+       {
+        "t": "Yes",
+        "p": 4
+       }
+      ]
+     },
+     {
+      "label": "Hydration",
+      "options": [
+       {
+        "t": "Dehydrated",
+        "p": 0
+       },
+       {
+        "t": "Not dehydrated",
+        "p": 3
+       }
+      ]
+     },
+     {
+      "label": "Outpatient when fever began",
+      "options": [
+       {
+        "t": "No",
+        "p": 0
+       },
+       {
+        "t": "Yes",
+        "p": 3
+       }
+      ]
+     },
+     {
+      "label": "Age under 60",
+      "options": [
+       {
+        "t": "No",
+        "p": 0
+       },
+       {
+        "t": "Yes",
+        "p": 2
+       }
+      ]
+     }
+    ],
+    "max": 26,
+    "bands": [
+     {
+      "min": 21,
+      "max": 26,
+      "label": "21 or more: low risk",
+      "detail": "Low risk of serious complications."
+     },
+     {
+      "min": 0,
+      "max": 20,
+      "label": "Under 21: not low risk",
+      "detail": "Manage as higher risk."
+     }
+    ]
+   },
+   "notes": [
+    "Burden-of-illness points are not added together: choose one level."
+   ],
+   "source": "Klastersky J et al. J Clin Oncol 2000;18:3038–51. Points checked in a table reproducing it (Br J Cancer 2003, PMC).",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2394220/table/tbl6",
+   "secondary": true
+  },
+  {
+   "id": "khorana",
+   "group": "tox",
+   "name": "Khorana score (VTE on chemotherapy)",
+   "use": "Risk of venous thromboembolism in outpatients starting chemotherapy.",
+   "calc": {
+    "type": "sum",
+    "items": [
+     {
+      "label": "Cancer site",
+      "options": [
+       {
+        "t": "Other",
+        "p": 0
+       },
+       {
+        "t": "Lung, lymphoma, gynaecological, bladder, testis",
+        "p": 1
+       },
+       {
+        "t": "Stomach or pancreas",
+        "p": 2
+       }
+      ]
+     },
+     {
+      "label": "Platelets 350 × 10⁹/L or more before chemotherapy",
+      "options": [
+       {
+        "t": "No",
+        "p": 0
+       },
+       {
+        "t": "Yes",
+        "p": 1
+       }
+      ]
+     },
+     {
+      "label": "Haemoglobin under 100 g/L, or on red-cell growth factors",
+      "options": [
+       {
+        "t": "No",
+        "p": 0
+       },
+       {
+        "t": "Yes",
+        "p": 1
+       }
+      ]
+     },
+     {
+      "label": "White cells over 11 × 10⁹/L before chemotherapy",
+      "options": [
+       {
+        "t": "No",
+        "p": 0
+       },
+       {
+        "t": "Yes",
+        "p": 1
+       }
+      ]
+     },
+     {
+      "label": "BMI 35 kg/m² or more",
+      "options": [
+       {
+        "t": "No",
+        "p": 0
+       },
+       {
+        "t": "Yes",
+        "p": 1
+       }
+      ]
+     }
+    ],
+    "max": 6,
+    "bands": [
+     {
+      "min": 0,
+      "max": 0,
+      "label": "0: low risk",
+      "detail": "VTE 0.8% (derivation), 0.3% (validation) over about 2.5 months."
+     },
+     {
+      "min": 1,
+      "max": 2,
+      "label": "1–2: intermediate risk",
+      "detail": "VTE 1.8% and 2%."
+     },
+     {
+      "min": 3,
+      "max": 6,
+      "label": "3 or more: high risk",
+      "detail": "VTE 7.1% and 6.7%."
+     }
+    ]
+   },
+   "source": "Khorana AA et al. Blood 2008;111:4902–7 (PMC full text).",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2384124"
+  },
+  {
+   "id": "crs",
+   "group": "tox",
+   "name": "ASTCT cytokine release syndrome (CRS) grade",
+   "use": "Grades CRS after CAR-T and other immune effector cells.",
+   "calc": {
+    "type": "max",
+    "items": [
+     {
+      "label": "Fever 38 °C or higher (not from another cause)",
+      "options": [
+       {
+        "t": "No",
+        "p": 0
+       },
+       {
+        "t": "Yes",
+        "p": 1
+       }
+      ]
+     },
+     {
+      "label": "Hypotension",
+      "options": [
+       {
+        "t": "None",
+        "p": 0
+       },
+       {
+        "t": "Not needing vasopressors",
+        "p": 2
+       },
+       {
+        "t": "One vasopressor (with or without vasopressin)",
+        "p": 3
+       },
+       {
+        "t": "Several vasopressors (not counting vasopressin)",
+        "p": 4
+       }
+      ]
+     },
+     {
+      "label": "Hypoxia",
+      "options": [
+       {
+        "t": "None",
+        "p": 0
+       },
+       {
+        "t": "Low-flow nasal cannula or blow-by",
+        "p": 2
+       },
+       {
+        "t": "High-flow cannula, face mask, non-rebreather or Venturi",
+        "p": 3
+       },
+       {
+        "t": "Positive pressure (CPAP, BiPAP, ventilation)",
+        "p": 4
+       }
+      ]
+     }
+    ],
+    "needFirst": true,
+    "bands": [
+     {
+      "min": 0,
+      "max": 0,
+      "label": "No CRS",
+      "detail": "CRS needs fever."
+     },
+     {
+      "min": 1,
+      "max": 1,
+      "label": "Grade 1",
+      "detail": "Fever only."
+     },
+     {
+      "min": 2,
+      "max": 2,
+      "label": "Grade 2",
+      "detail": ""
+     },
+     {
+      "min": 3,
+      "max": 3,
+      "label": "Grade 3",
+      "detail": ""
+     },
+     {
+      "min": 4,
+      "max": 4,
+      "label": "Grade 4",
+      "detail": ""
+     }
+    ]
+   },
+   "notes": [
+    "The grade is set by whichever of hypotension or hypoxia is worse. Grade 5 is death from CRS."
+   ],
+   "source": "Lee DW et al. Biol Blood Marrow Transplant 2019;25:625–38. Checked in the ACCC copy of the paper.",
+   "url": "https://accc-cancer.org/docs/projects/bispecific-antibodies/astct-consensus-grading-for-cytokine-release-syndrome.pdf"
+  },
+  {
+   "id": "icans",
+   "group": "tox",
+   "name": "ASTCT ICANS grade and ICE score",
+   "use": "Grades immune effector cell-associated neurotoxicity in adults.",
+   "tables": [
+    {
+     "caption": "ICE score (10 points)",
+     "head": [
+      "Task",
+      "Points"
+     ],
+     "rows": [
+      [
+       "Orientation: year, month, city, hospital",
+       "4"
+      ],
+      [
+       "Naming 3 objects",
+       "3"
+      ],
+      [
+       "Following a command (e.g. show me 2 fingers)",
+       "1"
+      ],
+      [
+       "Writing a standard sentence",
+       "1"
+      ],
+      [
+       "Counting back from 100 in tens",
+       "1"
+      ]
+     ]
+    }
+   ],
+   "calc": {
+    "type": "max",
+    "items": [
+     {
+      "label": "ICE score",
+      "options": [
+       {
+        "t": "10",
+        "p": 0
+       },
+       {
+        "t": "7–9",
+        "p": 1
+       },
+       {
+        "t": "3–6",
+        "p": 2
+       },
+       {
+        "t": "0–2",
+        "p": 3
+       },
+       {
+        "t": "0, unarousable",
+        "p": 4
+       }
+      ]
+     },
+     {
+      "label": "Level of consciousness",
+      "options": [
+       {
+        "t": "Normal",
+        "p": 0
+       },
+       {
+        "t": "Awakens spontaneously",
+        "p": 1
+       },
+       {
+        "t": "Awakens to voice",
+        "p": 2
+       },
+       {
+        "t": "Awakens only to touch",
+        "p": 3
+       },
+       {
+        "t": "Unarousable or needs vigorous stimuli; stupor or coma",
+        "p": 4
+       }
+      ]
+     },
+     {
+      "label": "Seizure",
+      "options": [
+       {
+        "t": "None",
+        "p": 0
+       },
+       {
+        "t": "Any clinical seizure that resolves quickly, or EEG seizures resolving with treatment",
+        "p": 3
+       },
+       {
+        "t": "Prolonged (over 5 min) or repeated without return to baseline",
+        "p": 4
+       }
+      ]
+     },
+     {
+      "label": "Motor findings",
+      "options": [
+       {
+        "t": "None",
+        "p": 0
+       },
+       {
+        "t": "Deep focal weakness (hemiparesis, paraparesis)",
+        "p": 4
+       }
+      ]
+     },
+     {
+      "label": "Raised ICP or cerebral oedema",
+      "options": [
+       {
+        "t": "None",
+        "p": 0
+       },
+       {
+        "t": "Focal oedema on imaging",
+        "p": 3
+       },
+       {
+        "t": "Diffuse oedema, posturing, VI nerve palsy, papilloedema or Cushing's triad",
+        "p": 4
+       }
+      ]
+     }
+    ],
+    "bands": [
+     {
+      "min": 0,
+      "max": 0,
+      "label": "No ICANS",
+      "detail": ""
+     },
+     {
+      "min": 1,
+      "max": 1,
+      "label": "Grade 1",
+      "detail": ""
+     },
+     {
+      "min": 2,
+      "max": 2,
+      "label": "Grade 2",
+      "detail": ""
+     },
+     {
+      "min": 3,
+      "max": 3,
+      "label": "Grade 3",
+      "detail": ""
+     },
+     {
+      "min": 4,
+      "max": 4,
+      "label": "Grade 4",
+      "detail": ""
+     }
+    ]
+   },
+   "notes": [
+    "The final grade is the worst grade in any domain, unless another cause explains it.",
+    "This is the adult scale; the consensus uses a different tool for young children."
+   ],
+   "source": "Lee DW et al. Biol Blood Marrow Transplant 2019;25:625–38. Checked in the ACCC copy of the paper.",
+   "url": "https://accc-cancer.org/docs/projects/bispecific-antibodies/astct-consensus-grading-for-cytokine-release-syndrome.pdf"
+  },
+  {
+   "id": "clavien",
+   "group": "tox",
+   "name": "Clavien-Dindo surgical complications",
+   "use": "Grades complications after surgery by the treatment they needed.",
+   "tables": [
+    {
+     "head": [
+      "Grade",
+      "Definition"
+     ],
+     "rows": [
+      [
+       "I",
+       "Any departure from the normal course without drugs (other than antiemetics, antipyretics, analgesics, diuretics, electrolytes, physiotherapy) or intervention; includes wounds opened at the bedside"
+      ],
+      [
+       "II",
+       "Needs other drugs; includes blood transfusion and total parenteral nutrition"
+      ],
+      [
+       "IIIa",
+       "Surgical, endoscopic or radiological intervention without general anaesthesia"
+      ],
+      [
+       "IIIb",
+       "Intervention under general anaesthesia"
+      ],
+      [
+       "IVa",
+       "Life-threatening, needing intermediate or intensive care, single-organ failure (including dialysis); includes CNS events other than TIA"
+      ],
+      [
+       "IVb",
+       "Life-threatening, multi-organ failure"
+      ],
+      [
+       "V",
+       "Death"
+      ],
+      [
+       "Suffix d",
+       "Complication still present at discharge (disability); needs follow-up"
+      ]
+     ]
+    }
+   ],
+   "source": "Dindo D, Demartines N, Clavien PA. Ann Surg 2004;240:205–13. Grade wording checked in a table reproducing it (Can Urol Assoc J, PMC).",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4336045/table/t1-cuaj-1-2-e83",
+   "secondary": true
+  },
+  {
+   "id": "ipi",
+   "group": "heme",
+   "name": "IPI (International Prognostic Index)",
+   "use": "Prognosis in aggressive non-Hodgkin lymphoma, mainly DLBCL.",
+   "calc": {
+    "type": "sum",
+    "items": [
+     {
+      "label": "Age over 60",
+      "options": [
+       {
+        "t": "No",
+        "p": 0
+       },
+       {
+        "t": "Yes",
+        "p": 1
+       }
+      ]
+     },
+     {
+      "label": "Ann Arbor stage III or IV",
+      "options": [
+       {
+        "t": "No",
+        "p": 0
+       },
+       {
+        "t": "Yes",
+        "p": 1
+       }
+      ]
+     },
+     {
+      "label": "LDH above normal",
+      "options": [
+       {
+        "t": "No",
+        "p": 0
+       },
+       {
+        "t": "Yes",
+        "p": 1
+       }
+      ]
+     },
+     {
+      "label": "ECOG 2 or more",
+      "options": [
+       {
+        "t": "No",
+        "p": 0
+       },
+       {
+        "t": "Yes",
+        "p": 1
+       }
+      ]
+     },
+     {
+      "label": "More than 1 extranodal site",
+      "options": [
+       {
+        "t": "No",
+        "p": 0
+       },
+       {
+        "t": "Yes",
+        "p": 1
+       }
+      ]
+     }
+    ],
+    "max": 5,
+    "bands": [
+     {
+      "min": 0,
+      "max": 1,
+      "label": "0–1: low",
+      "detail": "5-year survival 73% (1993, pre-rituximab)."
+     },
+     {
+      "min": 2,
+      "max": 2,
+      "label": "2: low-intermediate",
+      "detail": "5-year survival 51%."
+     },
+     {
+      "min": 3,
+      "max": 3,
+      "label": "3: high-intermediate",
+      "detail": "5-year survival 43%."
+     },
+     {
+      "min": 4,
+      "max": 5,
+      "label": "4–5: high",
+      "detail": "5-year survival 26%."
+     }
+    ]
+   },
+   "notes": [
+    "Age-adjusted IPI uses only stage, LDH and ECOG (0 to 3 points), within one age group.",
+    "With R-CHOP, 5-year OS by IPI group was 90%, 77%, 62% and 54% in the NCCN cohort (Zhou 2014)."
+   ],
+   "source": "Shipp MA et al (International NHL Prognostic Factors Project). N Engl J Med 1993;329:987–94. Checked at ESMO OncologyPRO and Wikipedia (secondary); R-CHOP figures from Zhou 2014 (PMC).",
+   "url": "https://oncologypro.esmo.org/Oncology-in-Practice/Practice-Tools/International-Prognostic-Index-Tools-for-Lymphoma/Prognostic-Index-Non-Hodgkin-s-Lymphoma",
+   "secondary": true
+  },
+  {
+   "id": "nccnipi",
+   "group": "heme",
+   "name": "NCCN-IPI",
+   "use": "IPI refined for DLBCL treated with rituximab.",
+   "calc": {
+    "type": "sum",
+    "items": [
+     {
+      "label": "Age",
+      "options": [
+       {
+        "t": "40 or under",
+        "p": 0
+       },
+       {
+        "t": "41–60",
+        "p": 1
+       },
+       {
+        "t": "61–75",
+        "p": 2
+       },
+       {
+        "t": "Over 75",
+        "p": 3
+       }
+      ]
+     },
+     {
+      "label": "LDH (times upper limit of normal)",
+      "options": [
+       {
+        "t": "1 or less",
+        "p": 0
+       },
+       {
+        "t": "Over 1 to 3",
+        "p": 1
+       },
+       {
+        "t": "Over 3",
+        "p": 2
+       }
+      ]
+     },
+     {
+      "label": "Ann Arbor stage III–IV",
+      "options": [
+       {
+        "t": "No",
+        "p": 0
+       },
+       {
+        "t": "Yes",
+        "p": 1
+       }
+      ]
+     },
+     {
+      "label": "Extranodal disease in marrow, CNS, liver/GI tract or lung",
+      "options": [
+       {
+        "t": "No",
+        "p": 0
+       },
+       {
+        "t": "Yes",
+        "p": 1
+       }
+      ]
+     },
+     {
+      "label": "ECOG 2 or more",
+      "options": [
+       {
+        "t": "No",
+        "p": 0
+       },
+       {
+        "t": "Yes",
+        "p": 1
+       }
+      ]
+     }
+    ],
+    "max": 8,
+    "bands": [
+     {
+      "min": 0,
+      "max": 1,
+      "label": "0–1: low",
+      "detail": "5-year OS 96% (NCCN cohort), 96% (BC validation)."
+     },
+     {
+      "min": 2,
+      "max": 3,
+      "label": "2–3: low-intermediate",
+      "detail": "5-year OS 82% and 77%."
+     },
+     {
+      "min": 4,
+      "max": 5,
+      "label": "4–5: high-intermediate",
+      "detail": "5-year OS 64% and 56%."
+     },
+     {
+      "min": 6,
+      "max": 8,
+      "label": "6–8: high",
+      "detail": "5-year OS 33% and 38%."
+     }
+    ]
+   },
+   "source": "Zhou Z et al. Blood 2014;123:837–42 (PMC full text).",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/5527396"
+  },
+  {
+   "id": "flipi",
+   "group": "heme",
+   "name": "FLIPI",
+   "use": "Prognosis in follicular lymphoma.",
+   "calc": {
+    "type": "sum",
+    "items": [
+     {
+      "label": "Age over 60",
+      "options": [
+       {
+        "t": "No",
+        "p": 0
+       },
+       {
+        "t": "Yes",
+        "p": 1
+       }
+      ]
+     },
+     {
+      "label": "Ann Arbor stage III–IV",
+      "options": [
+       {
+        "t": "No",
+        "p": 0
+       },
+       {
+        "t": "Yes",
+        "p": 1
+       }
+      ]
+     },
+     {
+      "label": "Haemoglobin under 12 g/dL",
+      "options": [
+       {
+        "t": "No",
+        "p": 0
+       },
+       {
+        "t": "Yes",
+        "p": 1
+       }
+      ]
+     },
+     {
+      "label": "LDH above normal",
+      "options": [
+       {
+        "t": "No",
+        "p": 0
+       },
+       {
+        "t": "Yes",
+        "p": 1
+       }
+      ]
+     },
+     {
+      "label": "More than 4 nodal areas",
+      "options": [
+       {
+        "t": "No",
+        "p": 0
+       },
+       {
+        "t": "Yes",
+        "p": 1
+       }
+      ]
+     }
+    ],
+    "max": 5,
+    "bands": [
+     {
+      "min": 0,
+      "max": 1,
+      "label": "0–1: low",
+      "detail": "5-year OS 91%, 10-year 71%."
+     },
+     {
+      "min": 2,
+      "max": 2,
+      "label": "2: intermediate",
+      "detail": "5-year OS 78%, 10-year 51%."
+     },
+     {
+      "min": 3,
+      "max": 5,
+      "label": "3 or more: high",
+      "detail": "5-year OS 53%, 10-year 36%."
+     }
+    ]
+   },
+   "notes": [
+    "Survival is from the 2004 pre-rituximab cohort.",
+    "FLIPI-2 uses β2-microglobulin above normal, largest node over 6 cm, marrow involvement, haemoglobin under 12 g/dL and age over 60."
+   ],
+   "source": "Solal-Céligny P et al. Blood 2004;104:1258–65. Checked in a review (Arcaini, Sci World J 2012, PMC) and at MDCalc (secondary).",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3417199",
+   "secondary": true
+  },
+  {
+   "id": "ips",
+   "group": "heme",
+   "name": "IPS (Hasenclever) for advanced Hodgkin lymphoma",
+   "use": "Prognosis in advanced-stage Hodgkin lymphoma.",
+   "calc": {
+    "type": "sum",
+    "items": [
+     {
+      "label": "Albumin under 40 g/L",
+      "options": [
+       {
+        "t": "No",
+        "p": 0
+       },
+       {
+        "t": "Yes",
+        "p": 1
+       }
+      ]
+     },
+     {
+      "label": "Haemoglobin under 105 g/L",
+      "options": [
+       {
+        "t": "No",
+        "p": 0
+       },
+       {
+        "t": "Yes",
+        "p": 1
+       }
+      ]
+     },
+     {
+      "label": "Male",
+      "options": [
+       {
+        "t": "No",
+        "p": 0
+       },
+       {
+        "t": "Yes",
+        "p": 1
+       }
+      ]
+     },
+     {
+      "label": "Stage IV",
+      "options": [
+       {
+        "t": "No",
+        "p": 0
+       },
+       {
+        "t": "Yes",
+        "p": 1
+       }
+      ]
+     },
+     {
+      "label": "Age 45 or more",
+      "options": [
+       {
+        "t": "No",
+        "p": 0
+       },
+       {
+        "t": "Yes",
+        "p": 1
+       }
+      ]
+     },
+     {
+      "label": "White cells 15 × 10⁹/L or more",
+      "options": [
+       {
+        "t": "No",
+        "p": 0
+       },
+       {
+        "t": "Yes",
+        "p": 1
+       }
+      ]
+     },
+     {
+      "label": "Lymphocytes under 0.6 × 10⁹/L or under 8% of white cells",
+      "options": [
+       {
+        "t": "No",
+        "p": 0
+       },
+       {
+        "t": "Yes",
+        "p": 1
+       }
+      ]
+     }
+    ],
+    "max": 7,
+    "bands": [
+     {
+      "min": 0,
+      "max": 0,
+      "label": "0",
+      "detail": "5-year freedom from progression 84%, OS 89%."
+     },
+     {
+      "min": 1,
+      "max": 1,
+      "label": "1",
+      "detail": "FFP 77%, OS 90%."
+     },
+     {
+      "min": 2,
+      "max": 2,
+      "label": "2",
+      "detail": "FFP 67%, OS 81%."
+     },
+     {
+      "min": 3,
+      "max": 3,
+      "label": "3",
+      "detail": "FFP 60%, OS 78%."
+     },
+     {
+      "min": 4,
+      "max": 4,
+      "label": "4",
+      "detail": "FFP 51%, OS 61%."
+     },
+     {
+      "min": 5,
+      "max": 7,
+      "label": "5 or more",
+      "detail": "FFP 42%, OS 56%."
+     }
+    ]
+   },
+   "notes": [
+    "Figures are from the 1998 cohort, treated mostly before modern regimens."
+   ],
+   "source": "Hasenclever D, Diehl V. N Engl J Med 1998;339:1506–14. Factors checked at ESMO OncologyPRO; survival figures at the Merck Manual calculator (secondary).",
+   "url": "https://oncologypro.esmo.org/Oncology-in-Practice/Practice-Tools/Hasenclever-Index-for-Hodgkin-s-Disease",
+   "secondary": true
+  },
+  {
+   "id": "cllipi",
+   "group": "heme",
+   "name": "CLL-IPI",
+   "use": "Prognosis in chronic lymphocytic leukaemia.",
+   "calc": {
+    "type": "sum",
+    "items": [
+     {
+      "label": "TP53 mutation or del(17p)",
+      "options": [
+       {
+        "t": "No",
+        "p": 0
+       },
+       {
+        "t": "Yes",
+        "p": 4
+       }
+      ]
+     },
+     {
+      "label": "Unmutated IGHV",
+      "options": [
+       {
+        "t": "No",
+        "p": 0
+       },
+       {
+        "t": "Yes",
+        "p": 2
+       }
+      ]
+     },
+     {
+      "label": "β2-microglobulin over 3.5 mg/L",
+      "options": [
+       {
+        "t": "No",
+        "p": 0
+       },
+       {
+        "t": "Yes",
+        "p": 2
+       }
+      ]
+     },
+     {
+      "label": "Rai I–IV or Binet B–C",
+      "options": [
+       {
+        "t": "No",
+        "p": 0
+       },
+       {
+        "t": "Yes",
+        "p": 1
+       }
+      ]
+     },
+     {
+      "label": "Age over 65",
+      "options": [
+       {
+        "t": "No",
+        "p": 0
+       },
+       {
+        "t": "Yes",
+        "p": 1
+       }
+      ]
+     }
+    ],
+    "max": 10,
+    "bands": [
+     {
+      "min": 0,
+      "max": 1,
+      "label": "0–1: low",
+      "detail": "5-year OS 93%."
+     },
+     {
+      "min": 2,
+      "max": 3,
+      "label": "2–3: intermediate",
+      "detail": "5-year OS 79%."
+     },
+     {
+      "min": 4,
+      "max": 6,
+      "label": "4–6: high",
+      "detail": "5-year OS 63%."
+     },
+     {
+      "min": 7,
+      "max": 10,
+      "label": "7–10: very high",
+      "detail": "5-year OS 23%."
+     }
+    ]
+   },
+   "notes": [
+    "Built mostly on patients treated with chemoimmunotherapy, before BTK and BCL2 inhibitors."
+   ],
+   "source": "International CLL-IPI working group. Lancet Oncol 2016;17:779–90. Checked at the MSD Manual (secondary).",
+   "url": "https://www.msdmanuals.com/professional/multimedia/table/chronic-lymphocytic-leukemia-international-prognostic-index",
+   "secondary": true
+  },
+  {
+   "id": "riss",
+   "group": "heme",
+   "name": "ISS and R-ISS (myeloma)",
+   "use": "Staging of newly diagnosed multiple myeloma.",
+   "tables": [
+    {
+     "caption": "ISS",
+     "head": [
+      "Stage",
+      "Criteria"
+     ],
+     "rows": [
+      [
+       "I",
+       "β2-microglobulin under 3.5 mg/L and albumin 3.5 g/dL or more"
+      ],
+      [
+       "II",
+       "Neither I nor III"
+      ],
+      [
+       "III",
+       "β2-microglobulin 5.5 mg/L or more"
+      ]
+     ]
+    },
+    {
+     "caption": "R-ISS",
+     "head": [
+      "Stage",
+      "Criteria",
+      "5-year OS",
+      "5-year PFS"
+     ],
+     "rows": [
+      [
+       "I",
+       "ISS I, no high-risk cytogenetics, normal LDH",
+       "82%",
+       "55%"
+      ],
+      [
+       "II",
+       "Neither I nor III",
+       "62%",
+       "36%"
+      ],
+      [
+       "III",
+       "ISS III and either high-risk cytogenetics or high LDH",
+       "40%",
+       "24%"
+      ]
+     ]
+    }
+   ],
+   "calc": {
+    "type": "riss"
+   },
+   "notes": [
+    "High-risk cytogenetics by iFISH: del(17p), t(4;14) or t(14;16)."
+   ],
+   "source": "Palumbo A et al. J Clin Oncol 2015;33:2863–9 (PMC full text).",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4846284"
+  },
+  {
+   "id": "r2iss",
+   "group": "heme",
+   "name": "R2-ISS (myeloma)",
+   "use": "Second revision of ISS, splitting the large R-ISS II group.",
+   "calc": {
+    "type": "sum",
+    "items": [
+     {
+      "label": "ISS stage",
+      "options": [
+       {
+        "t": "I",
+        "p": 0
+       },
+       {
+        "t": "II",
+        "p": 1
+       },
+       {
+        "t": "III",
+        "p": 1.5
+       }
+      ]
+     },
+     {
+      "label": "del(17p)",
+      "options": [
+       {
+        "t": "No",
+        "p": 0
+       },
+       {
+        "t": "Yes",
+        "p": 1
+       }
+      ]
+     },
+     {
+      "label": "High LDH",
+      "options": [
+       {
+        "t": "No",
+        "p": 0
+       },
+       {
+        "t": "Yes",
+        "p": 1
+       }
+      ]
+     },
+     {
+      "label": "t(4;14)",
+      "options": [
+       {
+        "t": "No",
+        "p": 0
+       },
+       {
+        "t": "Yes",
+        "p": 1
+       }
+      ]
+     },
+     {
+      "label": "1q gain or amplification",
+      "options": [
+       {
+        "t": "No",
+        "p": 0
+       },
+       {
+        "t": "Yes",
+        "p": 0.5
+       }
+      ]
+     }
+    ],
+    "max": 5,
+    "bands": [
+     {
+      "min": 0,
+      "max": 0,
+      "label": "0: R2-ISS I (low)",
+      "detail": "Median OS not reached; PFS 68 months (training set)."
+     },
+     {
+      "min": 0.5,
+      "max": 1,
+      "label": "0.5–1: R2-ISS II (low-intermediate)",
+      "detail": "Median OS 109 months; PFS 46 months."
+     },
+     {
+      "min": 1.5,
+      "max": 2.5,
+      "label": "1.5–2.5: R2-ISS III (intermediate-high)",
+      "detail": "Median OS 68.5 months; PFS 30 months."
+     },
+     {
+      "min": 3,
+      "max": 5,
+      "label": "3–5: R2-ISS IV (high)",
+      "detail": "Median OS 38 months; PFS 20 months."
+     }
+    ]
+   },
+   "source": "D'Agostino M et al. J Clin Oncol 2022;40:3406–18 (author copy, White Rose repository).",
+   "url": "https://eprints.whiterose.ac.uk/194117/1/jco.21.02614.pdf"
+  },
+  {
+   "id": "imdc",
+   "group": "gu",
+   "name": "IMDC (Heng) risk for metastatic RCC",
+   "use": "Prognosis and treatment choice in metastatic renal cell carcinoma.",
+   "calc": {
+    "type": "sum",
+    "items": [
+     {
+      "label": "Karnofsky under 80%",
+      "options": [
+       {
+        "t": "No",
+        "p": 0
+       },
+       {
+        "t": "Yes",
+        "p": 1
+       }
+      ]
+     },
+     {
+      "label": "Under 1 year from diagnosis to systemic treatment",
+      "options": [
+       {
+        "t": "No",
+        "p": 0
+       },
+       {
+        "t": "Yes",
+        "p": 1
+       }
+      ]
+     },
+     {
+      "label": "Haemoglobin below lower limit of normal",
+      "options": [
+       {
+        "t": "No",
+        "p": 0
+       },
+       {
+        "t": "Yes",
+        "p": 1
+       }
+      ]
+     },
+     {
+      "label": "Corrected calcium above upper limit of normal",
+      "options": [
+       {
+        "t": "No",
+        "p": 0
+       },
+       {
+        "t": "Yes",
+        "p": 1
+       }
+      ]
+     },
+     {
+      "label": "Neutrophils above upper limit of normal",
+      "options": [
+       {
+        "t": "No",
+        "p": 0
+       },
+       {
+        "t": "Yes",
+        "p": 1
+       }
+      ]
+     },
+     {
+      "label": "Platelets above upper limit of normal",
+      "options": [
+       {
+        "t": "No",
+        "p": 0
+       },
+       {
+        "t": "Yes",
+        "p": 1
+       }
+      ]
+     }
+    ],
+    "max": 6,
+    "bands": [
+     {
+      "min": 0,
+      "max": 0,
+      "label": "0: favourable",
+      "detail": "Median OS 43.2 months (external validation, targeted therapy)."
+     },
+     {
+      "min": 1,
+      "max": 2,
+      "label": "1–2: intermediate",
+      "detail": "Median OS 22.5 months."
+     },
+     {
+      "min": 3,
+      "max": 6,
+      "label": "3–6: poor",
+      "detail": "Median OS 7.8 months."
+     }
+    ]
+   },
+   "notes": [
+    "Survival figures are from the VEGF-targeted therapy era; first-line immunotherapy trials report longer survival."
+   ],
+   "source": "Heng DY et al. J Clin Oncol 2009;27:5794–9. Factors and survival checked in the IMDC external validation (Heng, Lancet Oncol 2013, PMC).",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4144042"
+  },
+  {
+   "id": "mskcc",
+   "group": "gu",
+   "name": "MSKCC (Motzer) risk for metastatic RCC",
+   "use": "Older RCC risk model from the interferon era.",
+   "calc": {
+    "type": "sum",
+    "items": [
+     {
+      "label": "Karnofsky under 80%",
+      "options": [
+       {
+        "t": "No",
+        "p": 0
+       },
+       {
+        "t": "Yes",
+        "p": 1
+       }
+      ]
+     },
+     {
+      "label": "LDH over 1.5 times upper limit of normal",
+      "options": [
+       {
+        "t": "No",
+        "p": 0
+       },
+       {
+        "t": "Yes",
+        "p": 1
+       }
+      ]
+     },
+     {
+      "label": "Haemoglobin below lower limit of normal",
+      "options": [
+       {
+        "t": "No",
+        "p": 0
+       },
+       {
+        "t": "Yes",
+        "p": 1
+       }
+      ]
+     },
+     {
+      "label": "Corrected calcium above normal",
+      "options": [
+       {
+        "t": "No",
+        "p": 0
+       },
+       {
+        "t": "Yes",
+        "p": 1
+       }
+      ]
+     },
+     {
+      "label": "Under 1 year from diagnosis to treatment",
+      "options": [
+       {
+        "t": "No",
+        "p": 0
+       },
+       {
+        "t": "Yes",
+        "p": 1
+       }
+      ]
+     }
+    ],
+    "max": 5,
+    "bands": [
+     {
+      "min": 0,
+      "max": 0,
+      "label": "0: favourable",
+      "detail": "Median survival 30 months."
+     },
+     {
+      "min": 1,
+      "max": 2,
+      "label": "1–2: intermediate",
+      "detail": "Median survival 14 months."
+     },
+     {
+      "min": 3,
+      "max": 5,
+      "label": "3 or more: poor",
+      "detail": "Median survival 5 months."
+     }
+    ]
+   },
+   "source": "Motzer RJ et al. J Clin Oncol 2002;20:289–96. Risk groups and survival checked in the abstract (MSKCC library); cut-offs from a review (Bullock, Cancer Manag Res 2010) (secondary).",
+   "url": "https://www.hematologyandoncology.net/?p=3129",
+   "secondary": true
+  },
+  {
+   "id": "igcccg",
+   "group": "gu",
+   "name": "IGCCCG risk groups (germ cell tumours)",
+   "use": "Risk groups for metastatic germ cell tumours before first-line chemotherapy.",
+   "tables": [
+    {
+     "caption": "Nonseminoma",
+     "head": [
+      "Group",
+      "Criteria",
+      "5-yr PFS / OS (1997)"
+     ],
+     "rows": [
+      [
+       "Good",
+       "Testis or retroperitoneal primary, no non-pulmonary visceral metastases (NPVM), and all of: AFP under 1,000 ng/mL, hCG under 5,000 IU/L, LDH under 1.5 × ULN",
+       "89% / 92%"
+      ],
+      [
+       "Intermediate",
+       "Testis or retroperitoneal primary, no NPVM, and any of: AFP 1,000–10,000 ng/mL, hCG 5,000–50,000 IU/L, LDH 1.5–10 × ULN",
+       "75% / 80%"
+      ],
+      [
+       "Poor",
+       "Mediastinal primary, or NPVM, or any of: AFP over 10,000 ng/mL, hCG over 50,000 IU/L, LDH over 10 × ULN",
+       "41% / 48%"
+      ]
+     ]
+    },
+    {
+     "caption": "Seminoma",
+     "head": [
+      "Group",
+      "Criteria",
+      "5-yr PFS / OS (1997)"
+     ],
+     "rows": [
+      [
+       "Good",
+       "Any primary site, no NPVM, normal AFP, any hCG, any LDH",
+       "82% / 86%"
+      ],
+      [
+       "Intermediate",
+       "Any primary site, NPVM present, normal AFP, any hCG, any LDH",
+       "67% / 72%"
+      ],
+      [
+       "Poor",
+       "No seminoma is classed as poor risk",
+       ""
+      ]
+     ]
+    },
+    {
+     "caption": "Nonseminoma in the 2021 update (treated 1990–2013)",
+     "head": [
+      "Group",
+      "5-yr PFS",
+      "5-yr OS"
+     ],
+     "rows": [
+      [
+       "Good",
+       "89%",
+       "96%"
+      ],
+      [
+       "Intermediate",
+       "75%",
+       "89%"
+      ],
+      [
+       "Poor",
+       "54%",
+       "67%"
+      ]
+     ]
+    }
+   ],
+   "notes": [
+    "Markers are measured before chemotherapy. NPVM means liver, bone, brain or other non-lung visceral metastases.",
+    "The 2021 IGCCCG update adds age and lung metastases and an LDH cut-off of 2.5 × ULN; each decade of age raised progression risk by 25% and lung metastases by 62%."
+   ],
+   "source": "International Germ Cell Cancer Collaborative Group. J Clin Oncol 1997;15:594–603: criteria checked in the University of Florida summary table and ESMO OncologyPRO (secondary). 2021 update: Gillessen S et al. J Clin Oncol 2021;39:1563–74 (PMC full text).",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8099402",
+   "secondary": true
+  },
+  {
+   "id": "isup",
+   "group": "gu",
+   "name": "ISUP grade groups (prostate)",
+   "use": "Grade groups that replace Gleason sums in prostate cancer reports.",
+   "tables": [
+    {
+     "head": [
+      "Grade group",
+      "Gleason score",
+      "5-yr biochemical recurrence-free after prostatectomy"
+     ],
+     "rows": [
+      [
+       "1",
+       "3+3=6 or less",
+       "96%"
+      ],
+      [
+       "2",
+       "3+4=7",
+       "88%"
+      ],
+      [
+       "3",
+       "4+3=7",
+       "63%"
+      ],
+      [
+       "4",
+       "8 (4+4, 3+5, 5+3)",
+       "48%"
+      ],
+      [
+       "5",
+       "9–10",
+       "26%"
+      ]
+     ]
+    }
+   ],
+   "source": "Epstein JI et al. Eur Urol 2016;69:428–35 (ISUP 2014 consensus). Checked at Johns Hopkins Pathology.",
+   "url": "https://pathology.jhu.edu/urologic/prostate-cancer-grading-system"
+  },
+  {
+   "id": "chaarted",
+   "group": "gu",
+   "name": "CHAARTED volume and LATITUDE risk (mHSPC)",
+   "use": "Defines high-volume and high-risk metastatic hormone-sensitive prostate cancer.",
+   "tables": [
+    {
+     "head": [
+      "Definition",
+      "Criteria"
+     ],
+     "rows": [
+      [
+       "CHAARTED high volume",
+       "Visceral metastases, and/or 4 or more bone metastases with at least 1 outside the vertebral column and pelvis"
+      ],
+      [
+       "CHAARTED low volume",
+       "Not high volume"
+      ],
+      [
+       "LATITUDE high risk",
+       "At least 2 of: Gleason 8 or more; 3 or more bone lesions; measurable visceral metastases"
+      ]
+     ]
+    }
+   ],
+   "calc": {
+    "type": "mhspc"
+   },
+   "notes": [
+    "In CHAARTED's long-term analysis, docetaxel with ADT improved median OS in high-volume disease (51.2 vs 34.4 months, HR 0.63) but not in low-volume disease (HR 1.04)."
+   ],
+   "source": "Kyriakopoulos CE et al. J Clin Oncol 2018;36:1080–7 (PMC full text). LATITUDE criteria (Fizazi, NEJM 2017) checked at NCI Cancer Currents (secondary).",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5891129"
+  },
+  {
+   "id": "childpugh",
+   "group": "liver",
+   "name": "Child-Pugh score",
+   "use": "Liver reserve in cirrhosis; used for HCC treatment and drug dosing.",
+   "calc": {
+    "type": "sum",
+    "items": [
+     {
+      "label": "Bilirubin",
+      "options": [
+       {
+        "t": "Under 2 mg/dL (34 µmol/L)",
+        "p": 1
+       },
+       {
+        "t": "2–3 mg/dL (34–51 µmol/L)",
+        "p": 2
+       },
+       {
+        "t": "Over 3 mg/dL (51 µmol/L)",
+        "p": 3
+       }
+      ]
+     },
+     {
+      "label": "Albumin",
+      "options": [
+       {
+        "t": "Over 3.5 g/dL",
+        "p": 1
+       },
+       {
+        "t": "2.8–3.5 g/dL",
+        "p": 2
+       },
+       {
+        "t": "Under 2.8 g/dL",
+        "p": 3
+       }
+      ]
+     },
+     {
+      "label": "INR",
+      "options": [
+       {
+        "t": "Under 1.7",
+        "p": 1
+       },
+       {
+        "t": "1.7–2.3",
+        "p": 2
+       },
+       {
+        "t": "Over 2.3",
+        "p": 3
+       }
+      ]
+     },
+     {
+      "label": "Ascites",
+      "options": [
+       {
+        "t": "None",
+        "p": 1
+       },
+       {
+        "t": "Mild or controlled by diuretics",
+        "p": 2
+       },
+       {
+        "t": "Moderate or more despite diuretics",
+        "p": 3
+       }
+      ]
+     },
+     {
+      "label": "Encephalopathy",
+      "options": [
+       {
+        "t": "None",
+        "p": 1
+       },
+       {
+        "t": "Grade 1–2",
+        "p": 2
+       },
+       {
+        "t": "Grade 3–4",
+        "p": 3
+       }
+      ]
+     }
+    ],
+    "min": 5,
+    "max": 15,
+    "bands": [
+     {
+      "min": 5,
+      "max": 6,
+      "label": "5–6: class A",
+      "detail": ""
+     },
+     {
+      "min": 7,
+      "max": 9,
+      "label": "7–9: class B",
+      "detail": ""
+     },
+     {
+      "min": 10,
+      "max": 15,
+      "label": "10–15: class C",
+      "detail": ""
+     }
+    ]
+   },
+   "notes": [
+    "Prothrombin time can replace INR: prolonged under 4 s = 1, 4–6 s = 2, over 6 s = 3."
+   ],
+   "source": "Pugh RN et al. Br J Surg 1973;60:646–9. Checked at the MSD Manual (secondary).",
+   "url": "https://www.msdmanuals.com/professional/multimedia/table/child-turcotte-pugh-scoring-system",
+   "secondary": true
+  },
+  {
+   "id": "albi",
+   "group": "liver",
+   "name": "ALBI grade",
+   "use": "Liver function in HCC from bilirubin and albumin alone.",
+   "tables": [
+    {
+     "head": [
+      "Grade",
+      "ALBI score"
+     ],
+     "rows": [
+      [
+       "1",
+       "−2.60 or less"
+      ],
+      [
+       "2",
+       "Over −2.60 to −1.39"
+      ],
+      [
+       "3",
+       "Over −1.39"
+      ]
+     ]
+    }
+   ],
+   "calc": {
+    "type": "albi"
+   },
+   "notes": [
+    "ALBI score = (log₁₀ bilirubin in µmol/L × 0.66) + (albumin in g/L × −0.085)."
+   ],
+   "source": "Johnson PJ et al. J Clin Oncol 2015;33:550–8. Formula and cut-offs checked in a review (PMC).",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8411239",
+   "secondary": true
+  },
+  {
+   "id": "bclc",
+   "group": "liver",
+   "name": "BCLC staging for HCC (2022)",
+   "use": "Stage, expected survival and first treatment in hepatocellular carcinoma.",
+   "tables": [
+    {
+     "head": [
+      "Stage",
+      "Criteria",
+      "Expected median survival",
+      "First option"
+     ],
+     "rows": [
+      [
+       "0 very early",
+       "Single HCC 2 cm or less, preserved liver function, no symptoms",
+       "Over 5 years",
+       "Ablation; resection if suitable"
+      ],
+      [
+       "A early",
+       "Single HCC, or up to 3 nodules each 3 cm or less; preserved liver function; PS 0",
+       "Over 5 years",
+       "Resection, transplant or ablation"
+      ],
+      [
+       "B intermediate",
+       "Multifocal beyond A; preserved liver function; PS 0",
+       "Over 2.5 years",
+       "Transplant (extended criteria), TACE, or systemic therapy if diffuse"
+      ],
+      [
+       "C advanced",
+       "Portal invasion and/or spread outside the liver; preserved liver function; PS 2 or less",
+       "Over 2 years",
+       "Systemic therapy: atezolizumab + bevacizumab preferred, durvalumab + tremelimumab an alternative"
+      ],
+      [
+       "D terminal",
+       "End-stage liver function or PS over 2, not a transplant candidate",
+       "3 months",
+       "Best supportive care"
+      ]
+     ]
+    }
+   ],
+   "notes": [
+    "Stage B is split into three groups: transplant candidates, TACE candidates, and diffuse or infiltrative disease for systemic therapy."
+   ],
+   "source": "Reig M et al. J Hepatol 2022;76:681–93 (PMC full text).",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8866082/"
+  },
+  {
+   "id": "rcb",
+   "group": "breast",
+   "name": "Residual cancer burden (RCB)",
+   "use": "Amount of residual disease after neoadjuvant therapy for breast cancer.",
+   "tables": [
+    {
+     "caption": "Classes",
+     "head": [
+      "Class",
+      "RCB index"
+     ],
+     "rows": [
+      [
+       "RCB-0",
+       "0 (pCR: ypT0/is ypN0)"
+      ],
+      [
+       "RCB-I",
+       "Over 0 to 1.36 (minimal)"
+      ],
+      [
+       "RCB-II",
+       "Over 1.36 to 3.28 (moderate)"
+      ],
+      [
+       "RCB-III",
+       "Over 3.28 (extensive)"
+      ]
+     ]
+    },
+    {
+     "caption": "10-year relapse-free survival (MD Anderson cohorts)",
+     "head": [
+      "Subtype",
+      "RCB-0",
+      "RCB-I",
+      "RCB-II",
+      "RCB-III"
+     ],
+     "rows": [
+      [
+       "Triple-negative",
+       "86%",
+       "81%",
+       "55%",
+       "23%"
+      ],
+      [
+       "HR+/HER2−",
+       "83%",
+       "97%",
+       "74%",
+       "52%"
+      ],
+      [
+       "HER2+ (with trastuzumab)",
+       "95%",
+       "77%",
+       "47%",
+       "21%"
+      ]
+     ]
+    }
+   ],
+   "notes": [
+    "The index is worked out from the residual tumour bed (two dimensions), the share of it that is invasive cancer, the number of positive nodes and the size of the largest node metastasis. Use MD Anderson's online RCB calculator for the index.",
+    "In I-SPY2, each one-unit rise in RCB index raised the risk of an event by 1.5 to 2.4 times, depending on subtype."
+   ],
+   "source": "Symmans WF et al. J Clin Oncol 2007;25:4414–22 and J Clin Oncol 2017;35:1049–60 (PMC full text); I-SPY2: Symmans WF et al. JAMA Oncol 2021 (PMC).",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5455352"
+  },
+  {
+   "id": "nottingham",
+   "group": "breast",
+   "name": "Nottingham grade (Elston-Ellis)",
+   "use": "Histological grade of invasive breast cancer.",
+   "calc": {
+    "type": "sum",
+    "items": [
+     {
+      "label": "Tubule formation",
+      "options": [
+       {
+        "t": "Over 75% of tumour",
+        "p": 1
+       },
+       {
+        "t": "10–75%",
+        "p": 2
+       },
+       {
+        "t": "Under 10%",
+        "p": 3
+       }
+      ]
+     },
+     {
+      "label": "Nuclear pleomorphism",
+      "options": [
+       {
+        "t": "Small, regular, uniform",
+        "p": 1
+       },
+       {
+        "t": "Moderate enlargement and variation",
+        "p": 2
+       },
+       {
+        "t": "Marked variation, prominent nucleoli",
+        "p": 3
+       }
+      ]
+     },
+     {
+      "label": "Mitoses per 10 fields (0.55 mm field diameter)",
+      "options": [
+       {
+        "t": "8 or fewer",
+        "p": 1
+       },
+       {
+        "t": "9–17",
+        "p": 2
+       },
+       {
+        "t": "18 or more",
+        "p": 3
+       }
+      ]
+     }
+    ],
+    "min": 3,
+    "max": 9,
+    "bands": [
+     {
+      "min": 3,
+      "max": 5,
+      "label": "3–5: grade 1",
+      "detail": "Well differentiated."
+     },
+     {
+      "min": 6,
+      "max": 7,
+      "label": "6–7: grade 2",
+      "detail": "Moderately differentiated."
+     },
+     {
+      "min": 8,
+      "max": 9,
+      "label": "8–9: grade 3",
+      "detail": "Poorly differentiated."
+     }
+    ]
+   },
+   "notes": [
+    "Mitotic cut-offs depend on the microscope's field area; these are for a 0.55 mm field (field number 22 with a ×40 objective)."
+   ],
+   "source": "Elston CW, Ellis IO. Histopathology 1991;19:403–10. Checked at Kyoto University Pathology (citing the NHS Breast Screening Programme) and SEER training (secondary).",
+   "url": "https://byori.kuhp.kyoto-u.ac.jp/templates/breastcancergrading.html",
+   "secondary": true
+  },
+  {
+   "id": "fnclcc",
+   "group": "sarcoma",
+   "name": "FNCLCC grade (soft tissue sarcoma)",
+   "use": "Histological grade of adult soft tissue sarcoma.",
+   "calc": {
+    "type": "sum",
+    "items": [
+     {
+      "label": "Differentiation (by histological type)",
+      "options": [
+       {
+        "t": "Close to normal adult tissue",
+        "p": 1
+       },
+       {
+        "t": "Histological type certain",
+        "p": 2
+       },
+       {
+        "t": "Embryonal, undifferentiated or type uncertain",
+        "p": 3
+       }
+      ]
+     },
+     {
+      "label": "Mitoses per 10 high-power fields",
+      "options": [
+       {
+        "t": "0–9",
+        "p": 1
+       },
+       {
+        "t": "10–19",
+        "p": 2
+       },
+       {
+        "t": "20 or more",
+        "p": 3
+       }
+      ]
+     },
+     {
+      "label": "Tumour necrosis",
+      "options": [
+       {
+        "t": "None",
+        "p": 0
+       },
+       {
+        "t": "Under 50%",
+        "p": 1
+       },
+       {
+        "t": "50% or more",
+        "p": 2
+       }
+      ]
+     }
+    ],
+    "min": 2,
+    "max": 8,
+    "bands": [
+     {
+      "min": 2,
+      "max": 3,
+      "label": "2–3: grade 1",
+      "detail": ""
+     },
+     {
+      "min": 4,
+      "max": 5,
+      "label": "4–5: grade 2",
+      "detail": ""
+     },
+     {
+      "min": 6,
+      "max": 8,
+      "label": "6–8: grade 3",
+      "detail": ""
+     }
+    ]
+   },
+   "notes": [
+    "The differentiation score is set by histological type (for example, well-differentiated liposarcoma 1, myxoid liposarcoma 2, synovial sarcoma 3).",
+    "Not used for embryonal and alveolar rhabdomyosarcoma, angiosarcoma, extraskeletal myxoid chondrosarcoma, alveolar soft part sarcoma, clear cell sarcoma, epithelioid sarcoma, solitary fibrous tumour or GIST."
+   ],
+   "source": "Trojani M et al. Int J Cancer 1984; Guillou L et al. J Clin Oncol 1997;15:350–62. Checked at PathologyOutlines (secondary).",
+   "url": "https://pathologyoutlines.com/topic/softtissuegrading.html",
+   "secondary": true
+  },
+  {
+   "id": "gist",
+   "group": "sarcoma",
+   "name": "GIST risk (modified NIH, Joensuu)",
+   "use": "Risk of recurrence after resection of GIST; guides adjuvant imatinib.",
+   "tables": [
+    {
+     "head": [
+      "Risk",
+      "Size",
+      "Mitoses per 50 HPF",
+      "Site"
+     ],
+     "rows": [
+      [
+       "Very low",
+       "2 cm or less",
+       "5 or fewer",
+       "Any"
+      ],
+      [
+       "Low",
+       "2.1–5 cm",
+       "5 or fewer",
+       "Any"
+      ],
+      [
+       "Intermediate",
+       "2 cm or less",
+       "6–10",
+       "Any"
+      ],
+      [
+       "Intermediate",
+       "2.1–5 cm",
+       "Over 5",
+       "Gastric"
+      ],
+      [
+       "Intermediate",
+       "5.1–10 cm",
+       "5 or fewer",
+       "Gastric"
+      ],
+      [
+       "High",
+       "Any",
+       "Any",
+       "Tumour rupture"
+      ],
+      [
+       "High",
+       "Over 10 cm",
+       "Any",
+       "Any"
+      ],
+      [
+       "High",
+       "Any",
+       "Over 10",
+       "Any"
+      ],
+      [
+       "High",
+       "Over 5 cm",
+       "Over 5",
+       "Any"
+      ],
+      [
+       "High",
+       "2.1–5 cm",
+       "Over 5",
+       "Non-gastric"
+      ],
+      [
+       "High",
+       "5.1–10 cm",
+       "5 or fewer",
+       "Non-gastric"
+      ]
+     ]
+    }
+   ],
+   "calc": {
+    "type": "gist"
+   },
+   "source": "Joensuu H. Hum Pathol 2008;39:1411–9. Checked in two tables reproducing it (PMC); both were partly garbled online, so check the original for edge cases.",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5080813/table/t1-crt-2016-187",
+   "secondary": true
+  },
+  {
+   "id": "mirels",
+   "group": "bone",
+   "name": "Mirels score (impending fracture)",
+   "use": "Risk of pathological fracture through a long-bone metastasis.",
+   "calc": {
+    "type": "sum",
+    "items": [
+     {
+      "label": "Site",
+      "options": [
+       {
+        "t": "Upper limb",
+        "p": 1
+       },
+       {
+        "t": "Lower limb",
+        "p": 2
+       },
+       {
+        "t": "Trochanteric region",
+        "p": 3
+       }
+      ]
+     },
+     {
+      "label": "Pain",
+      "options": [
+       {
+        "t": "Mild",
+        "p": 1
+       },
+       {
+        "t": "Moderate",
+        "p": 2
+       },
+       {
+        "t": "Functional (with use)",
+        "p": 3
+       }
+      ]
+     },
+     {
+      "label": "Lesion type",
+      "options": [
+       {
+        "t": "Blastic",
+        "p": 1
+       },
+       {
+        "t": "Mixed",
+        "p": 2
+       },
+       {
+        "t": "Lytic",
+        "p": 3
+       }
+      ]
+     },
+     {
+      "label": "Size (fraction of cortex)",
+      "options": [
+       {
+        "t": "Under 1/3",
+        "p": 1
+       },
+       {
+        "t": "1/3 to 2/3",
+        "p": 2
+       },
+       {
+        "t": "Over 2/3",
+        "p": 3
+       }
+      ]
+     }
+    ],
+    "min": 4,
+    "max": 12,
+    "bands": [
+     {
+      "min": 4,
+      "max": 7,
+      "label": "7 or less",
+      "detail": "Radiotherapy and observation."
+     },
+     {
+      "min": 8,
+      "max": 8,
+      "label": "8",
+      "detail": "Borderline (about 15% fracture risk): clinical judgement."
+     },
+     {
+      "min": 9,
+      "max": 12,
+      "label": "9 or more",
+      "detail": "Prophylactic fixation advised."
+     }
+    ]
+   },
+   "notes": [
+    "For long bones only, not the spine. Specificity is modest."
+   ],
+   "source": "Mirels H. Clin Orthop 1989;249:256–64. Checked in Clin Orthop Relat Res 2010 'Classifications in Brief' (PMC).",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3049613"
+  },
+  {
+   "id": "sins",
+   "group": "bone",
+   "name": "SINS (spinal instability neoplastic score)",
+   "use": "Spinal stability with metastases; guides surgical referral.",
+   "calc": {
+    "type": "sum",
+    "items": [
+     {
+      "label": "Location",
+      "options": [
+       {
+        "t": "Rigid (S2–S5)",
+        "p": 0
+       },
+       {
+        "t": "Semirigid (T3–T10)",
+        "p": 1
+       },
+       {
+        "t": "Mobile (C3–C6, L2–L4)",
+        "p": 2
+       },
+       {
+        "t": "Junctional (O–C2, C7–T2, T11–L1, L5–S1)",
+        "p": 3
+       }
+      ]
+     },
+     {
+      "label": "Pain",
+      "options": [
+       {
+        "t": "Pain-free lesion",
+        "p": 1
+       },
+       {
+        "t": "Occasional, non-mechanical pain",
+        "p": 2
+       },
+       {
+        "t": "Mechanical pain",
+        "p": 3
+       }
+      ]
+     },
+     {
+      "label": "Bone lesion",
+      "options": [
+       {
+        "t": "Blastic",
+        "p": 0
+       },
+       {
+        "t": "Mixed",
+        "p": 1
+       },
+       {
+        "t": "Lytic",
+        "p": 2
+       }
+      ]
+     },
+     {
+      "label": "Alignment",
+      "options": [
+       {
+        "t": "Normal",
+        "p": 0
+       },
+       {
+        "t": "New deformity (kyphosis or scoliosis)",
+        "p": 2
+       },
+       {
+        "t": "Subluxation or translation",
+        "p": 4
+       }
+      ]
+     },
+     {
+      "label": "Vertebral body collapse",
+      "options": [
+       {
+        "t": "None of these",
+        "p": 0
+       },
+       {
+        "t": "No collapse, over 50% of body involved",
+        "p": 1
+       },
+       {
+        "t": "Under 50% collapse",
+        "p": 2
+       },
+       {
+        "t": "Over 50% collapse",
+        "p": 3
+       }
+      ]
+     },
+     {
+      "label": "Posterolateral involvement",
+      "options": [
+       {
+        "t": "None",
+        "p": 0
+       },
+       {
+        "t": "Unilateral",
+        "p": 1
+       },
+       {
+        "t": "Bilateral",
+        "p": 3
+       }
+      ]
+     }
+    ],
+    "max": 18,
+    "bands": [
+     {
+      "min": 0,
+      "max": 6,
+      "label": "0–6: stable",
+      "detail": ""
+     },
+     {
+      "min": 7,
+      "max": 12,
+      "label": "7–12: potentially unstable",
+      "detail": "Surgical opinion advised."
+     },
+     {
+      "min": 13,
+      "max": 18,
+      "label": "13–18: unstable",
+      "detail": "Surgical opinion advised."
+     }
+    ]
+   },
+   "source": "Fisher CG et al. Spine 2010;35:E1221–9. Checked in Global Spine J 2017 (PMC).",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5721994"
+  }
+ ]
+}

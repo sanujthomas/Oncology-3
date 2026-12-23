@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>Oncology 3</title>
-<meta name="claude:search" content="Oncology 3 is a daily study app for medical oncology residents: three points a day, one quiz with a tap-to-reveal answer and two facts, each with an evidence tag and a source link. It follows a weekly tumour-site plan, has a browse view with search and a review list, and uses a white page from 6 am and a dark page from 6 pm with teal highlights. Like a flashcard or daily-learning app.">
+<meta name="claude:search" content="Oncology 3 is a daily study app for medical oncology residents: three points a day, one quiz with a tap-to-reveal answer and two facts, each with an evidence tag and a source link. It follows a weekly tumour-site plan, has a browse view with search and a review list, a Scores page of oncology risk scores and classifications with simple calculators, and uses a white page from 6 am and a dark page from 6 pm with teal highlights. Like a flashcard or daily-learning app.">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#0d8080">
 <link rel="manifest" href="manifest.webmanifest">
@@ -91,6 +91,48 @@ h2{font-size:20px;line-height:1.2;margin:0 0 12px}
 @media(min-width:600px){.ack{align-items:center}}
 @media(prefers-reduced-motion:no-preference){.ans{animation:fade .2s ease}@keyframes fade{from{opacity:0}to{opacity:1}}}
 @media(max-width:420px){.row{grid-template-columns:58px minmax(0,1fr)}.tab{font-size:13px}}
+
+/* Scores page */
+.scbar{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
+.scbar input{flex:1 1 220px;font-size:16px;min-height:44px;padding:8px 12px;border-radius:12px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink)}
+.sc{border:1px solid var(--line);border-radius:14px;margin-bottom:12px;background:var(--card);overflow:hidden}
+.sc>summary{list-style:none;cursor:pointer;padding:14px 16px;min-height:44px;display:block}
+.sc>summary::-webkit-details-marker{display:none}
+.sc>summary .nm{font-weight:650;font-size:17px;line-height:1.3;display:flex;justify-content:space-between;gap:10px}
+.sc>summary .nm::after{content:"+";color:var(--teal);font-weight:700;font-size:20px;line-height:1}
+.sc[open]>summary .nm::after{content:"−"}
+.sc>summary .us{display:block;color:var(--mute);font-size:14px;margin-top:3px}
+.sc>summary .gp{display:inline-block;font-size:12px;font-weight:700;color:var(--teal);margin-top:6px}
+.sc .in{padding:0 16px 16px}
+.tw{overflow-x:auto;margin:10px 0 12px;-webkit-overflow-scrolling:touch}
+.tw table{border-collapse:collapse;width:100%;font-size:14px;line-height:1.4;background:var(--bg)}
+.tw caption{text-align:left;font-weight:700;font-size:14px;padding:0 0 6px;color:var(--ink)}
+.tw th,.tw td{border:1px solid var(--line);padding:7px 8px;text-align:left;vertical-align:top}
+.tw th{background:var(--tealbg);font-weight:650}
+.tw td:first-child{font-weight:600;white-space:nowrap}
+.calc{border:1.5px solid var(--teal);border-radius:12px;padding:12px;margin:12px 0;background:var(--bg)}
+.calc h3{margin:0 0 8px;font-size:15px;color:var(--teal)}
+.calc fieldset{border:0;margin:0 0 10px;padding:0}
+.calc legend{font-size:14px;font-weight:600;margin-bottom:6px;padding:0}
+.opts{display:flex;flex-wrap:wrap;gap:6px}
+.opts label{position:relative}
+.opts input{position:absolute;opacity:0;width:1px;height:1px}
+.opts span{display:inline-block;min-height:40px;padding:8px 12px;border-radius:12px;border:1.5px solid var(--line);font-size:14px;line-height:1.3;cursor:pointer;background:var(--bg)}
+.opts span b{font-weight:700;color:var(--mute);margin-left:4px}
+.opts input:checked+span{border-color:var(--teal);background:var(--tealbg);color:var(--ink);font-weight:650}
+.opts input:checked+span b{color:var(--teal)}
+.opts input:focus-visible+span{outline:3px solid var(--teal2);outline-offset:2px}
+.calc .num{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:10px}
+.calc .num input{width:120px;font-size:16px;min-height:44px;padding:8px 10px;border-radius:10px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink)}
+.calc .num select{font-size:15px;min-height:44px;padding:6px 8px;border-radius:10px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink)}
+.res{border-left:4px solid var(--teal);background:var(--tealbg);padding:10px 12px;border-radius:0 10px 10px 0;margin-top:4px}
+.res .rv{font-weight:750;font-size:17px}
+.res p{margin:2px 0 0;font-size:14px}
+.calc .clr{background:none;border:0;color:var(--teal);text-decoration:underline;cursor:pointer;font-size:14px;padding:8px 0 0;min-height:36px}
+.scn{font-size:14px;margin:6px 0;padding-left:18px}
+.scn li{margin-bottom:4px}
+.sec2{display:inline-block;font-size:12px;font-weight:700;border:1.5px solid var(--warn);color:var(--warn);border-radius:999px;padding:0 8px;margin-left:6px}
+@media(max-width:420px){nav a{padding:12px 4px;font-size:15px}.tw table{font-size:13px}}
 </style>
 <script>{const h=new Date().getHours();if(h<6||h>=18){document.documentElement.classList.add('night');document.querySelector('meta[name=theme-color]').setAttribute('content','#0f2e2d');}}</script>
 </head>
@@ -103,6 +145,7 @@ h2{font-size:20px;line-height:1.2;margin:0 0 12px}
       <a href="#today" id="nav-today">Today</a>
       <a href="#week" id="nav-week">Week plan</a>
       <a href="#browse" id="nav-browse">Browse</a>
+      <a href="#scores" id="nav-scores">Scores</a>
     </nav>
   </div>
 </header>
@@ -136,6 +179,15 @@ h2{font-size:20px;line-height:1.2;margin:0 0 12px}
     <div class="chips" id="chips" role="group" aria-label="Filter"></div>
     <p class="count" id="count"></p>
     <div id="allList"></div>
+  </section>
+
+  <section id="scores" hidden>
+    <h2>Scores and classifications</h2>
+    <p class="theme">Standard oncology risk scores, grading systems and response criteria, each with its source. Tap a name to open it; where the inputs are simple there is a calculator under the table. <b>For learning only:</b> check the original paper before using a score in patient care.</p>
+    <div class="scbar"><input id="sq" type="search" placeholder="Search scores, e.g. IPI, Child-Pugh, RECIST" aria-label="Search scores"></div>
+    <div class="chips" id="scChips" role="group" aria-label="Score group"></div>
+    <p class="count" id="scCount"></p>
+    <div id="scList"><p class="theme">Loading scores…</p></div>
   </section>
 
   <div class="note">
@@ -277,17 +329,170 @@ function renderBrowse(){
 
 function route(){
   let h = location.hash.slice(1) || 'today';
-  let m;
+  let m, openScore = null;
   if ((m = h.match(/^day-([1-7])(?:-([a-z0-9-]+))?$/))) { viewDay = +m[1] - 1; viewSite = m[2] || null; h = 'today'; }
   else if ((m = h.match(/^week-([a-z0-9-]+)$/))) { planSite = m[1]; h = 'week'; }
+  else if ((m = h.match(/^score-([a-z0-9-]+)$/))) { openScore = m[1]; h = 'scores'; }
   else if (h === 'today') { viewDay = null; viewSite = null; }
   else if (h === 'week') { planSite = null; }
-  if (!['today','week','browse'].includes(h)) h = 'today';
-  for (const s of ['today','week','browse']) { $(s).hidden = s !== h; $('nav-' + s).toggleAttribute('aria-current', s === h); if (s === h) $('nav-' + s).setAttribute('aria-current','page'); }
+  const VIEWS = ['today','week','browse','scores'];
+  if (!VIEWS.includes(h)) h = 'today';
+  for (const s of VIEWS) { $(s).hidden = s !== h; $('nav-' + s).removeAttribute('aria-current'); if (s === h) $('nav-' + s).setAttribute('aria-current','page'); }
+  if (h === 'scores') { showScores(openScore); return; }
   if (!bank) return;
   if (h === 'today') renderToday(); else if (h === 'week') renderWeek(); else renderBrowse();
   window.scrollTo(0, 0);
 }
+
+// ---- Scores and classifications (scores.json, kept apart from the daily points) ----
+let sc = null, scGroup = 'all', scLoading = null;
+const fmtN = n => (Math.round(n * 100) / 100).toString();
+function loadScores(){
+  if (sc) return Promise.resolve(sc);
+  if (!scLoading) scLoading = fetch('scores.json').then(r => { if (!r.ok) throw new Error(r.status); return r.json(); })
+    .then(d => (sc = d)).catch(e => { scLoading = null; throw e; });
+  return scLoading;
+}
+function showScores(openId){
+  loadScores().then(() => {
+    const want = openId && sc.scores.find(s => s.id === openId);
+    if (want && !scMatch(want)) { scGroup = 'all'; $('sq').value = ''; }
+    renderScores();
+    if (openId) {
+      const el = $('sc-' + openId);
+      if (el) { el.open = true; setTimeout(() => el.scrollIntoView({block:'start'}), 0); return; }
+    }
+    window.scrollTo(0, 0);
+  }).catch(() => { $('scList').innerHTML = '<p class="theme">The scores could not load. Check your connection and open the app again.</p>'; });
+}
+function scMatch(x){
+  if (scGroup !== 'all' && x.group !== scGroup) return false;
+  const q = $('sq').value.trim().toLowerCase();
+  if (!q) return true;
+  const hay = [x.name, x.use, x.source, ...(x.notes || []), ...(x.tables || []).flatMap(t => [t.caption || '', ...t.rows.flat()]),
+    ...((x.calc && x.calc.items) || []).map(i => i.label)].join(' ').toLowerCase();
+  return hay.includes(q);
+}
+function tableHTML(t){
+  return `<div class="tw"><table>${t.caption ? `<caption>${esc(t.caption)}</caption>` : ''}<thead><tr>${t.head.map(h => `<th scope="col">${esc(h)}</th>`).join('')}</tr></thead><tbody>${t.rows.map(r => `<tr>${r.map(c => `<td>${esc(c)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
+}
+function optsHTML(name, opts, pts){
+  const yn = opts.length === 2 && opts[0].t === 'No' && opts[0].p === 0;
+  return `<div class="opts">${opts.map((o, i) => `<label><input type="radio" name="${esc(name)}" value="${i}"${yn && i === 0 ? ' checked' : ''}><span>${esc(o.t)}${pts ? `<b>${esc(fmtN(o.p))}</b>` : ''}</span></label>`).join('')}</div>`;
+}
+function calcHTML(x){
+  const c = x.calc; if (!c) return '';
+  let body = '';
+  const fs = (id, label, opts, pts) => `<fieldset><legend>${esc(label)}</legend>${optsHTML(id, opts, pts)}</fieldset>`;
+  if (c.type === 'sum' || c.type === 'max') body = c.items.map((it, i) => fs(`${x.id}-${i}`, it.label, it.options, c.type === 'sum')).join('');
+  else if (c.type === 'riss') body = [
+    fs(x.id + '-b2m', 'β2-microglobulin (mg/L)', [{t:'Under 3.5'},{t:'3.5 to under 5.5'},{t:'5.5 or more'}]),
+    fs(x.id + '-alb', 'Albumin (g/dL)', [{t:'3.5 or more'},{t:'Under 3.5'}]),
+    fs(x.id + '-ca', 'High-risk cytogenetics: del(17p), t(4;14) or t(14;16)', [{t:'No',p:0},{t:'Yes',p:1}]),
+    fs(x.id + '-ldh', 'LDH above upper limit of normal', [{t:'No',p:0},{t:'Yes',p:1}])].join('');
+  else if (c.type === 'gist') body = [
+    fs(x.id + '-size', 'Tumour size', [{t:'2 cm or less'},{t:'2.1–5 cm'},{t:'5.1–10 cm'},{t:'Over 10 cm'}]),
+    fs(x.id + '-mit', 'Mitoses per 50 HPF', [{t:'5 or fewer'},{t:'6–10'},{t:'Over 10'}]),
+    fs(x.id + '-site', 'Site', [{t:'Gastric'},{t:'Non-gastric'}]),
+    fs(x.id + '-rup', 'Tumour rupture', [{t:'No',p:0},{t:'Yes',p:1}])].join('');
+  else if (c.type === 'mhspc') body = [
+    fs(x.id + '-bone', 'Bone metastases', [{t:'None'},{t:'1–2'},{t:'3'},{t:'4 or more'}]),
+    fs(x.id + '-out', 'At least 1 bone metastasis outside the spine and pelvis', [{t:'No',p:0},{t:'Yes',p:1}]),
+    fs(x.id + '-visc', 'Visceral metastases', [{t:'None'},{t:'Present, not measurable'},{t:'Measurable'}]),
+    fs(x.id + '-gl', 'Gleason 8 or more', [{t:'No',p:0},{t:'Yes',p:1}])].join('');
+  else if (c.type === 'albi') body = `
+    <div class="num"><label for="${x.id}-bil">Bilirubin</label><input id="${x.id}-bil" type="number" inputmode="decimal" min="0" step="any"><select id="${x.id}-bilu" aria-label="Bilirubin unit"><option value="1">µmol/L</option><option value="17.1">mg/dL</option></select></div>
+    <div class="num"><label for="${x.id}-alb">Albumin</label><input id="${x.id}-alb" type="number" inputmode="decimal" min="0" step="any"><select id="${x.id}-albu" aria-label="Albumin unit"><option value="1">g/L</option><option value="10">g/dL</option></select></div>`;
+  return `<form class="calc" data-calc="${esc(x.id)}" onsubmit="return false"><h3>Calculator</h3>${body}<div class="res" aria-live="polite" id="${esc(x.id)}-res"></div><button type="reset" class="clr">Clear</button></form>`;
+}
+function scoreHTML(x){
+  const g = sc.groups.find(g => g.id === x.group);
+  return `<details class="sc" id="sc-${esc(x.id)}" data-id="${esc(x.id)}">
+    <summary><span class="nm"><span>${esc(x.name)}</span></span><span class="us">${esc(x.use)}</span>${scGroup === 'all' && g ? `<span class="gp">${esc(g.name)}</span>` : ''}</summary>
+    <div class="in">
+      ${(x.tables || []).map(tableHTML).join('')}
+      ${x.calc && x.calc.items && (x.calc.type === 'max' || !(x.tables || []).length) ? scoreTable(x) : ''}
+      ${calcHTML(x)}
+      ${(x.notes || []).length ? `<ul class="scn">${x.notes.map(n => `<li>${esc(n)}</li>`).join('')}</ul>` : ''}
+      <p class="src">${esc(x.source)}${x.secondary ? '<span class="sec2">checked via a secondary source</span>' : ''}${x.url ? ` · <a href="${esc(x.url)}" target="_blank" rel="noopener">Open source</a>` : ''}</p>
+    </div></details>`;
+}
+// The criteria table for point scores, always visible even if the calculator isn't used.
+function scoreTable(x){
+  const c = x.calc;
+  if (c.type === 'max') {
+    const g = n => n === 0 ? '' : `Grade ${n}`;
+    const rows = c.items.map(it => [it.label, it.options.filter(o => o.p > 0).map(o => `${g(o.p)}: ${o.t}`).join('; ')]);
+    return tableHTML({head: ['Domain', 'Grade'], rows});
+  }
+  const rows = c.items.map(it => [it.label, it.options.filter(o => !(it.options.length === 2 && o.t === 'No' && o.p === 0)).map(o => (it.options.length === 2 && it.options[0].t === 'No' ? `${fmtN(o.p)}` : `${o.t}: ${fmtN(o.p)}`)).join('; ')]);
+  const t1 = {head: ['Item', 'Points'], rows};
+  const t2 = {head: ['Total', 'Meaning'], rows: c.bands.map(b => [b.label, b.detail || ''])};
+  return tableHTML(t1) + tableHTML(t2);
+}
+function renderScores(){
+  $('scChips').innerHTML = [{id:'all', name:'All'}, ...sc.groups].map(g => `<button type="button" data-scg="${esc(g.id)}" aria-pressed="${g.id === scGroup}">${esc(g.name)}</button>`).join('');
+  const list = sc.scores.filter(scMatch);
+  $('scCount').textContent = `${list.length} of ${sc.scores.length} scores · checked ${fmtDate(sc.checked)}`;
+  $('scList').innerHTML = list.map(scoreHTML).join('') || '<p class="theme">No scores match. Try another word or group.</p>';
+}
+function pick(form, name){ const r = form.querySelector(`input[name="${CSS.escape(name)}"]:checked`); return r ? +r.value : null; }
+function band(c, t){ return c.bands.find(b => t >= b.min && t <= b.max); }
+function runCalc(form){
+  const x = sc.scores.find(s => s.id === form.dataset.calc), c = x.calc, out = $(x.id + '-res');
+  const show = (v, p) => { out.innerHTML = `<div class="rv">${esc(v)}</div>${p ? `<p>${esc(p)}</p>` : ''}`; };
+  if (c.type === 'sum' || c.type === 'max') {
+    const sel = c.items.map((it, i) => { const k = pick(form, `${x.id}-${i}`); return k === null ? null : it.options[k].p; });
+    const left = sel.filter(v => v === null).length;
+    if (c.type === 'sum') {
+      const t = sel.reduce((a, v) => a + (v || 0), 0);
+      if (left) return show(`${fmtN(t)} so far`, `${left} item${left > 1 ? 's' : ''} still to answer.`);
+      const b = band(c, t); return show(`Score ${fmtN(t)}${b ? ' · ' + b.label.replace(/^[^:]*:\s*/, '') : ''}`, b ? b.detail : '');
+    }
+    if (c.needFirst && sel[0] === 0) return show('No CRS', 'CRS needs fever of 38 °C or more (not from another cause).');
+    if (left) return show('Answer every item', `${left} still to answer.`);
+    const g = Math.max(...sel), b = band(c, g); return show(b ? b.label : `Grade ${g}`, b ? b.detail : '');
+  }
+  if (c.type === 'riss') {
+    const b2 = pick(form, x.id + '-b2m'), al = pick(form, x.id + '-alb'), ca = pick(form, x.id + '-ca'), ld = pick(form, x.id + '-ldh');
+    if (b2 === null || (al === null && b2 < 2)) return show('Answer β2-microglobulin and albumin', '');
+    const iss = b2 === 2 ? 3 : (b2 === 0 && al === 0 ? 1 : 2);
+    const r = iss === 1 && !ca && !ld ? 'I' : (iss === 3 && (ca || ld) ? 'III' : 'II');
+    const os = {I: '82%', II: '62%', III: '40%'}[r];
+    return show(`ISS ${['I','II','III'][iss - 1]} · R-ISS ${r}`, `5-year OS for R-ISS ${r}: ${os}.`);
+  }
+  if (c.type === 'gist') {
+    const z = pick(form, x.id + '-size'), m = pick(form, x.id + '-mit'), st = pick(form, x.id + '-site'), rp = pick(form, x.id + '-rup');
+    if (z === null || m === null || st === null) return show('Answer size, mitoses and site', '');
+    const gastric = st === 0;
+    let r;
+    if (rp || z === 3 || m === 2 || (z === 2 && m >= 1)) r = 'High';
+    else if (z === 1 && m >= 1) r = gastric ? 'Intermediate' : 'High';
+    else if (z === 2 && m === 0) r = gastric ? 'Intermediate' : 'High';
+    else if (z === 0 && m === 1) r = 'Intermediate';
+    else r = z === 0 ? 'Very low' : 'Low';
+    return show(`${r} risk`, '');
+  }
+  if (c.type === 'mhspc') {
+    const bo = pick(form, x.id + '-bone'), ou = pick(form, x.id + '-out'), vi = pick(form, x.id + '-visc'), gl = pick(form, x.id + '-gl');
+    if (bo === null || vi === null) return show('Answer bone and visceral metastases', '');
+    const high = vi > 0 || (bo === 3 && ou === 1);
+    const n = (gl ? 1 : 0) + (bo >= 2 ? 1 : 0) + (vi === 2 ? 1 : 0);
+    return show(`CHAARTED ${high ? 'high' : 'low'} volume · LATITUDE ${n >= 2 ? 'high' : 'low'} risk`, `LATITUDE features present: ${n} of 3.`);
+  }
+  if (c.type === 'albi') {
+    const bil = parseFloat($(x.id + '-bil').value) * +$(x.id + '-bilu').value, alb = parseFloat($(x.id + '-alb').value) * +$(x.id + '-albu').value;
+    if (!(bil > 0) || !(alb > 0)) return show('Enter bilirubin and albumin', '');
+    const v = Math.log10(bil) * 0.66 + alb * -0.085;
+    const g = v <= -2.60 ? 1 : (v <= -1.39 ? 2 : 3);
+    return show(`ALBI ${v.toFixed(2)} · grade ${g}`, `Bilirubin ${fmtN(bil)} µmol/L, albumin ${fmtN(alb)} g/L.`);
+  }
+}
+document.addEventListener('change', e => { const f = e.target.closest('form[data-calc]'); if (f && sc) runCalc(f); });
+document.addEventListener('input', e => { const f = e.target.closest('form[data-calc]'); if (f && sc && e.target.type === 'number') runCalc(f); });
+document.addEventListener('reset', e => { const f = e.target.closest('form[data-calc]'); if (f && sc) setTimeout(() => runCalc(f), 0); });
+document.addEventListener('toggle', e => { const d = e.target; if (d.matches && d.matches('details.sc') && d.open) { const f = d.querySelector('form[data-calc]'); if (f) runCalc(f); } }, true);
+$('sq').addEventListener('input', () => sc && renderScores());
 
 document.addEventListener('click', e => {
   const show = e.target.closest('[data-show]');
@@ -302,6 +507,8 @@ document.addEventListener('click', e => {
   }
   const fb = e.target.closest('[data-filter]');
   if (fb) { filter = fb.dataset.filter; renderBrowse(); return; }
+  const gb = e.target.closest('[data-scg]');
+  if (gb) { scGroup = gb.dataset.scg; renderScores(); return; }
   const sb = e.target.closest('[data-site]');
   if (sb) { siteFilter = sb.dataset.site; renderBrowse(); }
 });
