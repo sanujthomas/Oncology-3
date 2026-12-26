@@ -129,6 +129,8 @@ h2{font-size:20px;line-height:1.2;margin:0 0 12px}
 .res{border-left:4px solid var(--teal);background:var(--tealbg);padding:10px 12px;border-radius:0 10px 10px 0;margin-top:4px}
 .res .rv{font-weight:750;font-size:17px}
 .res p{margin:2px 0 0;font-size:14px}
+.calc .chk{display:flex;gap:10px;align-items:center;min-height:44px;font-size:14px;margin-bottom:10px;cursor:pointer}
+.calc .chk input{width:20px;height:20px;accent-color:var(--teal)}
 .calc .clr{background:none;border:0;color:var(--teal);text-decoration:underline;cursor:pointer;font-size:14px;padding:8px 0 0;min-height:36px}
 .scn{font-size:14px;margin:6px 0;padding-left:18px}
 .scn li{margin-bottom:4px}
@@ -404,7 +406,30 @@ function calcHTML(x){
   else if (c.type === 'albi') body = `
     <div class="num"><label for="${x.id}-bil">Bilirubin</label><input id="${x.id}-bil" type="number" inputmode="decimal" min="0" step="any"><select id="${x.id}-bilu" aria-label="Bilirubin unit"><option value="1">µmol/L</option><option value="17.1">mg/dL</option></select></div>
     <div class="num"><label for="${x.id}-alb">Albumin</label><input id="${x.id}-alb" type="number" inputmode="decimal" min="0" step="any"><select id="${x.id}-albu" aria-label="Albumin unit"><option value="1">g/L</option><option value="10">g/dL</option></select></div>`;
+  else if (c.type === 'crcl') body = cgHTML(x.id);
+  else if (c.type === 'bsa') body = numHTML(x.id + '-ht', 'Height', 'cm') + numHTML(x.id + '-wt', 'Weight', 'kg');
+  else if (c.type === 'calvert') body = numHTML(x.id + '-auc', 'Target AUC', 'mg/mL·min', 'e.g. 5') +
+    `<fieldset><legend>Kidney function</legend>${optsHTML(x.id + '-src', [{t:'Enter GFR or CrCl'},{t:'Work out by Cockcroft-Gault'}]).replace('value="0">', 'value="0" checked>')}</fieldset>
+    <div id="${x.id}-gbox">${numHTML(x.id + '-gfr', 'GFR or CrCl', 'mL/min')}</div>
+    <div id="${x.id}-cgbox" hidden>${cgHTML(x.id + '-cg')}</div>
+    <label class="chk"><input type="checkbox" id="${x.id}-cap" checked>Cap GFR at 125 mL/min (FDA advice)</label>`;
   return `<form class="calc" data-calc="${esc(x.id)}" onsubmit="return false"><h3>Calculator</h3>${body}<div class="res" aria-live="polite" id="${esc(x.id)}-res"></div><button type="reset" class="clr">Clear</button></form>`;
+}
+// Number inputs for the dosing calculators.
+function numHTML(id, label, unit, ph){
+  return `<div class="num"><label for="${esc(id)}">${esc(label)}</label><input id="${esc(id)}" type="number" inputmode="decimal" min="0" step="any"${ph ? ` placeholder="${esc(ph)}"` : ''}><span>${esc(unit)}</span></div>`;
+}
+function cgHTML(p){
+  return numHTML(p + '-age', 'Age', 'years') + numHTML(p + '-wt', 'Weight', 'kg') +
+    `<div class="num"><label for="${esc(p)}-cr">Serum creatinine</label><input id="${esc(p)}-cr" type="number" inputmode="decimal" min="0" step="any"><select id="${esc(p)}-cru" aria-label="Creatinine unit"><option value="1">mg/dL</option><option value="88.4">µmol/L</option></select></div>` +
+    `<fieldset><legend>Sex</legend>${optsHTML(p + '-sex', [{t:'Male'},{t:'Female'}])}</fieldset>`;
+}
+// Cockcroft-Gault: (140 − age) × weight ÷ (72 × creatinine mg/dL), × 0.85 for women.
+function cgCalc(form, p){
+  const age = parseFloat($(p + '-age').value), wt = parseFloat($(p + '-wt').value), raw = parseFloat($(p + '-cr').value), sex = pick(form, p + '-sex');
+  if (!(age > 0 && age < 140) || !(wt > 0) || !(raw > 0) || sex === null) return null;
+  const cr = raw / +$(p + '-cru').value;
+  return {v: (140 - age) * wt / (72 * cr) * (sex === 1 ? 0.85 : 1), cr, wt, sex: sex === 1 ? 'female' : 'male'};
 }
 function scoreHTML(x){
   const g = sc.groups.find(g => g.id === x.group);
@@ -487,6 +512,28 @@ function runCalc(form){
     const v = Math.log10(bil) * 0.66 + alb * -0.085;
     const g = v <= -2.60 ? 1 : (v <= -1.39 ? 2 : 3);
     return show(`ALBI ${v.toFixed(2)} · grade ${g}`, `Bilirubin ${fmtN(bil)} µmol/L, albumin ${fmtN(alb)} g/L.`);
+  }
+  if (c.type === 'crcl') {
+    const r = cgCalc(form, x.id);
+    if (!r) return show('Enter age, weight, creatinine and sex', '');
+    return show(`CrCl ${Math.round(r.v)} mL/min`, `Creatinine ${r.cr.toFixed(2)} mg/dL (${Math.round(r.cr * 88.4)} µmol/L), ${r.sex}, weight ${fmtN(r.wt)} kg.`);
+  }
+  if (c.type === 'bsa') {
+    const ht = parseFloat($(x.id + '-ht').value), wt = parseFloat($(x.id + '-wt').value);
+    if (!(ht > 0) || !(wt > 0)) return show('Enter height and weight', '');
+    const mo = Math.sqrt(ht * wt / 3600), db = 0.007184 * Math.pow(ht, 0.725) * Math.pow(wt, 0.425);
+    return show(`Mosteller ${mo.toFixed(2)} m² · Du Bois ${db.toFixed(2)} m²`, `Height ${fmtN(ht)} cm, weight ${fmtN(wt)} kg.`);
+  }
+  if (c.type === 'calvert') {
+    const cg = pick(form, x.id + '-src') === 1;
+    $(x.id + '-gbox').hidden = cg; $(x.id + '-cgbox').hidden = !cg;
+    const auc = parseFloat($(x.id + '-auc').value);
+    let gfr, how = '';
+    if (cg) { const r = cgCalc(form, x.id + '-cg'); gfr = r ? r.v : NaN; if (r) how = `CrCl ${Math.round(r.v)} mL/min by Cockcroft-Gault. `; }
+    else gfr = parseFloat($(x.id + '-gfr').value);
+    if (!(auc > 0) || !(gfr > 0)) return show(cg ? 'Enter target AUC, age, weight, creatinine and sex' : 'Enter target AUC and GFR', '');
+    const capped = $(x.id + '-cap').checked && gfr > 125, g = capped ? 125 : gfr, dose = auc * (g + 25);
+    return show(`Carboplatin ${Math.round(dose)} mg`, `${how}${capped ? `GFR capped at 125 mL/min (was ${Math.round(gfr)}). ` : ''}${fmtN(auc)} × (${fmtN(g)} + 25) = ${fmtN(dose)} mg. Flat dose, not per m².`);
   }
 }
 document.addEventListener('change', e => { const f = e.target.closest('form[data-calc]'); if (f && sc) runCalc(f); });

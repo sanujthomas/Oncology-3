@@ -6,6 +6,10 @@
    "name": "Fitness"
   },
   {
+   "id": "dosing",
+   "name": "Dosing"
+  },
+  {
    "id": "response",
    "name": "Response"
   },
@@ -324,6 +328,118 @@
    },
    "source": "Bellera CA et al. Ann Oncol 2012;23:2166–72. Item points checked at MDCalc; cut-off also at Harvard eFrailty (both secondary).",
    "url": "https://www.mdcalc.com/calc/10426/g8-geriatric-screening-tool",
+   "secondary": true
+  },
+  {
+   "id": "crcl",
+   "group": "dosing",
+   "name": "Creatinine clearance (Cockcroft-Gault)",
+   "use": "Estimated creatinine clearance for renal dose changes and carboplatin dosing.",
+   "tables": [
+    {
+     "head": [
+      "",
+      "Formula"
+     ],
+     "rows": [
+      [
+       "Men",
+       "CrCl (mL/min) = (140 − age) × weight (kg) ÷ (72 × serum creatinine in mg/dL)"
+      ],
+      [
+       "Women",
+       "The men's result × 0.85"
+      ],
+      [
+       "Creatinine in µmol/L",
+       "Divide by 88.4 to get mg/dL (1 mg/dL = 88.4 µmol/L)"
+      ]
+     ]
+    }
+   ],
+   "calc": {
+    "type": "crcl"
+   },
+   "notes": [
+    "Which weight to use is a known caveat. Cockcroft and Gault used actual body weight; in obesity many units use ideal or adjusted body weight instead. Follow your unit's protocol or the drug label.",
+    "It estimates creatinine clearance, not measured GFR. It is unreliable when creatinine is changing (acute kidney injury) and in very low or very high muscle mass.",
+    "Creatinine from IDMS-standardised assays reads lower than older methods, so CrCl can come out high when kidney function is normal (see the carboplatin entry).",
+    "A reference calculator for learning, not a substitute for clinical judgment: check every dose against your unit's protocol and a second calculation before prescribing."
+   ],
+   "source": "Cockcroft DW, Gault MH. Nephron 1976;16:31–41. Formula and the 0.85 factor for women checked at the MSD Manual calculator; µmol/L conversion from Cancer Care Ontario.",
+   "url": "https://www.msdmanuals.com/medical-calculators/CreatinineCl_CG-en.htm",
+   "secondary": true
+  },
+  {
+   "id": "bsa",
+   "group": "dosing",
+   "name": "Body surface area (Mosteller, Du Bois)",
+   "use": "BSA in m² for chemotherapy doses given per m².",
+   "tables": [
+    {
+     "head": [
+      "Method",
+      "Formula"
+     ],
+     "rows": [
+      [
+       "Mosteller",
+       "BSA (m²) = √(height in cm × weight in kg ÷ 3600)"
+      ],
+      [
+       "Du Bois",
+       "BSA (m²) = 0.007184 × height (cm)^0.725 × weight (kg)^0.425"
+      ]
+     ]
+    }
+   ],
+   "calc": {
+    "type": "bsa"
+   },
+   "notes": [
+    "The two usually agree within a few per cent in adults. Use the method your unit or the trial protocol uses.",
+    "Whether to cap BSA or adjust weight in obesity is a protocol or unit decision, not part of either formula.",
+    "A reference calculator for learning, not a substitute for clinical judgment: check every dose against your unit's protocol and a second calculation before prescribing."
+   ],
+   "source": "Mosteller RD. N Engl J Med 1987;317:1098 (citation checked on PubMed; formula as quoted in El Edelbi et al. 2020, PMC). Du Bois D, Du Bois EF. Arch Intern Med 1916;17:863–71 (formula checked at the MSD Manual calculator).",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/3657876/",
+   "secondary": true
+  },
+  {
+   "id": "calvert",
+   "group": "dosing",
+   "name": "Carboplatin dose (Calvert formula)",
+   "use": "Carboplatin dose in mg from a target AUC and kidney function.",
+   "tables": [
+    {
+     "head": [
+      "",
+      "Formula"
+     ],
+     "rows": [
+      [
+       "Dose (mg)",
+       "Target AUC (mg/mL·min) × (GFR in mL/min + 25)"
+      ],
+      [
+       "FDA maximum",
+       "GFR capped at 125 mL/min: AUC 4 = 600 mg, AUC 5 = 750 mg, AUC 6 = 900 mg"
+      ]
+     ]
+    }
+   ],
+   "calc": {
+    "type": "calvert"
+   },
+   "notes": [
+    "The dose is in mg, not mg/m². Do not multiply by BSA.",
+    "Calvert built the formula on measured GFR. In practice Cockcroft-Gault creatinine clearance is often used in its place; the calculator can work it out.",
+    "FDA advises capping GFR at 125 mL/min, because IDMS-standardised creatinine can overestimate kidney function and give an inappropriately high dose.",
+    "Calvert's suggested single-agent targets were AUC 5 for previously treated and AUC 7 for untreated patients. In combinations, use the AUC the regimen sets.",
+    "A reference calculator for learning, not a substitute for clinical judgment: check every dose against your unit's protocol and a second calculation before prescribing."
+   ],
+   "source": "Calvert AH et al. J Clin Oncol 1989;7:1748–56 (formula and target AUCs from the abstract). The FDA cap of GFR 125 mL/min checked in Cancer Care Ontario's carboplatin monograph.",
+   "url": "https://www.cancercareontario.ca/en/drugformulary/drugs/monograph/43796",
    "secondary": true
   },
   {
