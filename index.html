@@ -460,7 +460,8 @@ function scoreTable(x){
 }
 function renderScores(){
   $('scChips').innerHTML = [{id:'all', name:'All'}, ...sc.groups].map(g => `<button type="button" data-scg="${esc(g.id)}" aria-pressed="${g.id === scGroup}">${esc(g.name)}</button>`).join('');
-  const list = sc.scores.filter(scMatch);
+  // A to Z by the name shown, ignoring case, so new entries in scores.json stay in order.
+  const list = sc.scores.filter(scMatch).sort((a, b) => a.name.localeCompare(b.name, 'en', {sensitivity: 'base', numeric: true}));
   $('scCount').textContent = `${list.length} of ${sc.scores.length} scores · checked ${fmtDate(sc.checked)}`;
   $('scList').innerHTML = list.map(scoreHTML).join('') || '<p class="theme">No scores match. Try another word or group.</p>';
 }
