@@ -1,5 +1,5 @@
 {
- "checked": "2026-12-22",
+ "checked": "2026-12-26",
  "sites": [
   {
    "id": "colorectal",
@@ -16,7 +16,8 @@
   {
    "id": "lung",
    "name": "Lung",
-   "live": false
+   "live": true,
+   "checked": "2026-12-26"
   },
   {
    "id": "upper-gi",
@@ -167,6 +168,66 @@
     "f": [
      "brc-f13",
      "brc-f14"
+    ]
+   }
+  ],
+  "lung": [
+   {
+    "theme": "Epidemiology and screening",
+    "q": "lng-q1",
+    "f": [
+     "lng-f1",
+     "lng-f2"
+    ]
+   },
+   {
+    "theme": "Pathology, staging and biomarkers",
+    "q": "lng-q2",
+    "f": [
+     "lng-f3",
+     "lng-f4"
+    ]
+   },
+   {
+    "theme": "Resectable NSCLC",
+    "q": "lng-q3",
+    "f": [
+     "lng-f5",
+     "lng-f6"
+    ],
+    "alt": "lng-x1"
+   },
+   {
+    "theme": "Unresectable stage III NSCLC",
+    "q": "lng-q4",
+    "f": [
+     "lng-f7",
+     "lng-f8"
+    ]
+   },
+   {
+    "theme": "EGFR and ALK-positive advanced NSCLC",
+    "q": "lng-q5",
+    "f": [
+     "lng-f9",
+     "lng-f10"
+    ],
+    "alt": "lng-x2"
+   },
+   {
+    "theme": "Immunotherapy in advanced NSCLC",
+    "q": "lng-q6",
+    "f": [
+     "lng-f11",
+     "lng-f12"
+    ]
+   },
+   {
+    "theme": "Small cell lung cancer",
+    "q": "lng-q7",
+    "f": [
+     "lng-f13",
+     "lng-f14"
     ]
    }
   ]
@@ -694,6 +755,269 @@
    "detail": "18,766 women in 26 trials. Postmenopausal women over 10 years: bone recurrence 6.6% vs 8.8%, breast cancer death 14.7% vs 18.0%. No effect before menopause.",
    "source": "EBCTCG · Lancet 2015 (checked via NCI summary)",
    "url": "https://www.cancer.gov/types/breast/research/adjuvant-bisphosphonates-meta-analysis"
+  },
+  {
+   "id": "lng-q1",
+   "site": "lung",
+   "kind": "quiz",
+   "domain": "Epi",
+   "level": "Guideline",
+   "title": "USPSTF 2021: who should have lung cancer screening, and with what test?",
+   "answer": "Adults aged 50 to 80 with a 20 pack-year history who smoke now or quit within the past 15 years: low-dose CT every year (grade B). Stop once someone has not smoked for 15 years, or if health problems limit life expectancy or the ability to have curative surgery.",
+   "source": "USPSTF recommendation, March 2021",
+   "url": "https://uspstf.ahrq.gov/uspstf/recommendation/lung-cancer-screening"
+  },
+  {
+   "id": "lng-f1",
+   "site": "lung",
+   "kind": "fact",
+   "domain": "Epi",
+   "level": "Registry",
+   "title": "About 2.48 million new lung cancers and 1.82 million deaths worldwide in 2022",
+   "detail": "If 2022 rates hold, population growth and ageing alone take new cases to about 4.62 million and deaths to about 3.55 million by 2050.",
+   "source": "Ji et al. · J Natl Cancer Cent 2025;5:278 (GLOBOCAN 2022)",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12276566/"
+  },
+  {
+   "id": "lng-f2",
+   "site": "lung",
+   "kind": "fact",
+   "domain": "Epi",
+   "level": "Ph III",
+   "survival": true,
+   "title": "NLST: low-dose CT cut lung cancer deaths by 20% compared with chest X-ray",
+   "detail": "53,454 people aged 55 to 74 with at least 30 pack-years. Lung cancer mortality 20.0% lower, all-cause mortality 6.7% lower. 320 people screened to prevent one lung cancer death; 24.2% had at least one positive screen.",
+   "source": "National Lung Screening Trial Research Team · NEJM 2011;365:395",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4356534/"
+  },
+  {
+   "id": "lng-q2",
+   "site": "lung",
+   "kind": "quiz",
+   "domain": "Workup",
+   "level": "Guideline",
+   "title": "ESMO: which molecular tests should every advanced non-squamous NSCLC have?",
+   "answer": "EGFR mutations (exons 18 to 21), ALK, ROS1, RET and NTRK fusions, BRAF V600, KRAS G12C, HER2 (ERBB2) mutations, and MET exon 14 skipping and amplification. A multiplex NGS panel is preferred, RNA-based for fusions. PD-L1 is tested as well, under ESMO's companion guideline. In confirmed squamous disease, test only the young, never or light smokers, and long-term ex-smokers.",
+   "source": "Hendriks et al. · Ann Oncol 2023;34:339 (ESMO oncogene-addicted mNSCLC guideline)",
+   "url": "https://cris.maastrichtuniversity.nl/files/192165782/Hendriks-2023-Oncogene-addicted-metastatic-non-small.pdf"
+  },
+  {
+   "id": "lng-f3",
+   "site": "lung",
+   "kind": "fact",
+   "domain": "Workup",
+   "level": "Guideline",
+   "title": "TNM 9th edition (from Jan 2025) splits N2 and M1c",
+   "detail": "N2a: one ipsilateral mediastinal station. N2b: more than one station. M1c1: several metastases in one organ system. M1c2: metastases in more than one organ system. T1N2a moves from IIIA to IIB, T2N2b from IIIA to IIIB, and T1N1 from IIB to IIA.",
+   "source": "IASLC 9th edition, summarised in Argentieri et al. · Eur Radiol 2025;35:4395",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12165876/"
+  },
+  {
+   "id": "lng-f4",
+   "site": "lung",
+   "kind": "fact",
+   "domain": "Workup",
+   "level": "Cohort",
+   "title": "PIONEER: about half of Asian lung adenocarcinomas carry an EGFR mutation, but India had the lowest rate",
+   "detail": "1,482 patients with advanced adenocarcinoma in 7 Asian countries and regions: EGFR mutations in 51.4% overall, 60.7% in never-smokers and 37.3% in regular smokers. India 22.2%, Vietnam 64.2%.",
+   "source": "Shi et al. · J Thorac Oncol 2014;9:154",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4132036/"
+  },
+  {
+   "id": "lng-q3",
+   "site": "lung",
+   "kind": "quiz",
+   "domain": "Tx",
+   "level": "Ph III",
+   "title": "ADAURA: resected stage IB to IIIA EGFR-mutant NSCLC. What did 3 years of adjuvant osimertinib do to 5-year OS?",
+   "answer": "5-year OS 88% vs 78% with placebo (HR 0.49) overall, and 85% vs 73% in stage II to IIIA (HR 0.49). 682 patients, osimertinib 80 mg daily for up to 3 years, given with or without prior adjuvant chemotherapy.",
+   "source": "Tsuboi et al. · NEJM 2023 (OS analysis; checked via ASCO Post report)",
+   "url": "https://ascopost.com/articles/2023/07-july/adjuvant-osimertinib-in-resected-egfr-mutant-nsclc-overall-survival-analysis-of-the-adaura-trial/"
+  },
+  {
+   "id": "lng-f5",
+   "site": "lung",
+   "kind": "fact",
+   "domain": "Tx",
+   "level": "Ph III",
+   "survival": true,
+   "title": "CheckMate 816: 3 cycles of neoadjuvant nivolumab with chemotherapy",
+   "detail": "358 patients with resectable stage IB to IIIA disease without EGFR or ALK changes. pCR 24% vs 2.2%. Final OS HR 0.72, 5-year OS about 65% vs 55%.",
+   "source": "Forde et al. · NEJM 2025 (final OS; checked via ASCO Post reports)",
+   "url": "https://ascopost.com/articles/2025/09-september/overall-survival-benefit-shown-for-neoadjuvant-nivolumab-plus-chemotherapy-in-non-small-cell-lung-cancer/"
+  },
+  {
+   "id": "lng-f6",
+   "site": "lung",
+   "kind": "fact",
+   "domain": "Tx",
+   "level": "Ph III",
+   "title": "ALINA: two years of adjuvant alectinib beat chemotherapy in resected ALK-positive NSCLC",
+   "detail": "257 patients, stage IB (4 cm or more) to IIIA. Alectinib 600 mg twice daily for 24 months. 2-year DFS 93.8% vs 63.0% in stage II to IIIA (HR 0.24); CNS disease-free survival HR 0.22. OS data immature.",
+   "source": "Wu et al. · NEJM 2024;390:1265 (checked via ASCO Post report)",
+   "url": "https://ascopost.com/articles/2024/05-may/adjuvant-alectinib-improves-survival-vs-platinum-based-chemotherapy-in-alk-positive-nsclc/"
+  },
+  {
+   "id": "lng-x1",
+   "site": "lung",
+   "kind": "fact",
+   "domain": "Tx",
+   "level": "Ph III",
+   "survival": true,
+   "title": "KEYNOTE-671: perioperative pembrolizumab improves overall survival in resectable NSCLC",
+   "detail": "797 patients: 4 cycles of cisplatin-based chemotherapy with pembrolizumab or placebo, surgery, then 13 cycles of pembrolizumab or placebo. OS HR 0.72; 36-month OS 71% vs 64%. Median EFS 47.2 vs 18.3 months (HR 0.59).",
+   "source": "Spicer et al. · Lancet 2024 (OS analysis; checked via ASCO Post report)",
+   "url": "https://ascopost.com/articles/2024/10-october/keynote-671-overall-survival-with-perioperative-pembrolizumab-in-resectable-nsclc/"
+  },
+  {
+   "id": "lng-q4",
+   "site": "lung",
+   "kind": "quiz",
+   "domain": "Tx",
+   "level": "Ph III",
+   "title": "PACIFIC: unresectable stage III NSCLC without progression after chemoradiotherapy. What did a year of durvalumab do to 5-year OS?",
+   "answer": "5-year OS 42.9% vs 33.4% (HR 0.72); median OS 47.5 vs 29.1 months. 5-year PFS 33.1% vs 19.0%. Durvalumab 10 mg/kg every 2 weeks for up to 12 months, started 1 to 42 days after concurrent platinum-based chemoradiotherapy.",
+   "source": "Spigel et al. · J Clin Oncol 2022;40:1301",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9015199/"
+  },
+  {
+   "id": "lng-f7",
+   "site": "lung",
+   "kind": "fact",
+   "domain": "Tx",
+   "level": "Ph III",
+   "title": "LAURA: osimertinib after chemoradiotherapy for unresectable stage III EGFR-mutant NSCLC",
+   "detail": "216 patients. Median PFS 39.1 vs 5.6 months with placebo (HR 0.16). Interim OS, about 20% mature: 36-month OS 84% vs 74% (HR 0.81, not significant).",
+   "source": "Lu et al. · NEJM 2024 (checked via ESMO report)",
+   "url": "https://esmo.org/oncology-news/osimertinib-after-definitive-chemoradiotherapy-prolongs-pfs-in-patients-with-unresectable-stage-iii-egfr-mutated-nsclc"
+  },
+  {
+   "id": "lng-f8",
+   "site": "lung",
+   "kind": "fact",
+   "domain": "Tx",
+   "level": "Ph III",
+   "survival": true,
+   "title": "RTOG 0617: 60 Gy beat 74 Gy with concurrent chemotherapy in stage III NSCLC",
+   "detail": "2-by-2 design with carboplatin and paclitaxel. Median OS 28.7 months at 60 Gy vs 20.3 months at 74 Gy (HR for death 1.38). Adding cetuximab gave no survival benefit and more grade 3 or worse toxicity (86% vs 70%).",
+   "source": "Bradley et al. · Lancet Oncol 2015;16:187",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4419359/"
+  },
+  {
+   "id": "lng-q5",
+   "site": "lung",
+   "kind": "quiz",
+   "domain": "Tx",
+   "level": "Ph III",
+   "title": "FLAURA: first-line osimertinib vs gefitinib or erlotinib in EGFR-mutant advanced NSCLC. What happened to overall survival?",
+   "answer": "Median OS 38.6 vs 31.8 months (HR 0.80); 36-month OS 54% vs 44%. 556 patients with exon 19 deletion or L858R. Earlier PFS analysis: HR 0.46.",
+   "source": "Ramalingam et al. · NEJM 2020;382:41 (checked via JHOP report)",
+   "url": "https://jhoponline.com/issue-archive/2020-issues/april-2020-vol-10-no-2/18908-first-line-osimertinib-therapy-boosts-overall-survival-in-non-small-cell-lung-cancer"
+  },
+  {
+   "id": "lng-f9",
+   "site": "lung",
+   "kind": "fact",
+   "domain": "Tx",
+   "level": "Ph III",
+   "title": "CROWN: 60% of patients on first-line lorlatinib were progression-free at 5 years",
+   "detail": "296 patients with ALK-positive advanced NSCLC. 5-year PFS 60% vs 8% with crizotinib (HR 0.19). Time to brain progression HR 0.06; only 4 of 114 without baseline brain metastases developed them. Post hoc, no formal testing.",
+   "source": "Solomon et al. · J Clin Oncol 2024 (5-year update; checked via ASCO Post report)",
+   "url": "https://ascopost.com/articles/2024/05-may/lorlatinib-vs-crizotinib-for-advanced-alk-positive-nsclc-extended-crown-follow-up/"
+  },
+  {
+   "id": "lng-f10",
+   "site": "lung",
+   "kind": "fact",
+   "domain": "Tx",
+   "level": "Ph III",
+   "survival": true,
+   "title": "FLAURA2: adding platinum and pemetrexed to first-line osimertinib adds about 10 months of median survival",
+   "detail": "557 patients. Final OS 47.5 vs 37.6 months (HR 0.77); PFS HR 0.62. Five-year update (ESMO Asia 2026, exploratory): OS HR 0.72, 5-year OS 41.0% vs 26.9%.",
+   "source": "FLAURA2 investigators · NEJM 2025 (final OS; checked via ASCO Post and OncLive reports)",
+   "url": "https://ascopost.com/articles/2025/10-october/final-flaura2-analysis-confirms-first-line-benefit-of-osimertinib-chemotherapy-in-egfr-positive-nsclc/"
+  },
+  {
+   "id": "lng-x2",
+   "site": "lung",
+   "kind": "fact",
+   "domain": "Tx",
+   "level": "Ph III",
+   "survival": true,
+   "title": "MARIPOSA: first-line amivantamab plus lazertinib beat osimertinib on overall survival",
+   "detail": "1,074 patients with EGFR exon 19 deletion or L858R. OS HR 0.75; 3-year OS 60% vs 51%; median OS not reached vs 36.7 months. Grade 3 or worse adverse events 80% vs 52%; pulmonary embolism 9% vs 3%.",
+   "source": "Yang et al. · NEJM 2025 (OS analysis; checked via ASCO Post report)",
+   "url": "https://ascopost.com/articles/2025/09-september/amivantamab-plus-lazertinib-vs-osimertinib-in-egfr-mutated-advanced-nsclc/"
+  },
+  {
+   "id": "lng-q6",
+   "site": "lung",
+   "kind": "quiz",
+   "domain": "Tx",
+   "level": "Ph III",
+   "title": "KEYNOTE-024: PD-L1 TPS 50% or more, no EGFR or ALK. What did first-line pembrolizumab achieve over platinum chemotherapy at 5 years?",
+   "answer": "Median OS 26.3 vs 13.4 months (HR 0.62); 5-year OS 31.9% vs 16.3%, despite 66% effective crossover. 305 patients.",
+   "source": "Reck et al. · J Clin Oncol 2021;39:2339",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8280089/"
+  },
+  {
+   "id": "lng-f11",
+   "site": "lung",
+   "kind": "fact",
+   "domain": "Tx",
+   "level": "Ph III",
+   "survival": true,
+   "title": "KEYNOTE-189: pembrolizumab with pemetrexed and platinum in non-squamous NSCLC",
+   "detail": "616 patients without EGFR or ALK changes, any PD-L1. 5-year OS 19.4% vs 11.3% with chemotherapy alone (HR 0.60). Pembrolizumab continued for up to 35 cycles with pemetrexed maintenance.",
+   "source": "Garassino et al. · J Clin Oncol 2023;41:1992",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10082311/"
+  },
+  {
+   "id": "lng-f12",
+   "site": "lung",
+   "kind": "fact",
+   "domain": "Tx",
+   "level": "Ph III",
+   "survival": true,
+   "title": "KEYNOTE-407: pembrolizumab with carboplatin and a taxane in squamous NSCLC",
+   "detail": "559 patients, any PD-L1. Carboplatin with paclitaxel or nab-paclitaxel for 4 cycles. 5-year OS 18.4% vs 9.7% (HR 0.71).",
+   "source": "Novello et al. · J Clin Oncol 2023;41:1999",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10082300/"
+  },
+  {
+   "id": "lng-q7",
+   "site": "lung",
+   "kind": "quiz",
+   "domain": "Tx",
+   "level": "Ph III",
+   "title": "ADRIATIC: limited-stage SCLC without progression after concurrent chemoradiotherapy. What did consolidation durvalumab add?",
+   "answer": "Median OS 55.9 vs 33.4 months (HR 0.73); median PFS 16.6 vs 9.2 months (HR 0.76). 730 patients; durvalumab 1,500 mg every 4 weeks for up to 24 months. Prophylactic cranial irradiation was allowed, and about half had it.",
+   "source": "Cheng et al. · NEJM 2024 (checked via ASCO Post report)",
+   "url": "https://ascopost.com/articles/2024/10-october/adriatic-trial-durvalumab-consolidation-extends-survival-in-limited-stage-small-cell-lung-cancer/"
+  },
+  {
+   "id": "lng-f13",
+   "site": "lung",
+   "kind": "fact",
+   "domain": "Tx",
+   "level": "Ph III",
+   "survival": true,
+   "title": "IMpower133: atezolizumab with carboplatin and etoposide for extensive-stage SCLC",
+   "detail": "403 patients. Four cycles, then atezolizumab maintenance. Median OS 12.3 vs 10.3 months (HR 0.76 in the update); 18-month OS 34.0% vs 21.0%. Median PFS 5.2 vs 4.3 months.",
+   "source": "Horn et al. · NEJM 2018;379:2220; update Liu et al. · J Clin Oncol 2021;39:619",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8078320/"
+  },
+  {
+   "id": "lng-f14",
+   "site": "lung",
+   "kind": "fact",
+   "domain": "Tx",
+   "level": "Ph III",
+   "survival": true,
+   "title": "DeLLphi-304: tarlatamab beat chemotherapy as second-line treatment for SCLC",
+   "detail": "509 patients after platinum chemotherapy. Median OS 13.6 vs 8.3 months (HR 0.60); 1-year OS 53% vs 37%. Cytokine release syndrome in 56%, mostly grade 1 or 2 and in the first two doses. Grade 3 or worse treatment-related events 27% vs 62%.",
+   "source": "Mountzios et al. · NEJM 2025;393:349 (checked via ASCO Post report)",
+   "url": "https://ascopost.com/articles/2025/08-august/potential-new-second-line-standard-of-care-emerges-in-small-cell-lung-cancer/"
   }
  ]
 }
