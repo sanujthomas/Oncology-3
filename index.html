@@ -99,7 +99,15 @@ h2{font-size:20px;line-height:1.2;margin:0 0 12px}
 .scbar{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
 .scbar input{flex:1 1 220px;font-size:16px;min-height:44px;padding:8px 12px;border-radius:12px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink)}
 .sc{border:1px solid var(--line);border-radius:14px;margin-bottom:12px;background:var(--card);overflow:hidden}
-.sc>summary{list-style:none;cursor:pointer;padding:14px 16px;min-height:44px;display:block}
+.scw{position:relative}
+.sc>summary{list-style:none;cursor:pointer;padding:14px 56px 14px 16px;min-height:44px;display:block}
+.fav{position:absolute;top:3px;right:4px;width:44px;height:44px;display:flex;align-items:center;justify-content:center;border:0;border-radius:12px;background:none;color:var(--mute);cursor:pointer;padding:0;-webkit-tap-highlight-color:transparent}
+.fav svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linejoin:round}
+.fav[aria-pressed=true]{color:var(--teal)}
+.fav[aria-pressed=true] svg{fill:currentColor}
+.fav:focus-visible{outline:3px solid var(--teal2);outline-offset:-3px}
+@media(hover:hover){.fav:hover{color:var(--teal)}}
+.chips button .st{display:inline-block;margin-right:4px}
 .sc>summary::-webkit-details-marker{display:none}
 .sc>summary .nm{font-weight:650;font-size:17px;line-height:1.3;display:flex;justify-content:space-between;gap:10px}
 .sc>summary .nm::after{content:"+";color:var(--teal);font-weight:700;font-size:20px;line-height:1}
@@ -189,7 +197,7 @@ h2{font-size:20px;line-height:1.2;margin:0 0 12px}
 
   <section id="scores" hidden>
     <h2>Scores and classifications</h2>
-    <p class="theme">Standard oncology risk scores, grading systems and response criteria, each with its source. Tap a name to open it; where the inputs are simple there is a calculator under the table. <b>For learning only:</b> check the original paper before using a score in patient care.</p>
+    <p class="theme">Standard oncology risk scores, grading systems and response criteria, each with its source. Tap a name to open it, or the star to keep it under Favourites; where the inputs are simple there is a calculator under the table. <b>For learning only:</b> check the original paper before using a score in patient care.</p>
     <div class="scbar"><input id="sq" type="search" placeholder="Search scores, e.g. IPI, Child-Pugh, RECIST" aria-label="Search scores"></div>
     <div class="chips" id="scChips" role="group" aria-label="Score group"></div>
     <p class="count" id="scCount"></p>
@@ -353,6 +361,16 @@ function route(){
 
 // ---- Scores and classifications (scores.json, kept apart from the daily points) ----
 let sc = null, scGroup = 'all', scLoading = null;
+// Starred scores, kept on this device by score id (ids in scores.json don't change).
+let favs = [];
+try { favs = JSON.parse(localStorage.getItem('onc3-favs') || '[]'); if (!Array.isArray(favs)) favs = []; } catch(e) { favs = []; }
+function saveFavs(){ try { localStorage.setItem('onc3-favs', JSON.stringify(favs)); } catch(e) {} }
+const isFav = id => favs.includes(id);
+const STAR = '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 2.8l2.83 5.73 6.32.92-4.57 4.46 1.08 6.3L12 17.24l-5.66 2.97 1.08-6.3L2.85 9.45l6.32-.92z"/></svg>';
+function favBtn(x){
+  const on = isFav(x.id);
+  return `<button type="button" class="fav" data-fav="${esc(x.id)}" aria-pressed="${on}" aria-label="${on ? 'Remove' : 'Add'} ${esc(x.name)} ${on ? 'from' : 'to'} favourites" title="${on ? 'Remove from favourites' : 'Add to favourites'}">${STAR}</button>`;
+}
 const fmtN = n => (Math.round(n * 100) / 100).toString();
 function loadScores(){
   if (sc) return Promise.resolve(sc);
@@ -373,7 +391,7 @@ function showScores(openId){
   }).catch(() => { $('scList').innerHTML = '<p class="theme">The scores could not load. Check your connection and open the app again.</p>'; });
 }
 function scMatch(x){
-  if (scGroup !== 'all' && x.group !== scGroup) return false;
+  if (scGroup === 'fav' ? !isFav(x.id) : (scGroup !== 'all' && x.group !== scGroup)) return false;
   const q = $('sq').value.trim().toLowerCase();
   if (!q) return true;
   const hay = [x.name, x.use, x.source, ...(x.notes || []), ...(x.tables || []).flatMap(t => [t.caption || '', ...t.rows.flat()]),
@@ -437,15 +455,15 @@ function cgCalc(form, p){
 }
 function scoreHTML(x){
   const g = sc.groups.find(g => g.id === x.group);
-  return `<details class="sc" id="sc-${esc(x.id)}" data-id="${esc(x.id)}">
-    <summary><span class="nm"><span>${esc(x.name)}</span></span><span class="us">${esc(x.use)}</span>${scGroup === 'all' && g ? `<span class="gp">${esc(g.name)}</span>` : ''}</summary>
+  return `<div class="scw"><details class="sc" id="sc-${esc(x.id)}" data-id="${esc(x.id)}">
+    <summary><span class="nm"><span>${esc(x.name)}</span></span><span class="us">${esc(x.use)}</span>${(scGroup === 'all' || scGroup === 'fav') && g ? `<span class="gp">${esc(g.name)}</span>` : ''}</summary>
     <div class="in">
       ${(x.tables || []).map(tableHTML).join('')}
       ${x.calc && x.calc.items && (x.calc.type === 'max' || !(x.tables || []).length) ? scoreTable(x) : ''}
       ${calcHTML(x)}
       ${(x.notes || []).length ? `<ul class="scn">${x.notes.map(n => `<li>${esc(n)}</li>`).join('')}</ul>` : ''}
       <p class="src">${esc(x.source)}${x.secondary ? '<span class="sec2">checked via a secondary source</span>' : ''}${x.url ? ` · <a href="${esc(x.url)}" target="_blank" rel="noopener">Open source</a>` : ''}</p>
-    </div></details>`;
+    </div></details>${favBtn(x)}</div>`;
 }
 // The criteria table for point scores, always visible even if the calculator isn't used.
 function scoreTable(x){
@@ -461,11 +479,13 @@ function scoreTable(x){
   return tableHTML(t1) + tableHTML(t2);
 }
 function renderScores(){
-  $('scChips').innerHTML = [{id:'all', name:'All'}, ...sc.groups].map(g => `<button type="button" data-scg="${esc(g.id)}" aria-pressed="${g.id === scGroup}">${esc(g.name)}</button>`).join('');
+  favs = favs.filter(id => sc.scores.some(s => s.id === id)); // drop any id no longer in scores.json (not saved)
+  $('scChips').innerHTML = [{id:'all', name:'All'}, {id:'fav', name:'Favourites', star:true}, ...sc.groups].map(g => `<button type="button" data-scg="${esc(g.id)}" aria-pressed="${g.id === scGroup}">${g.star ? '<span class="st" aria-hidden="true">★</span>' : ''}${esc(g.name)}${g.star && favs.length ? ` (${favs.length})` : ''}</button>`).join('');
   // A to Z by the name shown, ignoring case, so new entries in scores.json stay in order.
   const list = sc.scores.filter(scMatch).sort((a, b) => a.name.localeCompare(b.name, 'en', {sensitivity: 'base', numeric: true}));
   $('scCount').textContent = `${list.length} of ${sc.scores.length} scores · checked ${fmtDate(sc.checked)}`;
-  $('scList').innerHTML = list.map(scoreHTML).join('') || '<p class="theme">No scores match. Try another word or group.</p>';
+  const none = scGroup === 'fav' && !favs.length ? '<p class="theme">No favourites yet. Tap the star beside a score to keep it here.</p>' : '<p class="theme">No scores match. Try another word or group.</p>';
+  $('scList').innerHTML = list.map(scoreHTML).join('') || none;
 }
 function pick(form, name){ const r = form.querySelector(`input[name="${CSS.escape(name)}"]:checked`); return r ? +r.value : null; }
 function band(c, t){ return c.bands.find(b => t >= b.min && t <= b.max); }
@@ -560,6 +580,18 @@ document.addEventListener('click', e => {
   }
   const fb = e.target.closest('[data-filter]');
   if (fb) { filter = fb.dataset.filter; renderBrowse(); return; }
+  const fv = e.target.closest('[data-fav]');
+  if (fv) {
+    const id = fv.dataset.fav, on = !isFav(id);
+    favs = on ? [...favs, id] : favs.filter(f => f !== id); saveFavs();
+    if (scGroup === 'fav') { renderScores(); return; }
+    const x = sc.scores.find(s => s.id === id);
+    fv.outerHTML = favBtn(x);
+    const chip = $('scChips').querySelector('[data-scg="fav"]');
+    if (chip) chip.innerHTML = `<span class="st" aria-hidden="true">★</span>Favourites${favs.length ? ` (${favs.length})` : ''}`;
+    const nb = document.querySelector(`[data-fav="${CSS.escape(id)}"]`); if (nb) nb.focus();
+    return;
+  }
   const gb = e.target.closest('[data-scg]');
   if (gb) { scGroup = gb.dataset.scg; renderScores(); return; }
   const sb = e.target.closest('[data-site]');
