@@ -462,7 +462,7 @@ function scoreHTML(x){
       ${x.calc && x.calc.items && (x.calc.type === 'max' || !(x.tables || []).length) ? scoreTable(x) : ''}
       ${calcHTML(x)}
       ${(x.notes || []).length ? `<ul class="scn">${x.notes.map(n => `<li>${esc(n)}</li>`).join('')}</ul>` : ''}
-      <p class="src">${esc(x.source)}${x.secondary ? '<span class="sec2">checked via a secondary source</span>' : ''}${x.url ? ` · <a href="${esc(x.url)}" target="_blank" rel="noopener">Open source</a>` : ''}</p>
+      <p class="src">${esc(x.source)}${x.checked && fmtDate(x.checked) ? ` Checked ${esc(fmtDate(x.checked))}.` : ''}${x.secondary ? '<span class="sec2">checked via a secondary source</span>' : ''}${x.url ? ` · <a href="${esc(x.url)}" target="_blank" rel="noopener">Open source</a>` : ''}</p>
     </div></details>${favBtn(x)}</div>`;
 }
 // The criteria table for point scores, always visible even if the calculator isn't used.

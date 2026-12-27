@@ -2571,7 +2571,7 @@
   {
    "id": "bclc",
    "group": "liver",
-   "name": "BCLC staging for HCC (2022)",
+   "name": "BCLC staging for HCC (2026)",
    "use": "Stage, expected survival and first treatment in hepatocellular carcinoma.",
    "tables": [
     {
@@ -2584,42 +2584,50 @@
      "rows": [
       [
        "0 very early",
-       "Single HCC 2 cm or less, preserved liver function, no symptoms",
+       "Single HCC 2 cm or less; no vascular invasion or spread outside the liver; preserved liver function; PS 0",
        "Over 5 years",
-       "Ablation; resection if suitable"
+       "Ablation, or resection if no clinically significant portal hypertension; TARE or radiotherapy (SBRT) in selected patients when ablation is not feasible"
       ],
       [
        "A early",
-       "Single HCC, or up to 3 nodules each 3 cm or less; preserved liver function; PS 0",
+       "Single HCC over 2 cm, or 2–3 nodules each 3 cm or less; no vascular invasion or spread outside the liver; preserved liver function; PS 0",
        "Over 5 years",
-       "Resection, transplant or ablation"
+       "Resection, ablation, or transplant (multiple nodules within Milan); TARE or SBRT in selected patients"
       ],
       [
        "B intermediate",
-       "Multifocal beyond A; preserved liver function; PS 0",
+       "Multifocal: more than 3 nodules, or up to 3 with at least one over 3 cm; no vascular invasion or spread outside the liver; preserved liver function; PS 0",
        "Over 2.5 years",
-       "Transplant (extended criteria), TACE, or systemic therapy if diffuse"
+       "Transplant if within extended criteria; TACE if selective TACE is feasible; systemic therapy if diffuse or infiltrative"
       ],
       [
        "C advanced",
-       "Portal invasion and/or spread outside the liver; preserved liver function; PS 2 or less",
-       "Over 2 years",
-       "Systemic therapy: atezolizumab + bevacizumab preferred, durvalumab + tremelimumab an alternative"
+       "Portal invasion and/or spread outside the liver, or cancer-related PS 1–2; liver function adequate for treatment",
+       "About 2 years",
+       "Systemic therapy. Preferred, not ranked: atezolizumab + bevacizumab, durvalumab + tremelimumab, nivolumab + ipilimumab, or camrelizumab + rivoceranib. If these can't be used: sorafenib, lenvatinib, durvalumab or tislelizumab"
       ],
       [
        "D terminal",
-       "End-stage liver function or PS over 2, not a transplant candidate",
-       "3 months",
-       "Best supportive care"
+       "End-stage liver function and/or cancer-related PS 3–4, not a transplant candidate",
+       "Under 1 year",
+       "Best supportive care; reconsider treatment if liver function recompensates"
       ]
      ]
     }
    ],
    "notes": [
-    "Stage B is split into three groups: transplant candidates, TACE candidates, and diffuse or infiltrative disease for systemic therapy."
+    "New in 2026: multifocal disease is defined (more than 3 nodules, or up to 3 with one over 3 cm), which sharpens the line between A and B.",
+    "Liver function is no longer judged by Child-Pugh alone: ALBI grade, past decompensation and MELD-related measures also count, and frailty is weighed beside PS in older or decompensated patients.",
+    "AFP over 1,000 ng/mL marks a high recurrence risk and usually rules out transplant.",
+    "Stage B: evidence is not yet enough for routine locoregional plus systemic combinations (such as TACE with immunotherapy or a TKI). TARE or radiotherapy can be considered when TACE is not suitable.",
+    "Treatment stage migration: if the stage's first option is unsuitable, fails or is unavailable, use the next stage's option. Untreatable progression now applies at every stage. A major response counts as treatable tumour regression, not a return to an earlier stage.",
+    "CUSE (Complexity, Uncertainty, Subjectivity, Emotion) is a new tumour-board framework for choosing the optimal option by strength of evidence and the patient's goals when no single option clearly improves survival.",
+    "Second line: validated drugs (regorafenib, cabozantinib, ramucirumab if AFP 400 ng/mL or more) come from post-sorafenib trials; sequencing after immunotherapy rests mainly on phase II and real-world data."
    ],
-   "source": "Reig M et al. J Hepatol 2022;76:681–93 (PMC full text).",
-   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8866082/"
+   "source": "Reig M et al. BCLC strategy for prognosis prediction and treatment recommendations: the 2026 update. J Hepatol 2026;84:631–54 (online Oct 2025 as 'the 2025 update'). Read via the Weiskirchen and Lonardo commentary (Hepatoma Res 2026), an abridged Chinese translation (J Clin Hepatol 2026) and Clínic Barcelona's release; the journal page would not load.",
+   "url": "https://doi.org/10.1016/j.jhep.2025.10.020",
+   "secondary": true,
+   "checked": "2026-12-27"
   },
   {
    "id": "rcb",
