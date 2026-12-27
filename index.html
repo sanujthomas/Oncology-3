@@ -141,6 +141,10 @@ h2{font-size:20px;line-height:1.2;margin:0 0 12px}
 .res p{margin:2px 0 0;font-size:14px}
 .calc .chk{display:flex;gap:10px;align-items:center;min-height:44px;font-size:14px;margin-bottom:10px;cursor:pointer}
 .calc .chk input{width:20px;height:20px;accent-color:var(--teal)}
+.calc .ph{margin:14px 0 8px;font-weight:700;font-size:14px;color:var(--teal);text-transform:uppercase;letter-spacing:.03em}
+.calc .hint{font-size:13px;color:var(--mute);margin:-4px 0 10px}
+.res .tw{margin:8px 0 6px}
+.res .tw td:nth-child(n+2),.res .tw th:nth-child(n+2){text-align:right;white-space:nowrap}
 .calc .clr{background:none;border:0;color:var(--teal);text-decoration:underline;cursor:pointer;font-size:14px;padding:8px 0 0;min-height:36px}
 .scn{font-size:14px;margin:6px 0;padding-left:18px}
 .scn li{margin-bottom:4px}
@@ -429,6 +433,7 @@ function calcHTML(x){
     <div class="num"><label for="${x.id}-bil">Bilirubin</label><input id="${x.id}-bil" type="number" inputmode="decimal" min="0" step="any"><select id="${x.id}-bilu" aria-label="Bilirubin unit"><option value="1">µmol/L</option><option value="17.1">mg/dL</option></select></div>
     <div class="num"><label for="${x.id}-alb">Albumin</label><input id="${x.id}-alb" type="number" inputmode="decimal" min="0" step="any"><select id="${x.id}-albu" aria-label="Albumin unit"><option value="1">g/L</option><option value="10">g/dL</option></select></div>`;
   else if (c.type === 'crcl') body = cgHTML(x.id);
+  else if (c.type === 'predict') body = predictHTML(x.id);
   else if (c.type === 'bsa') body = numHTML(x.id + '-ht', 'Height', 'cm') + numHTML(x.id + '-wt', 'Weight', 'kg');
   else if (c.type === 'calvert') body = numHTML(x.id + '-auc', 'Target AUC', 'mg/mL·min', 'e.g. 5') +
     `<fieldset><legend>Kidney function</legend>${optsHTML(x.id + '-src', [{t:'Enter GFR or CrCl'},{t:'Work out by Cockcroft-Gault'}]).replace('value="0">', 'value="0" checked>')}</fieldset>
@@ -452,6 +457,132 @@ function cgCalc(form, p){
   if (!(age > 0 && age < 140) || !(wt > 0) || !(raw > 0) || sex === null) return null;
   const cr = raw / +$(p + '-cru').value;
   return {v: (140 - age) * wt / (72 * cr) * (sex === 1 ? 0.85 : 1), cr, wt, sex: sex === 1 ? 'female' : 'male'};
+}
+// ---- Predict Breast v3.1 ----
+// Port of the Predict team's R code for the current web model (WintonCentre/predictv30r, benefits32),
+// which the official site (breast.v3.predict.cam) calls version 3.1. Checked against the official tool on 27 Dec 2026.
+// inp: age, size (mm), grade (1-3), nodes, er (1/0), pr/her2/ki67 (1, 0 or 9 = unknown), screen (1, 0 or 2 = unknown), smoker (1/0)
+// tx: r (0/1), gy (mean heart dose), h (0, 5 or 10 years), c (0, 2 = standard anthracycline, 3 = high-dose anthracycline or taxane), t (0/1), b (0/1)
+// start = 5 gives survival from year 5 for women already alive at 5 years (the extended hormone therapy view).
+function predictBreast(inp, tx, start = 0){
+  const er = inp.er, a = (inp.age - 24) / 100, yr = 2017 - 2000, screen = inp.screen === 2 ? 0.204 : inp.screen;
+  let pi = er
+    ? 0.1958986203588129 * Math.pow(a, -0.5) + 2.929125051895787 * a * a + 2.27417420673498 * (1 - Math.exp(-inp.size / 20))
+      + 0.6724828209061207 * Math.log(inp.nodes + 1) + 0.7050339629739382 * inp.grade - 0.32039363353015476 * screen - 0.048251370712776756 * yr
+    : 1.7560679383953317 * a + 4.555274634880487 * a * Math.log(a) + 0.7443277265210039 * Math.log(inp.size)
+      + 0.6308590364310884 * Math.log(inp.nodes + 1) + 0.3462287839000938 * inp.grade - 0.2110969326598672 * screen - 0.045504610416172736 * yr;
+  // HER2: effect fades over 9 years in ER-positive disease
+  const her2 = er && inp.her2 === 1 ? [0.608, .532, .457, .382, .307, .231, .156, .081, .006, 0, 0, 0, 0, 0, 0]
+    : er && inp.her2 === 0 ? [-.053, -.046, -.040, -.033, -.027, -.020, -.014, -.007, 0, 0, 0, 0, 0, 0, 0]
+    : Array(15).fill(!er && inp.her2 === 1 ? 0.2316 : !er && inp.her2 === 0 ? -0.08589 : 0);
+  pi += (er ? (inp.ki67 === 1 ? 0.14904 : inp.ki67 === 0 ? -0.11333 : 0) : 0)
+    + (er ? (inp.pr === 1 ? -0.0619 : inp.pr === 0 ? 0.2624 : 0) : (inp.pr === 1 ? -0.2231 : inp.pr === 0 ? 0.0296 : 0))
+    + (er ? 0.7 : 0.55); // v3.1 baseline correction (baseline = surgery alone)
+  const smk = 0.25 * 2 + 1 - 0.25; // all-cause RR in smokers, 10% of the population smoking
+  const mi = 4.211443507724736 * a ** 3 - 31.41202815365277 * a ** 3 * Math.log(a) - 0.021186462111818898 * yr - 0.062
+    + (inp.smoker ? Math.log(smk / (0.9 + smk * 0.1)) : Math.log(1 / (0.9 + smk * 0.1)));
+  const h = tx.h && er ? -0.3857 : 0;
+  const rxBr = (tx.r ? Math.log(0.82) : 0) + (tx.c === 2 ? -0.248 : tx.c === 3 ? -0.446 : 0)
+    + (tx.t && inp.her2 === 1 ? -0.3567 : 0) + (tx.b ? -0.198 : 0);
+  const rxOth = (tx.c ? Math.log(1.2) : 0) + (tx.r ? Math.log(1.02) * (tx.gy || 0) : 0);
+  const H0br = t => { const u = t / 10; return er ? Math.exp(-2.3193510039281637 - 3.622538332641392 * u ** -0.5 - 0.542240944493945 * u ** -0.5 * Math.log(u))
+    : Math.exp(-3.0153139765165835 - 0.5755380524044251 / u - 0.1028439317178058 / u * Math.log(u)); };
+  const H0ot = t => { const u = t / 10; return Math.exp(-4.845654758283992 + 1.341348310005262 * Math.log(u) + 0.49539394353046057 * u); };
+  let cb = 0, co = 0, cot0 = 0, pB = 0, pO = 0, pA = 0, cumB = 0, cumO = 0;
+  const res = [];
+  for (let i = start; i < 15; i++) {
+    const hx = h ? (tx.h === 10 && i >= 10 ? h - 0.301 : h) : 0; // 10 years: extra benefit in years 11-15 (ATLAS, aTTom)
+    const dB = H0br(i + 1) - (i ? H0br(i) : 0), dO = H0ot(i + 1) - (i ? H0ot(i) : 0);
+    cb += dB * Math.exp(pi + her2[i] + rxBr + hx); co += dO * Math.exp(mi + rxOth); cot0 += dO * Math.exp(mi);
+    const sB = Math.exp(-cb), sO = Math.exp(-co), mA = 1 - sB * sO;
+    const mB = 1 - sB - pB, mO = 1 - sO - pO, all = mA - pA, f = mB / (mB + mO);
+    pB = 1 - sB; pO = 1 - sO; pA = mA; cumB += f * all; cumO += (1 - f) * all;
+    res[i + 1] = {os: 100 * (1 - cumB - cumO), br: 100 * cumB, oth: 100 * cumO, noBr: 100 * Math.exp(-cot0)};
+  }
+  return res;
+}
+function radios(name, labels, def){
+  return `<div class="opts">${labels.map((t, i) => `<label><input type="radio" name="${esc(name)}" value="${i}"${i === def ? ' checked' : ''}><span>${esc(t)}</span></label>`).join('')}</div>`;
+}
+function predictHTML(p){
+  const f = (id, label, labels, def, hint) => `<div id="${p}-${id}-w"><fieldset><legend>${esc(label)}</legend>${radios(`${p}-${id}`, labels, def)}</fieldset>${hint ? `<p class="hint">${esc(hint)}</p>` : ''}</div>`;
+  const n = (id, label, unit, hint, def) => `<div id="${p}-${id}-w">${numHTML(`${p}-${id}`, label, unit)}${hint ? `<p class="hint">${esc(hint)}</p>` : ''}</div>`.replace('step="any">', `step="any"${def !== undefined ? ` value="${def}"` : ''}>`);
+  return `<p class="ph">Patient</p>` +
+    f('dcis', 'DCIS or LCIS only?', ['No', 'Yes'], 0) +
+    n('age', 'Age at diagnosis', 'years', 'Between 25 and 85.') +
+    f('smk', 'Smoker?', ['Yes', 'Never or ex']) +
+    f('meno', 'Postmenopausal?', ['Yes', 'No', 'Unknown']) +
+    `<p class="ph">Tumour</p>` +
+    f('er', 'ER status', ['Positive', 'Negative']) +
+    f('pr', 'PR status', ['Positive', 'Negative', 'Unknown']) +
+    f('her2', 'HER2 status', ['Positive', 'Negative', 'Unknown']) +
+    f('ki67', 'Ki-67 status', ['Positive', 'Negative', 'Unknown'], undefined, 'Positive means more than 10% of tumour cells.') +
+    n('size', 'Invasive tumour size', 'mm', 'Largest tumour. After neoadjuvant therapy, enter the size before it.') +
+    f('grade', 'Tumour grade', ['1', '2', '3']) +
+    f('det', 'Detected by', ['Screening', 'Symptoms', 'Unknown']) +
+    n('nodes', 'Positive nodes', 'nodes') +
+    f('micro', 'Micrometastases only?', ['Yes', 'No', 'Unknown'], 2, 'Asked when there is 1 positive node.') +
+    f('met', 'Has the cancer spread (metastasis)?', ['No', 'Yes', 'Unknown'], 0) +
+    `<p class="ph">Treatment after surgery</p>` +
+    f('rt', 'Radiotherapy', ['No', 'Yes'], 0) +
+    n('gy', 'Mean heart dose', 'Gy', 'Between 0 and 20. If unsure, 0 for right-sided and 2 for left-sided cancer.', 0) +
+    f('horm', 'Hormone therapy', ['No', '5 years', '10 years'], 0, 'ER-positive only. 10 years uses data from the tamoxifen trials.') +
+    f('ext', 'Already had 5 years of hormone therapy?', ['No', 'Yes'], 0, 'Yes shows the benefit of 5 more years for a woman alive at 5 years, from the treatments she has had.') +
+    f('chemo', 'Chemotherapy', ['None', 'Standard-dose, anthracycline-based', 'High-dose, anthracycline- or taxane-based'], 0) +
+    f('tz', 'Trastuzumab', ['No', 'Yes'], 0, 'HER2-positive only.') +
+    f('bis', 'Bisphosphonates', ['No', 'Yes'], 0, 'Postmenopausal women only.') +
+    f('yrs', 'Show results at', ['5 years', '10 years', '15 years'], 1);
+}
+function runPredict(form, p, out){
+  const g = id => pick(form, `${p}-${id}`), v = id => parseFloat($(`${p}-${id}`).value);
+  const vis = (id, on) => { $(`${p}-${id}-w`).hidden = !on; };
+  const er = g('er'), her2 = g('her2'), meno = g('meno'), nodes = v('nodes'), rt = g('rt'), horm = g('horm');
+  vis('micro', nodes === 1); vis('gy', rt === 1); vis('horm', er === 0); vis('ext', er === 0 && horm === 2);
+  vis('tz', her2 === 0); vis('bis', meno === 0);
+  const msg = (a, b) => { out.innerHTML = `<div class="rv">${esc(a)}</div>${b ? `<p>${esc(b)}</p>` : ''}`; };
+  if (g('dcis') === 1) return msg('Not for DCIS or LCIS alone', 'Predict is for early invasive breast cancer after surgery.');
+  if (g('met') === 1) return msg('Not for metastatic disease', 'Predict is for early invasive breast cancer without distant spread.');
+  const age = v('age'), size = v('size'), gy = rt === 1 ? v('gy') : 0;
+  const need = [];
+  if (!(age >= 25 && age <= 85)) need.push('age (25–85)');
+  for (const [id, nm] of [['smk', 'smoking'], ['meno', 'menopausal status'], ['er', 'ER'], ['pr', 'PR'], ['her2', 'HER2'], ['ki67', 'Ki-67'], ['grade', 'grade'], ['det', 'how it was found']])
+    if (g(id) === null) need.push(nm);
+  if (!(size > 0 && size <= 500)) need.push('tumour size');
+  if (!(nodes >= 0 && nodes <= 100 && Number.isInteger(nodes))) need.push('positive nodes (whole number)');
+  if (rt === 1 && !(gy >= 0 && gy <= 20)) need.push('heart dose (0–20 Gy)');
+  if (need.length) return msg('Answer every patient and tumour item', `Still needed: ${need.join(', ')}.`);
+  const tri = k => k === 0 ? 1 : k === 1 ? 0 : 9;
+  const inp = {age, size, grade: g('grade') + 1, nodes: nodes === 1 && g('micro') === 0 ? 0.5 : nodes, er: er === 0 ? 1 : 0,
+    pr: tri(g('pr')), her2: tri(her2), ki67: tri(g('ki67')), screen: [1, 0, 2][g('det')], smoker: g('smk') === 0 ? 1 : 0};
+  const r = rt === 1 ? 1 : 0, h = inp.er ? [0, 5, 10][horm] : 0, c = [0, 2, 3][g('chemo')];
+  const t = inp.her2 === 1 && g('tz') === 1 ? 1 : 0, b = meno === 0 && g('bis') === 1 ? 1 : 0;
+  const ext = h === 10 && g('ext') === 1;
+  let Y = [5, 10, 15][g('yrs')];
+  if (ext && Y === 5) Y = 10;
+  const steps = [];
+  if (ext) {
+    const base = {r, gy, h: 5, c, t, b};
+    steps.push(['Treatments already had', base], ['+ 5 more years of hormone therapy', {...base, h: 10}]);
+  } else {
+    let cur = {r: 0, gy, h: 0, c: 0, t: 0, b: 0};
+    steps.push(['Surgery only', cur]);
+    if (r) steps.push(['+ Radiotherapy', cur = {...cur, r: 1}]);
+    if (h) steps.push([`+ Hormone therapy (${h} years)`, cur = {...cur, h}]);
+    if (c) steps.push(['+ Chemotherapy', cur = {...cur, c}]);
+    if (t) steps.push(['+ Trastuzumab', cur = {...cur, t: 1}]);
+    if (b) steps.push(['+ Bisphosphonates', cur = {...cur, b: 1}]);
+  }
+  const runs = steps.map(s => predictBreast(inp, s[1], ext ? 5 : 0)[Y]);
+  const pct = n => `${Math.round(n)}%`, ben = d => `${d < 0 ? '−' : '+'}${Math.abs(d).toFixed(1).replace(/\.0$/, '')}%`;
+  const rows = steps.map((s, i) => [s[0], i ? ben(runs[i].os - runs[i - 1].os) : '–', pct(runs[i].os)]);
+  const last = runs[runs.length - 1], when = ext ? `${Y} years after diagnosis (${Y - 5} years from now)` : `${Y} years`;
+  const noBr = (ext ? runs[0] : predictBreast(inp, {r: 0, gy: 0, h: 0, c: 0, t: 0, b: 0})[Y]).noBr;
+  out.innerHTML = `<div class="rv">${pct(last.os)} alive at ${esc(when)}</div>
+    ${tableHTML({head: ['Treatment', 'Added benefit', 'Overall survival'], rows})}
+    <p>Out of 100 such women with ${steps.length > 1 ? 'all selected treatments' : 'surgery only'}, at ${esc(when)}: about ${Math.round(last.os)} alive, ${Math.round(last.br)} dead from breast cancer, ${Math.round(last.oth)} dead from other causes.</p>
+    <p>If death from breast cancer were excluded, ${pct(noBr)} would survive ${Y} years and ${pct(100 - noBr)} would die of other causes.</p>
+    ${ext ? '<p>Only for a woman who has already had 5 years of hormone therapy and is alive now.</p>' : ''}
+    <p>Each benefit is added on top of the treatments above it, so its size depends on that order.</p>`;
 }
 function scoreHTML(x){
   const g = sc.groups.find(g => g.id === x.group);
@@ -538,6 +669,7 @@ function runCalc(form){
     const g = v <= -2.60 ? 1 : (v <= -1.39 ? 2 : 3);
     return show(`ALBI ${v.toFixed(2)} · grade ${g}`, `Bilirubin ${fmtN(bil)} µmol/L, albumin ${fmtN(alb)} g/L.`);
   }
+  if (c.type === 'predict') return runPredict(form, x.id, out);
   if (c.type === 'crcl') {
     const r = cgCalc(form, x.id);
     if (!r) return show('Enter age, weight, creatinine and sex', '');

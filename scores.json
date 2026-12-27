@@ -2792,6 +2792,87 @@
    "secondary": true
   },
   {
+   "id": "predict",
+   "group": "breast",
+   "name": "Predict Breast (NHS Predict) v3.1",
+   "use": "Overall survival at 5, 10 and 15 years after surgery for early invasive breast cancer, and how much each adjuvant treatment adds.",
+   "tables": [
+    {
+     "caption": "What it asks",
+     "head": [
+      "Input",
+      "How it is used"
+     ],
+     "rows": [
+      [
+       "Age, smoking",
+       "Age drives both breast cancer and other-cause death. Current smokers are given about 25% higher other-cause mortality."
+      ],
+      [
+       "ER, PR, HER2, Ki-67",
+       "Separate models for ER-positive and ER-negative disease. Unknown PR, HER2 or Ki-67 adds no effect. Ki-67 counts only in ER-positive disease (positive = over 10%)."
+      ],
+      [
+       "Size, grade, positive nodes",
+       "Size in mm (before any neoadjuvant therapy). With 1 positive node, micrometastases only counts as half a node."
+      ],
+      [
+       "Screen-detected",
+       "Screen-detected cancers do better. Unknown is weighted as 20% screen-detected."
+      ],
+      [
+       "Menopausal status",
+       "Only decides whether bisphosphonates can be added."
+      ]
+     ]
+    },
+    {
+     "caption": "Treatment effects built in (hazard ratios)",
+     "head": [
+      "Treatment",
+      "Effect in the model"
+     ],
+     "rows": [
+      [
+       "Radiotherapy",
+       "Breast cancer death × 0.82. Other-cause death up about 2% per Gy of mean heart dose."
+      ],
+      [
+       "Hormone therapy (ER+)",
+       "× 0.68 for 5 years of tamoxifen. 10 years adds × 0.74 in years 11 to 15 (ATLAS, aTTom)."
+      ],
+      [
+       "Chemotherapy",
+       "Standard-dose anthracycline × 0.78; high-dose anthracycline or taxane × 0.64. Other-cause death × 1.2."
+      ],
+      [
+       "Trastuzumab (HER2+)",
+       "× 0.70"
+      ],
+      [
+       "Bisphosphonates (postmenopausal)",
+       "× 0.82"
+      ]
+     ]
+    }
+   ],
+   "calc": {
+    "type": "predict"
+   },
+   "notes": [
+    "This is the model the official tool runs now. The Predict site calls it version 3.1: the v3.0 model (Grootes et al 2024, built on about 35,000 women diagnosed in England in 2000 to 2017) with its baseline hazard corrected to stand for surgery alone, which raises predicted breast cancer deaths and treatment benefit.",
+    "Checked against the official tool on 27 Dec 2026 with four test patients covering ER-positive and ER-negative disease, HER2-positive with trastuzumab, unknown markers, micrometastases, heart dose, bisphosphonates and 10 years of hormone therapy at 5, 10 and 15 years. Every figure the official tool shows matched.",
+    "Version 3 counts heart and other deaths caused by chemotherapy and radiotherapy, so a treatment can show a small or even negative benefit. The Predict team say the old v2 habit of wanting more than a 3% chemotherapy benefit is no longer needed for this reason.",
+    "Benefits are added in a fixed order (radiotherapy, hormone therapy, chemotherapy, trastuzumab, bisphosphonates). Each treatment's added benefit depends on what is already in the combination.",
+    "It does not model treatments outside the list above, such as CDK4/6 inhibitors, olaparib, pembrolizumab, ovarian suppression, or T-DM1 or capecitabine after neoadjuvant therapy. It is validated in women only, and not for DCIS or LCIS alone or metastatic disease.",
+    "The official tool also shows a plausible range around each benefit. This calculator does not.",
+    "For teaching only. Use the official Predict tool at breast.v3.predict.cam for decisions about a patient."
+   ],
+   "source": "Grootes I, Wishart GC, Pharoah PDP. An updated PREDICT breast cancer prognostic model including the benefits and harms of radiotherapy. NPJ Breast Cancer 2024;10:6 (v3.0). Version 3.1 coefficients and baseline correction from the Predict team's published R code (WintonCentre/predictv30r on GitHub) and the algorithm page of the official tool, whose results this calculator matched on 27 Dec 2026.",
+   "url": "https://breast.v3.predict.cam/",
+   "checked": "2026-12-27"
+  },
+  {
    "id": "fnclcc",
    "group": "sarcoma",
    "name": "FNCLCC grade (soft tissue sarcoma)",
