@@ -814,8 +814,8 @@ function nodeHTML(x){
 }
 function renderNodes(){
   $('ndChips').innerHTML = [{id:'all', name:'All'}, ...nd.groups].map(g => `<button type="button" data-ndg="${esc(g.id)}" aria-pressed="${g.id === ndGroup}">${esc(g.name)}</button>`).join('');
-  // Head to pelvis order, as set by each entry's order number in nodes.json.
-  const list = nd.sites.filter(ndMatch).sort((a, b) => a.order - b.order);
+  // A to Z by the name shown, ignoring case, as on the Scores page (his ask, 28 Dec 2026).
+  const list = nd.sites.filter(ndMatch).sort((a, b) => a.name.localeCompare(b.name, 'en', {sensitivity: 'base', numeric: true}));
   $('ndCount').textContent = `${list.length} of ${nd.sites.length} sites · checked ${fmtDate(nd.checked)}`;
   $('ndList').innerHTML = list.map(nodeHTML).join('') || '<p class="theme">No sites match. Try another word or group.</p>';
 }
