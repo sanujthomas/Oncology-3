@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>Oncology 3</title>
-<meta name="claude:search" content="Oncology 3 is a daily study app for medical oncology residents: three points a day, one quiz with a tap-to-reveal answer and two facts, each with an evidence tag and a source link. It follows a weekly tumour-site plan, has a browse view with search and a review list, a Scores page of oncology risk scores and classifications with simple calculators, and uses a white page from 6 am and a dark page from 6 pm with teal highlights. Like a flashcard or daily-learning app.">
+<meta name="claude:search" content="Oncology 3 is a daily study app for medical oncology residents: three points a day, one quiz with a tap-to-reveal answer and two facts, each with an evidence tag and a source link. It follows a weekly tumour-site plan, has a browse view with search and a review list, a Scores page of oncology risk scores and classifications with simple calculators, a Nodes page with drawn lymph node maps showing regional and distant nodes for each tumour site, and uses a white page from 6 am and a dark page from 6 pm with teal highlights. Like a flashcard or daily-learning app.">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#0d8080">
 <link rel="manifest" href="manifest.webmanifest">
@@ -14,6 +14,8 @@
 <style>
 :root{color-scheme:light;--bg:#fff;--ink:#11181c;--mute:#5b6770;--line:#e3e8ea;--card:#f5f8f8;--teal:#0d8080;--teal2:#0a6b6b;--tealbg:#e2f4f3;--tag:#ffffff;--warn:#9a5b00}
 :root.night:not([data-theme]),:root[data-theme=dark]{color-scheme:dark;--bg:#0d1315;--ink:#e8eef0;--mute:#97a6ad;--line:#22302f;--card:#152022;--teal:#3cc7c2;--teal2:#6fdad6;--tealbg:#11312f;--tag:#0d1315;--warn:#f0b45a}
+:root{--art:#c0605a;--vn:#5a7fc0;--n1:#0d8080;--n2:#2f6f9f;--n3:#8a4fb0;--n4:#a86f00;--dm:#c0392b}
+:root.night:not([data-theme]),:root[data-theme=dark]{--art:#d98b84;--vn:#86a6dd;--n1:#3cc7c2;--n2:#6fa8dc;--n3:#c39be0;--n4:#f0b45a;--dm:#ff7b6b}
 :root[data-theme=light]{color-scheme:light}
 *{box-sizing:border-box;min-width:0}
 html,body{margin:0}
@@ -150,7 +152,27 @@ h2{font-size:20px;line-height:1.2;margin:0 0 12px}
 .scn li{margin-bottom:4px}
 .basis{font-size:14px;margin:0 0 10px;padding:8px 10px;border-left:3px solid var(--teal);background:var(--tealbg);border-radius:6px}
 .sec2{display:inline-block;font-size:12px;font-weight:700;border:1.5px solid var(--warn);color:var(--warn);border-radius:999px;padding:0 8px;margin-left:6px}
-@media(max-width:420px){nav a{padding:12px 4px;font-size:15px}.tw table{font-size:13px}}
+/* Nodes page */
+.nmap{margin:10px 0 8px;background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:6px}
+.nmap svg{display:block;width:100%;height:auto;max-width:520px;margin:0 auto}
+.nmap .o{fill:none;stroke:var(--mute);stroke-width:1.4}
+.nmap .of{fill:var(--card);stroke:var(--mute);stroke-width:1.4}
+.nmap .lm{fill:none;stroke:var(--mute);stroke-width:1;stroke-dasharray:4 4;opacity:.75}
+.nmap .cut{fill:none;stroke:var(--warn);stroke-width:1.6;stroke-dasharray:6 4}
+.nmap .art{fill:none;stroke:var(--art);stroke-width:2.4;stroke-linecap:round}
+.nmap .vn{fill:none;stroke:var(--vn);stroke-width:2.4;stroke-linecap:round}
+.nmap .tube{fill:none;stroke:var(--mute);stroke-width:18;stroke-linecap:round;stroke-linejoin:round;opacity:.22}
+.nmap .tum{fill:var(--warn);fill-opacity:.3;stroke:var(--warn);stroke-width:1.5}
+.nmap text{font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
+.nmap .lt{font-size:13px;font-weight:700;fill:var(--mute)}
+.nmap .lx{font-size:10px;font-style:italic;fill:var(--mute)}
+.nmap .nl{font-size:11px;font-weight:650;fill:var(--ink);stroke:var(--bg);stroke-width:3px;paint-order:stroke;stroke-linejoin:round}
+.nmap .hot{fill:none;stroke:var(--ink);stroke-width:1.8}
+.lg{list-style:none;margin:0 0 10px;padding:0;font-size:14px}
+.lg li{display:flex;gap:8px;align-items:flex-start;margin-bottom:5px}
+.lg svg{flex:none;width:18px;height:18px;margin-top:2px}
+.ndp{font-size:15px;margin:6px 0 10px}
+@media(max-width:420px){nav{gap:2px}nav a{padding:12px 2px;font-size:14px;line-height:1.2}.tw table{font-size:13px}}
 </style>
 <script>{const h=new Date().getHours();if(h<6||h>=18){document.documentElement.classList.add('night');document.querySelector('meta[name=theme-color]').setAttribute('content','#0f2e2d');}}</script>
 </head>
@@ -165,6 +187,7 @@ h2{font-size:20px;line-height:1.2;margin:0 0 12px}
       <a href="#week" id="nav-week">Week plan</a>
       <a href="#browse" id="nav-browse">Browse</a>
       <a href="#scores" id="nav-scores">Scores</a>
+      <a href="#nodes" id="nav-nodes">Nodes</a>
     </nav>
   </div>
 </header>
@@ -207,6 +230,15 @@ h2{font-size:20px;line-height:1.2;margin:0 0 12px}
     <div class="chips" id="scChips" role="group" aria-label="Score group"></div>
     <p class="count" id="scCount"></p>
     <div id="scList"><p class="theme">Loading scores…</p></div>
+  </section>
+
+  <section id="nodes" hidden>
+    <h2>Lymph node maps</h2>
+    <p class="theme">Which nodes count as regional (N) and which as distant (M1) for each tumour site, as a drawing and as a list, with the edition and source. The drawings are schematic and not to scale: the patient faces you, so their right is on your left. <b>For learning only:</b> check the staging manual before staging a patient.</p>
+    <div class="scbar"><input id="nq" type="search" placeholder="Search sites or nodes, e.g. obturator, 4R" aria-label="Search node maps"></div>
+    <div class="chips" id="ndChips" role="group" aria-label="Site group"></div>
+    <p class="count" id="ndCount"></p>
+    <div id="ndList"><p class="theme">Loading node maps…</p></div>
   </section>
 
   <div class="note">
@@ -353,12 +385,14 @@ function route(){
   if ((m = h.match(/^day-([1-7])(?:-([a-z0-9-]+))?$/))) { viewDay = +m[1] - 1; viewSite = m[2] || null; h = 'today'; }
   else if ((m = h.match(/^week-([a-z0-9-]+)$/))) { planSite = m[1]; h = 'week'; }
   else if ((m = h.match(/^score-([a-z0-9-]+)$/))) { openScore = m[1]; h = 'scores'; }
+  else if ((m = h.match(/^node-([a-z0-9-]+)$/))) { openScore = m[1]; h = 'nodes'; }
   else if (h === 'today') { viewDay = null; viewSite = null; }
   else if (h === 'week') { planSite = null; }
-  const VIEWS = ['today','week','browse','scores'];
+  const VIEWS = ['today','week','browse','scores','nodes'];
   if (!VIEWS.includes(h)) h = 'today';
   for (const s of VIEWS) { $(s).hidden = s !== h; $('nav-' + s).removeAttribute('aria-current'); if (s === h) $('nav-' + s).setAttribute('aria-current','page'); }
   if (h === 'scores') { showScores(openScore); return; }
+  if (h === 'nodes') { showNodes(openScore); return; }
   if (!bank) return;
   if (h === 'today') renderToday(); else if (h === 'week') renderWeek(); else renderBrowse();
   window.scrollTo(0, 0);
@@ -700,6 +734,104 @@ document.addEventListener('input', e => { const f = e.target.closest('form[data-
 document.addEventListener('reset', e => { const f = e.target.closest('form[data-calc]'); if (f && sc) setTimeout(() => runCalc(f), 0); });
 document.addEventListener('toggle', e => { const d = e.target; if (d.matches && d.matches('details.sc') && d.open) { const f = d.querySelector('form[data-calc]'); if (f) runCalc(f); } }, true);
 $('sq').addEventListener('input', () => sc && renderScores());
+// ---- Lymph node maps (nodes.json): original schematic drawings, one entry per tumour site ----
+let nd = null, ndGroup = 'all', ndLoading = null;
+const ndVar = {};
+function loadNodes(){
+  if (nd) return Promise.resolve(nd);
+  if (!ndLoading) ndLoading = fetch('nodes.json').then(r => { if (!r.ok) throw new Error(r.status); return r.json(); })
+    .then(d => (nd = d)).catch(e => { ndLoading = null; throw e; });
+  return ndLoading;
+}
+function showNodes(openId){
+  loadNodes().then(() => {
+    const want = openId && nd.sites.find(s => s.id === openId);
+    if (want && !ndMatch(want)) { ndGroup = 'all'; $('nq').value = ''; }
+    renderNodes();
+    if (want) {
+      const el = $('nd-' + openId);
+      if (el) { el.open = true; setTimeout(() => el.scrollIntoView({block:'start'}), 0); return; }
+    }
+    window.scrollTo(0, 0);
+  }).catch(() => { $('ndList').innerHTML = '<p class="theme">The node maps could not load. Check your connection and open the app again.</p>'; });
+}
+function ndView(x){ return x.variants ? x.variants[ndVar[x.id] || 0] : x; }
+function ndMatch(x){
+  if (ndGroup !== 'all' && x.group !== ndGroup) return false;
+  const q = $('nq').value.trim().toLowerCase();
+  if (!q) return true;
+  const m = nd.maps[x.map];
+  const labels = (x.variants ? x.variants.flatMap(v => v.nodes) : x.nodes).map(n => m.anchors[n[0]][2]);
+  const hay = [x.name, x.use, x.edition, x.distant, x.source, ...Object.values(x.legend), ...(x.notes || []), ...labels,
+    ...(x.tables || []).flatMap(t => [t.caption || '', ...t.rows.flat()])].join(' ').toLowerCase();
+  return hay.includes(q);
+}
+// One marker per node class: filled circle for regional groups, dashed ring for conditional, crossed square for distant.
+function ndMark(c, x, y){
+  if (c === 'd') return `<g><rect x="${x - 6}" y="${y - 6}" width="12" height="12" rx="2" fill="var(--bg)" stroke="var(--dm)" stroke-width="2"/><path d="M${x - 3.5},${y - 3.5}L${x + 3.5},${y + 3.5}M${x + 3.5},${y - 3.5}L${x - 3.5},${y + 3.5}" stroke="var(--dm)" stroke-width="1.6"/></g>`;
+  if (c === 'x') return `<circle cx="${x}" cy="${y}" r="6.5" fill="var(--bg)" stroke="var(--n4)" stroke-width="2.4" stroke-dasharray="3 2"/>`;
+  return `<circle cx="${x}" cy="${y}" r="6.5" fill="var(--${c})" stroke="var(--bg)" stroke-width="1.5"/>`;
+}
+function ndLabel(a){
+  const [x, y, t, s] = a;
+  const p = s === 'l' ? [x - 10, y + 4, 'end'] : s === 'r' ? [x + 10, y + 4, 'start'] : s === 't' ? [x, y - 11, 'middle'] : [x, y + 19, 'middle'];
+  return `<text class="nl" x="${p[0]}" y="${p[1]}" text-anchor="${p[2]}">${esc(t)}</text>`;
+}
+function ndSVG(x){
+  const m = nd.maps[x.map], v = ndView(x), ns = v.nodes, hot = v.hot || x.hot || [];
+  const tum = v.tumour ?? x.tumour ?? '';
+  const rings = hot.map(h => { const a = m.anchors[h]; return `<circle class="hot" cx="${a[0]}" cy="${a[1]}" r="11"/>`; }).join('');
+  const marks = ns.map(([id, c]) => { const a = m.anchors[id]; return ndMark(c, a[0], a[1]); }).join('');
+  const labels = ns.map(([id]) => ndLabel(m.anchors[id])).join('');
+  const label = `${x.name}${x.variants ? ', ' + v.name : ''}. ${m.title}. The lists below give every node shown.`;
+  return `<svg viewBox="${m.view}" role="img" aria-label="${esc(label)}" focusable="false">${m.base}${x.extra || ''}${tum}${rings}${marks}${labels}</svg>`;
+}
+function ndSwatch(c){
+  if (c === 'hot') return '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="none" stroke="var(--ink)" stroke-width="2"/></svg>';
+  if (c === 'tum') return '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="var(--warn)" fill-opacity=".3" stroke="var(--warn)" stroke-width="1.5"/></svg>';
+  return `<svg viewBox="0 0 24 24" aria-hidden="true">${ndMark(c, 12, 12)}</svg>`;
+}
+function ndMapBlock(x){
+  const v = ndView(x), used = new Set(v.nodes.map(n => n[1]));
+  if ((v.hot || x.hot || []).length) used.add('hot');
+  const sw = x.variants ? `<div class="chips" role="group" aria-label="Show for">${x.variants.map((vv, i) => `<button type="button" data-ndv="${esc(x.id)}" data-i="${i}" aria-pressed="${i === (ndVar[x.id] || 0)}">${esc(vv.name)}</button>`).join('')}</div>` : '';
+  const leg = Object.entries(x.legend).filter(([c]) => used.has(c)).map(([c, t]) => `<li>${ndSwatch(c)}<span>${esc(t)}</span></li>`).join('');
+  const tumLeg = (v.tumour ?? x.tumour) ? `<li>${ndSwatch('tum')}<span>Primary tumour</span></li>` : '';
+  return `${sw}<div class="nmap">${ndSVG(x)}</div><ul class="lg">${leg}${tumLeg}</ul>`;
+}
+function nodeHTML(x){
+  const g = nd.groups.find(g => g.id === x.group);
+  return `<details class="sc" id="nd-${esc(x.id)}" data-id="${esc(x.id)}">
+    <summary><span class="nm"><span>${esc(x.name)}</span></span><span class="us">${esc(x.use)}</span>${ndGroup === 'all' && g ? `<span class="gp">${esc(g.name)}</span>` : ''}</summary>
+    <div class="in">
+      <p class="basis"><b>Edition:</b> ${esc(x.edition)}</p>
+      <div id="ndm-${esc(x.id)}">${ndMapBlock(x)}</div>
+      ${(x.tables || []).map(tableHTML).join('')}
+      <p class="ndp"><b>Distant:</b> ${esc(x.distant)}</p>
+      ${(x.notes || []).length ? `<ul class="scn">${x.notes.map(n => `<li>${esc(n)}</li>`).join('')}</ul>` : ''}
+      <p class="src">${esc(x.source)}${x.checked && fmtDate(x.checked) ? ` Checked ${esc(fmtDate(x.checked))}.` : ''}${x.secondary ? '<span class="sec2">checked via a secondary source</span>' : ''}${x.url ? ` · <a href="${esc(x.url)}" target="_blank" rel="noopener">Open source</a>` : ''}</p>
+    </div></details>`;
+}
+function renderNodes(){
+  $('ndChips').innerHTML = [{id:'all', name:'All'}, ...nd.groups].map(g => `<button type="button" data-ndg="${esc(g.id)}" aria-pressed="${g.id === ndGroup}">${esc(g.name)}</button>`).join('');
+  // Head to pelvis order, as set by each entry's order number in nodes.json.
+  const list = nd.sites.filter(ndMatch).sort((a, b) => a.order - b.order);
+  $('ndCount').textContent = `${list.length} of ${nd.sites.length} sites · checked ${fmtDate(nd.checked)}`;
+  $('ndList').innerHTML = list.map(nodeHTML).join('') || '<p class="theme">No sites match. Try another word or group.</p>';
+}
+$('nq').addEventListener('input', () => nd && renderNodes());
+document.addEventListener('click', e => {
+  const vb = e.target.closest('[data-ndv]');
+  if (vb && nd) {
+    const x = nd.sites.find(s => s.id === vb.dataset.ndv); ndVar[x.id] = +vb.dataset.i;
+    $('ndm-' + x.id).innerHTML = ndMapBlock(x);
+    const nb = $('ndm-' + x.id).querySelector(`[data-i="${vb.dataset.i}"]`); if (nb) nb.focus();
+    return;
+  }
+  const ng = e.target.closest('[data-ndg]');
+  if (ng && nd) { ndGroup = ng.dataset.ndg; renderNodes(); }
+});
+
 
 document.addEventListener('click', e => {
   const show = e.target.closest('[data-show]');

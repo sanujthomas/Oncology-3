@@ -1,0 +1,4215 @@
+{
+ "checked": "2026-12-28",
+ "groups": [
+  {
+   "id": "hn",
+   "name": "Head & neck"
+  },
+  {
+   "id": "thorax",
+   "name": "Thorax"
+  },
+  {
+   "id": "gi",
+   "name": "GI"
+  },
+  {
+   "id": "gyn",
+   "name": "Gynaecology"
+  },
+  {
+   "id": "uro",
+   "name": "Urology"
+  },
+  {
+   "id": "breast",
+   "name": "Breast"
+  }
+ ],
+ "maps": {
+  "neck": {
+   "view": "0 0 340 380",
+   "title": "Front view of the neck, patient facing you (patient right on your left)",
+   "base": "<ellipse class=\"o\" cx=\"170\" cy=\"58\" rx=\"72\" ry=\"60\"/><ellipse class=\"o\" cx=\"96\" cy=\"64\" rx=\"7\" ry=\"14\"/><ellipse class=\"o\" cx=\"244\" cy=\"64\" rx=\"7\" ry=\"14\"/><path class=\"o\" d=\"M104,82 Q112,136 170,146 Q228,136 236,82\"/><path class=\"o\" d=\"M130,134 L124,300 M210,134 L216,300\"/><path class=\"o\" d=\"M124,300 C95,306 55,312 22,334 M216,300 C245,306 285,312 318,334\"/><path class=\"lm\" d=\"M100,92 L160,300 M240,92 L180,300\"/><rect class=\"of\" x=\"160\" y=\"176\" width=\"20\" height=\"128\" rx=\"8\"/><path class=\"o\" d=\"M156,160 L170,178 L184,160\"/><rect class=\"o\" x=\"158\" y=\"196\" width=\"24\" height=\"8\" rx=\"3\"/><ellipse class=\"of\" cx=\"149\" cy=\"232\" rx=\"10\" ry=\"18\"/><ellipse class=\"of\" cx=\"191\" cy=\"232\" rx=\"10\" ry=\"18\"/><path class=\"o\" d=\"M150,304 L190,304 M164,300 C140,310 90,316 62,318 M176,300 C200,310 250,316 278,318\"/><ellipse class=\"lm\" cx=\"170\" cy=\"96\" rx=\"22\" ry=\"12\"/><text class=\"lt\" x=\"18\" y=\"22\">R</text><text class=\"lt\" x=\"314\" y=\"22\">L</text><text class=\"lx\" x=\"190\" y=\"168\">thyroid cartilage</text><text class=\"lx\" x=\"300\" y=\"300\" text-anchor=\"end\">clavicle</text>",
+   "anchors": {
+    "Ia": [
+     170,
+     134,
+     "Ia",
+     "b"
+    ],
+    "Ib": [
+     130,
+     124,
+     "Ib",
+     "l"
+    ],
+    "cIb": [
+     210,
+     124,
+     "Ib",
+     "r"
+    ],
+    "II": [
+     120,
+     156,
+     "II",
+     "l"
+    ],
+    "cII": [
+     220,
+     156,
+     "II",
+     "r"
+    ],
+    "III": [
+     120,
+     188,
+     "III",
+     "l"
+    ],
+    "cIII": [
+     220,
+     188,
+     "III",
+     "r"
+    ],
+    "IV": [
+     124,
+     236,
+     "IV",
+     "l"
+    ],
+    "cIV": [
+     216,
+     236,
+     "IV",
+     "r"
+    ],
+    "Va": [
+     86,
+     176,
+     "Va",
+     "l"
+    ],
+    "cVa": [
+     254,
+     176,
+     "Va",
+     "r"
+    ],
+    "Vb": [
+     80,
+     270,
+     "Vb",
+     "l"
+    ],
+    "cVb": [
+     260,
+     270,
+     "Vb",
+     "r"
+    ],
+    "VI": [
+     170,
+     262,
+     "VI",
+     "r"
+    ],
+    "VII": [
+     170,
+     324,
+     "VII",
+     "r"
+    ],
+    "RP": [
+     170,
+     96,
+     "RP",
+     "r"
+    ],
+    "PAR": [
+     104,
+     100,
+     "Parotid",
+     "l"
+    ],
+    "cPAR": [
+     236,
+     100,
+     "Parotid",
+     "r"
+    ],
+    "MED": [
+     170,
+     364,
+     "Mediastinal (below VII)",
+     "r"
+    ],
+    "AX": [
+     34,
+     356,
+     "Axillary",
+     "r"
+    ]
+   }
+  },
+  "chest": {
+   "view": "0 0 340 380",
+   "title": "Front view of the chest (patient right on your left)",
+   "base": "<path class=\"of\" d=\"M150,58 C112,38 62,62 46,132 C32,200 36,290 56,330 C92,342 130,334 150,322 Z\"/><path class=\"of\" d=\"M190,58 C228,38 278,62 294,132 C308,200 304,290 284,330 C250,342 214,334 200,322 C214,290 222,262 200,240 Z\"/><path class=\"o\" d=\"M162,14 L162,166 M178,14 L178,166\"/><path class=\"o\" d=\"M162,166 L112,204 M178,166 L232,210\"/><path class=\"art\" d=\"M150,214 C146,130 232,96 224,160 L224,334\"/><path class=\"lm\" d=\"M172,170 L182,334\"/><path class=\"o\" d=\"M150,34 L70,26 M190,34 L270,26\"/><path class=\"o\" d=\"M40,346 C100,326 140,350 170,342 C200,350 240,326 300,346\"/><text class=\"lt\" x=\"12\" y=\"20\">R</text><text class=\"lt\" x=\"320\" y=\"20\">L</text><text class=\"lx\" x=\"232\" y=\"356\">aorta</text><text class=\"lx\" x=\"188\" y=\"324\">oesophagus</text>",
+   "anchors": {
+    "1R": [
+     140,
+     40,
+     "1R",
+     "l"
+    ],
+    "1L": [
+     200,
+     40,
+     "1L",
+     "r"
+    ],
+    "2R": [
+     150,
+     76,
+     "2R",
+     "l"
+    ],
+    "2L": [
+     190,
+     80,
+     "2L",
+     "r"
+    ],
+    "3a": [
+     124,
+     102,
+     "3a",
+     "l"
+    ],
+    "3p": [
+     170,
+     110,
+     "3p",
+     "r"
+    ],
+    "4R": [
+     150,
+     140,
+     "4R",
+     "l"
+    ],
+    "4L": [
+     190,
+     146,
+     "4L",
+     "r"
+    ],
+    "5": [
+     244,
+     166,
+     "5",
+     "r"
+    ],
+    "6": [
+     244,
+     112,
+     "6",
+     "r"
+    ],
+    "7": [
+     170,
+     192,
+     "7",
+     "b"
+    ],
+    "8": [
+     190,
+     252,
+     "8",
+     "r"
+    ],
+    "9R": [
+     126,
+     292,
+     "9R",
+     "l"
+    ],
+    "9L": [
+     214,
+     292,
+     "9L",
+     "r"
+    ],
+    "10R": [
+     134,
+     186,
+     "10R",
+     "l"
+    ],
+    "10L": [
+     208,
+     192,
+     "10L",
+     "r"
+    ],
+    "11R": [
+     108,
+     214,
+     "11R",
+     "l"
+    ],
+    "11L": [
+     238,
+     222,
+     "11L",
+     "r"
+    ],
+    "12-14R": [
+     80,
+     236,
+     "12–14R",
+     "b"
+    ],
+    "12-14L": [
+     262,
+     246,
+     "12–14L",
+     "b"
+    ],
+    "AX": [
+     36,
+     96,
+     "Axillary",
+     "b"
+    ],
+    "ABD": [
+     170,
+     368,
+     "Abdominal",
+     "r"
+    ]
+   }
+  },
+  "oeso": {
+   "view": "0 0 340 400",
+   "title": "Front view of the oesophagus from the neck to the coeliac axis (patient right on your left)",
+   "base": "<rect class=\"o\" x=\"140\" y=\"16\" width=\"14\" height=\"136\" rx=\"6\"/><path class=\"o\" d=\"M147,152 L112,176 M147,152 L196,178\"/><rect class=\"of\" x=\"163\" y=\"16\" width=\"16\" height=\"286\" rx=\"7\"/><path class=\"lm\" d=\"M60,72 L336,72 M60,140 L336,140 M60,214 L336,214\"/><path class=\"o\" d=\"M60,276 C110,256 140,262 170,270 C200,262 240,256 290,276\"/><path class=\"of\" d=\"M171,300 C176,290 214,282 250,292 C300,306 306,356 270,372 C236,386 200,370 196,348 C192,330 182,316 171,312 Z\"/><path class=\"art\" d=\"M202,150 L202,396\"/><path class=\"art\" d=\"M202,344 C196,330 190,318 186,306 M202,344 L128,346 M202,344 C230,348 252,346 276,340\"/><text class=\"lx\" x=\"336\" y=\"68\" text-anchor=\"end\">thoracic inlet</text><text class=\"lx\" x=\"336\" y=\"136\" text-anchor=\"end\">lower border of azygos</text><text class=\"lx\" x=\"336\" y=\"210\" text-anchor=\"end\">lower border of inferior pulmonary vein</text><text class=\"lx\" x=\"286\" y=\"290\" text-anchor=\"end\">diaphragm</text><text class=\"lx\" x=\"292\" y=\"384\" text-anchor=\"end\">stomach</text><text class=\"lx\" x=\"12\" y=\"104\">upper</text><text class=\"lx\" x=\"12\" y=\"180\">middle</text><text class=\"lx\" x=\"12\" y=\"254\">lower</text><text class=\"lt\" x=\"12\" y=\"20\">R</text><text class=\"lt\" x=\"320\" y=\"20\">L</text>",
+   "anchors": {
+    "VI": [
+     158,
+     46,
+     "VI",
+     "l"
+    ],
+    "VII": [
+     188,
+     80,
+     "VII",
+     "r"
+    ],
+    "1R": [
+     128,
+     62,
+     "1R",
+     "l"
+    ],
+    "1L": [
+     214,
+     60,
+     "1L",
+     "r"
+    ],
+    "2R": [
+     128,
+     96,
+     "2R",
+     "l"
+    ],
+    "2L": [
+     230,
+     96,
+     "2L",
+     "r"
+    ],
+    "4R": [
+     128,
+     120,
+     "4R",
+     "l"
+    ],
+    "4L": [
+     230,
+     120,
+     "4L",
+     "r"
+    ],
+    "7": [
+     152,
+     174,
+     "7",
+     "b"
+    ],
+    "8U": [
+     188,
+     110,
+     "8U",
+     "r"
+    ],
+    "8M": [
+     188,
+     186,
+     "8M",
+     "r"
+    ],
+    "8Lo": [
+     188,
+     240,
+     "8Lo",
+     "r"
+    ],
+    "9R": [
+     130,
+     238,
+     "9R",
+     "l"
+    ],
+    "9L": [
+     230,
+     236,
+     "9L",
+     "r"
+    ],
+    "15": [
+     150,
+     266,
+     "15",
+     "l"
+    ],
+    "16": [
+     156,
+     306,
+     "16",
+     "l"
+    ],
+    "17": [
+     184,
+     324,
+     "17",
+     "l"
+    ],
+    "18": [
+     134,
+     346,
+     "18",
+     "b"
+    ],
+    "19": [
+     270,
+     340,
+     "19",
+     "t"
+    ],
+    "20": [
+     214,
+     354,
+     "20",
+     "r"
+    ],
+    "SCV": [
+     60,
+     30,
+     "Supraclavicular",
+     "b"
+    ],
+    "cSCV": [
+     280,
+     30,
+     "Supraclavicular",
+     "b"
+    ],
+    "PAO": [
+     214,
+     388,
+     "Para-aortic",
+     "r"
+    ]
+   }
+  },
+  "stomach": {
+   "view": "0 0 340 360",
+   "title": "Front view of the stomach with the coeliac axis (patient right on your left)",
+   "base": "<path class=\"o\" d=\"M20,64 C78,40 120,58 132,92\"/><rect class=\"of\" x=\"148\" y=\"6\" width=\"14\" height=\"46\" rx=\"6\"/><path class=\"of\" d=\"M150,50 C150,25 195,10 232,26 C278,48 282,130 248,175 C222,205 160,205 122,180 L104,168 L110,154 C135,164 160,152 165,122 C168,95 162,70 158,52 Z\"/><path class=\"tube\" d=\"M104,168 C75,170 62,205 70,232 C78,258 112,266 140,258\"/><path class=\"of\" d=\"M80,240 C120,234 200,248 240,240 C262,236 280,238 290,246 C282,258 262,264 240,262 C200,266 120,264 84,262 Z\"/><ellipse class=\"of\" cx=\"306\" cy=\"122\" rx=\"18\" ry=\"36\"/><path class=\"art\" d=\"M190,206 L190,356\"/><path class=\"art\" d=\"M190,214 C185,190 174,165 167,136 M190,214 L126,214 C112,206 94,186 72,146 M190,214 C230,222 270,214 292,146\"/><path class=\"art\" d=\"M190,246 C186,280 182,310 180,346 M182,300 C160,304 130,308 104,306\"/><path class=\"vn\" d=\"M168,240 L164,346\"/><text class=\"lx\" x=\"22\" y=\"58\">liver</text><text class=\"lx\" x=\"300\" y=\"174\">spleen</text><text class=\"lx\" x=\"294\" y=\"272\" text-anchor=\"end\">pancreas</text><text class=\"lt\" x=\"12\" y=\"20\">R</text><text class=\"lt\" x=\"320\" y=\"20\">L</text>",
+   "anchors": {
+    "1": [
+     142,
+     60,
+     "1",
+     "l"
+    ],
+    "2": [
+     168,
+     40,
+     "2",
+     "r"
+    ],
+    "3": [
+     150,
+     118,
+     "3",
+     "l"
+    ],
+    "4": [
+     266,
+     190,
+     "4",
+     "r"
+    ],
+    "5": [
+     118,
+     144,
+     "5",
+     "l"
+    ],
+    "6": [
+     112,
+     186,
+     "6",
+     "b"
+    ],
+    "7": [
+     182,
+     182,
+     "7",
+     "r"
+    ],
+    "8": [
+     152,
+     214,
+     "8",
+     "t"
+    ],
+    "9": [
+     200,
+     222,
+     "9",
+     "r"
+    ],
+    "10": [
+     290,
+     160,
+     "10",
+     "r"
+    ],
+    "11": [
+     244,
+     226,
+     "11",
+     "t"
+    ],
+    "12": [
+     92,
+     180,
+     "12",
+     "l"
+    ],
+    "13": [
+     86,
+     252,
+     "13",
+     "l"
+    ],
+    "14v": [
+     164,
+     284,
+     "14v",
+     "l"
+    ],
+    "15": [
+     118,
+     306,
+     "15",
+     "b"
+    ],
+    "16": [
+     204,
+     312,
+     "16",
+     "r"
+    ]
+   }
+  },
+  "colon": {
+   "view": "0 0 340 380",
+   "title": "Front view of the colon and its arteries (patient right on your left)",
+   "base": "<path class=\"tube\" d=\"M70,300 L70,95 C70,80 85,75 100,78 C150,90 200,95 255,68 C270,62 278,72 278,85 L278,265 C278,300 230,290 215,310 C200,330 175,300 170,325 L170,372\"/><ellipse class=\"of\" cx=\"72\" cy=\"306\" rx=\"18\" ry=\"18\"/><path class=\"art\" d=\"M176,20 L176,300 M176,300 L140,352 M176,300 L212,352\"/><path class=\"art\" d=\"M176,66 C160,110 140,200 128,262 M168,88 C160,82 150,80 140,86 M154,160 C130,165 100,172 80,176 M134,240 C115,262 98,282 84,296\"/><path class=\"art\" d=\"M176,200 C200,214 215,228 222,248 M200,214 C230,200 255,190 272,178 M218,240 C220,262 222,286 214,304 M222,252 C200,280 180,310 172,340\"/><text class=\"lx\" x=\"40\" y=\"340\">caecum</text><text class=\"lx\" x=\"12\" y=\"200\">ascending</text><text class=\"lx\" x=\"134\" y=\"64\">transverse</text><text class=\"lx\" x=\"284\" y=\"200\">descending</text><text class=\"lx\" x=\"232\" y=\"342\">sigmoid</text><text class=\"lx\" x=\"180\" y=\"372\">rectum</text><text class=\"lt\" x=\"12\" y=\"20\">R</text><text class=\"lt\" x=\"320\" y=\"20\">L</text>",
+   "anchors": {
+    "PCa": [
+     92,
+     220,
+     "Pericolic",
+     "r"
+    ],
+    "PCt": [
+     230,
+     92,
+     "Pericolic",
+     "t"
+    ],
+    "PCd": [
+     258,
+     140,
+     "Pericolic",
+     "l"
+    ],
+    "PCs": [
+     246,
+     300,
+     "Pericolic",
+     "r"
+    ],
+    "IC": [
+     108,
+     270,
+     "Ileocolic",
+     "r"
+    ],
+    "RC": [
+     112,
+     170,
+     "Right colic",
+     "t"
+    ],
+    "MC": [
+     150,
+     82,
+     "Middle colic",
+     "b"
+    ],
+    "LC": [
+     246,
+     192,
+     "Left colic",
+     "t"
+    ],
+    "SG": [
+     222,
+     272,
+     "Sigmoid",
+     "r"
+    ],
+    "IMA": [
+     200,
+     214,
+     "IMA",
+     "r"
+    ],
+    "SR": [
+     180,
+     322,
+     "Superior rectal",
+     "l"
+    ],
+    "PAO": [
+     190,
+     150,
+     "Para-aortic",
+     "r"
+    ]
+   }
+  },
+  "pelvis": {
+   "view": "-10 0 360 432",
+   "title": "Front view of the retroperitoneum and pelvis (patient right on your left)",
+   "base": "<ellipse class=\"of\" cx=\"88\" cy=\"70\" rx=\"22\" ry=\"38\"/><ellipse class=\"of\" cx=\"252\" cy=\"70\" rx=\"22\" ry=\"38\"/><path class=\"vn\" d=\"M154,8 L154,226 M108,70 L154,72 M232,70 L154,74\"/><path class=\"art\" d=\"M180,8 L180,232 M180,232 L124,290 M180,232 L236,290 M124,290 L94,352 M236,290 L266,352 M124,290 L140,334 M236,290 L220,334\"/><path class=\"art\" d=\"M180,170 C192,200 200,232 196,262\"/><path class=\"lm\" d=\"M44,228 C58,322 110,362 170,370 C230,362 282,322 296,228\"/><path class=\"o\" d=\"M58,324 L138,386 M282,324 L202,386\"/><text class=\"lx\" x=\"152\" y=\"20\" text-anchor=\"end\">IVC</text><text class=\"lx\" x=\"184\" y=\"20\">aorta</text><text class=\"lt\" x=\"-2\" y=\"20\">R</text><text class=\"lt\" x=\"336\" y=\"20\">L</text>",
+   "anchors": {
+    "RH": [
+     118,
+     60,
+     "Renal hilum",
+     "b"
+    ],
+    "LH": [
+     222,
+     60,
+     "Renal hilum",
+     "b"
+    ],
+    "ARV": [
+     196,
+     38,
+     "Above the renal veins",
+     "r"
+    ],
+    "PC": [
+     140,
+     116,
+     "Paracaval",
+     "l"
+    ],
+    "PREC": [
+     154,
+     150,
+     "Precaval",
+     "l"
+    ],
+    "IAC": [
+     167,
+     112,
+     "Interaortocaval",
+     "t"
+    ],
+    "PRA": [
+     180,
+     140,
+     "Preaortic",
+     "r"
+    ],
+    "PAO": [
+     194,
+     112,
+     "Para-aortic",
+     "r"
+    ],
+    "CIR": [
+     148,
+     262,
+     "Com iliac",
+     "l"
+    ],
+    "CIL": [
+     212,
+     262,
+     "Com iliac",
+     "r"
+    ],
+    "EIR": [
+     100,
+     318,
+     "Ext iliac",
+     "l"
+    ],
+    "EIL": [
+     260,
+     318,
+     "Ext iliac",
+     "r"
+    ],
+    "IIR": [
+     136,
+     306,
+     "Int iliac",
+     "t"
+    ],
+    "IIL": [
+     224,
+     306,
+     "Int iliac",
+     "t"
+    ],
+    "OBR": [
+     116,
+     346,
+     "Obturator",
+     "l"
+    ],
+    "OBL": [
+     244,
+     346,
+     "Obturator",
+     "r"
+    ],
+    "PS": [
+     180,
+     278,
+     "Presacral",
+     "t"
+    ],
+    "IMA": [
+     194,
+     176,
+     "IMA",
+     "r"
+    ],
+    "SR": [
+     200,
+     244,
+     "Superior rectal",
+     "r"
+    ],
+    "MR": [
+     196,
+     372,
+     "Mesorectal",
+     "r"
+    ],
+    "PV": [
+     156,
+     360,
+     "Perivesical",
+     "b"
+    ],
+    "PM": [
+     158,
+     342,
+     "Parametrial",
+     "b"
+    ],
+    "ISR": [
+     100,
+     392,
+     "Sup inguinal",
+     "l"
+    ],
+    "ISL": [
+     260,
+     392,
+     "Sup inguinal",
+     "r"
+    ],
+    "IDR": [
+     120,
+     412,
+     "Deep inguinal",
+     "l"
+    ],
+    "IDL": [
+     240,
+     412,
+     "Deep inguinal",
+     "r"
+    ],
+    "ABV": [
+     288,
+     150,
+     "Above diaphragm",
+     "b"
+    ]
+   }
+  },
+  "breast": {
+   "view": "0 0 340 360",
+   "title": "Front view of the right breast and axilla",
+   "base": "<path class=\"o\" d=\"M232,36 C180,30 120,26 64,30\"/><path class=\"o\" d=\"M64,30 C40,40 24,70 18,120 L14,200\"/><rect class=\"of\" x=\"222\" y=\"40\" width=\"20\" height=\"230\" rx=\"8\"/><path class=\"of\" d=\"M62,58 L80,50 L166,148 L146,166 Z\"/><circle class=\"of\" cx=\"138\" cy=\"232\" r=\"62\"/><circle class=\"o\" cx=\"138\" cy=\"232\" r=\"5\"/><path class=\"lm\" d=\"M300,40 L300,330\"/><text class=\"lx\" x=\"172\" y=\"92\">pectoralis minor</text><text class=\"lx\" x=\"246\" y=\"290\">sternum</text><text class=\"lx\" x=\"96\" y=\"46\">clavicle</text><text class=\"lx\" x=\"306\" y=\"340\">midline</text>",
+   "anchors": {
+    "L1": [
+     52,
+     150,
+     "Level I",
+     "l"
+    ],
+    "L2": [
+     104,
+     104,
+     "Level II",
+     "r"
+    ],
+    "RT": [
+     134,
+     150,
+     "Interpectoral",
+     "b"
+    ],
+    "L3": [
+     140,
+     62,
+     "Level III (infraclavicular)",
+     "r"
+    ],
+    "SCV": [
+     196,
+     16,
+     "Supraclavicular",
+     "r"
+    ],
+    "IM": [
+     228,
+     110,
+     "Internal mammary",
+     "b"
+    ],
+    "INT": [
+     168,
+     212,
+     "Intramammary",
+     "r"
+    ],
+    "CAX": [
+     318,
+     230,
+     "Opposite axilla",
+     "l"
+    ],
+    "CERV": [
+     40,
+     14,
+     "Cervical",
+     "r"
+    ]
+   }
+  }
+ },
+ "sites": [
+  {
+   "id": "head-neck",
+   "group": "hn",
+   "map": "neck",
+   "order": 1,
+   "name": "Head and neck: oral cavity, larynx, hypopharynx, oropharynx",
+   "use": "Neck levels I to VII and the other named groups are regional; mediastinal nodes below level VII are distant.",
+   "edition": "AJCC 8th edition (oral cavity, larynx, hypopharynx, p16-negative oropharynx)",
+   "legend": {
+    "n1": "Regional (N): neck levels I to VII and other named groups",
+    "d": "Distant (M1)"
+   },
+   "nodes": [
+    [
+     "Ia",
+     "n1"
+    ],
+    [
+     "Ib",
+     "n1"
+    ],
+    [
+     "cIb",
+     "n1"
+    ],
+    [
+     "II",
+     "n1"
+    ],
+    [
+     "cII",
+     "n1"
+    ],
+    [
+     "III",
+     "n1"
+    ],
+    [
+     "cIII",
+     "n1"
+    ],
+    [
+     "IV",
+     "n1"
+    ],
+    [
+     "cIV",
+     "n1"
+    ],
+    [
+     "Va",
+     "n1"
+    ],
+    [
+     "cVa",
+     "n1"
+    ],
+    [
+     "Vb",
+     "n1"
+    ],
+    [
+     "cVb",
+     "n1"
+    ],
+    [
+     "VI",
+     "n1"
+    ],
+    [
+     "VII",
+     "n1"
+    ],
+    [
+     "RP",
+     "n1"
+    ],
+    [
+     "PAR",
+     "n1"
+    ],
+    [
+     "cPAR",
+     "n1"
+    ],
+    [
+     "MED",
+     "d"
+    ],
+    [
+     "AX",
+     "d"
+    ]
+   ],
+   "tables": [
+    {
+     "caption": "Regional nodes",
+     "head": [
+      "Level",
+      "Nodes"
+     ],
+     "rows": [
+      [
+       "I",
+       "Ia submental, Ib submandibular"
+      ],
+      [
+       "II to IV",
+       "Upper, middle and lower jugular"
+      ],
+      [
+       "V",
+       "Va and Vb posterior triangle (Vb includes the supraclavicular fossa nodes behind the clavicle)"
+      ],
+      [
+       "VI",
+       "Anterior central neck: prelaryngeal, pretracheal, paratracheal, recurrent laryngeal"
+      ],
+      [
+       "VII",
+       "Superior mediastinal"
+      ],
+      [
+       "Other",
+       "Retropharyngeal, parapharyngeal, suboccipital, facial and parotid nodes"
+      ]
+     ]
+    }
+   ],
+   "distant": "Mediastinal nodes below level VII, axillary nodes and any other non-regional node.",
+   "notes": [
+    "N category depends on size, number, side and extranodal extension, not on the level involved, so the map shows one colour for all regional levels.",
+    "HPV-associated (p16-positive) oropharynx and nasopharynx use the same neck levels but their own N categories: see the nasopharynx entry."
+   ],
+   "source": "SEER Summary Stage 2018, version 3.4 (NCI), oral cavity chapters: regional lymph node list (levels I to VII and other groups) and distant list (mediastinal, excluding level VII). These lists follow AJCC 8th edition.",
+   "url": "https://seer.cancer.gov/tools/ssm/Summary-Stage_v3.4.pdf",
+   "secondary": false,
+   "checked": "2026-12-28"
+  },
+  {
+   "id": "nasopharynx",
+   "group": "hn",
+   "map": "neck",
+   "order": 2,
+   "name": "Nasopharynx (AJCC/UICC 9th version)",
+   "use": "Retropharyngeal nodes on either side are N1; opposite-side neck nodes make it N2; nodes below the cricoid are N3.",
+   "edition": "AJCC Version 9 / UICC 9th edition, 2025 (tumour on the patient's right in the drawing)",
+   "legend": {
+    "n1": "N1: same-side neck, or retropharyngeal on either side, above the cricoid",
+    "n2": "N2: neck nodes on both sides, above the cricoid",
+    "n3": "N3: below the lower border of the cricoid (either side)",
+    "d": "Distant (M1)"
+   },
+   "nodes": [
+    [
+     "Ib",
+     "n1"
+    ],
+    [
+     "II",
+     "n1"
+    ],
+    [
+     "III",
+     "n1"
+    ],
+    [
+     "Va",
+     "n1"
+    ],
+    [
+     "RP",
+     "n1"
+    ],
+    [
+     "PAR",
+     "n1"
+    ],
+    [
+     "cIb",
+     "n2"
+    ],
+    [
+     "cII",
+     "n2"
+    ],
+    [
+     "cIII",
+     "n2"
+    ],
+    [
+     "cVa",
+     "n2"
+    ],
+    [
+     "cPAR",
+     "n2"
+    ],
+    [
+     "IV",
+     "n3"
+    ],
+    [
+     "cIV",
+     "n3"
+    ],
+    [
+     "Vb",
+     "n3"
+    ],
+    [
+     "cVb",
+     "n3"
+    ],
+    [
+     "MED",
+     "d"
+    ],
+    [
+     "AX",
+     "d"
+    ]
+   ],
+   "tumour": "<circle class=\"tum\" cx=\"152\" cy=\"90\" r=\"9\"/>",
+   "extra": "<path class=\"cut\" d=\"M40,206 L300,206\"/><text class=\"lx\" x=\"300\" y=\"219\" text-anchor=\"end\">lower border of cricoid</text>",
+   "tables": [
+    {
+     "caption": "N categories (9th version)",
+     "head": [
+      "N",
+      "Definition"
+     ],
+     "rows": [
+      [
+       "N1",
+       "Unilateral cervical nodes and/or unilateral or bilateral retropharyngeal nodes, all of: 6 cm or less, above the caudal border of the cricoid cartilage, no advanced extranodal extension"
+      ],
+      [
+       "N2",
+       "Bilateral cervical nodes, with the same three conditions"
+      ],
+      [
+       "N3",
+       "Unilateral or bilateral cervical nodes with any of: over 6 cm, extension below the caudal border of the cricoid cartilage, or advanced radiological extranodal extension (into adjacent muscle, skin and/or neurovascular bundle)"
+      ]
+     ]
+    },
+    {
+     "caption": "M categories (9th version)",
+     "head": [
+      "M",
+      "Definition"
+     ],
+     "rows": [
+      [
+       "M1a",
+       "3 or fewer metastatic lesions in one or more organs or sites"
+      ],
+      [
+       "M1b",
+       "More than 3 metastatic lesions"
+      ]
+     ]
+    }
+   ],
+   "distant": "Nodes outside the neck, such as mediastinal or axillary nodes, are distant metastases.",
+   "notes": [
+    "The colour shows the lowest N category a node in that place gives on its own. Size over 6 cm or advanced extranodal extension makes any cervical node N3.",
+    "Level IV and Vb lie below the lower border of the cricoid, which is why they are N3."
+   ],
+   "source": "Pan JJ, Mai HQ, Ng WT et al. Ninth version of the AJCC and UICC nasopharyngeal cancer TNM staging classification. JAMA Oncol 2024;10:1627–35 (PMC full text), Table 2.",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11581663/",
+   "secondary": false,
+   "checked": "2026-12-28"
+  },
+  {
+   "id": "thyroid",
+   "group": "hn",
+   "map": "neck",
+   "order": 3,
+   "name": "Thyroid (differentiated and anaplastic)",
+   "use": "Central (VI) and upper mediastinal (VII) nodes are N1a; lateral neck (I to V) and retropharyngeal nodes are N1b.",
+   "edition": "AJCC 8th edition",
+   "legend": {
+    "n1": "N1a: level VI or VII, one or both sides",
+    "n2": "N1b: levels I to V or retropharyngeal, same, opposite or both sides",
+    "d": "Distant (M1)"
+   },
+   "nodes": [
+    [
+     "VI",
+     "n1"
+    ],
+    [
+     "VII",
+     "n1"
+    ],
+    [
+     "Ia",
+     "n2"
+    ],
+    [
+     "Ib",
+     "n2"
+    ],
+    [
+     "cIb",
+     "n2"
+    ],
+    [
+     "II",
+     "n2"
+    ],
+    [
+     "cII",
+     "n2"
+    ],
+    [
+     "III",
+     "n2"
+    ],
+    [
+     "cIII",
+     "n2"
+    ],
+    [
+     "IV",
+     "n2"
+    ],
+    [
+     "cIV",
+     "n2"
+    ],
+    [
+     "Va",
+     "n2"
+    ],
+    [
+     "cVa",
+     "n2"
+    ],
+    [
+     "Vb",
+     "n2"
+    ],
+    [
+     "cVb",
+     "n2"
+    ],
+    [
+     "RP",
+     "n2"
+    ],
+    [
+     "MED",
+     "d"
+    ],
+    [
+     "AX",
+     "d"
+    ]
+   ],
+   "tumour": "<circle class=\"tum\" cx=\"149\" cy=\"232\" r=\"8\"/>",
+   "tables": [
+    {
+     "caption": "N categories",
+     "head": [
+      "N",
+      "Definition"
+     ],
+     "rows": [
+      [
+       "N0a",
+       "One or more nodes confirmed benign on cytology or histology"
+      ],
+      [
+       "N0b",
+       "No radiological or clinical evidence of nodal metastasis"
+      ],
+      [
+       "N1a",
+       "Level VI or VII (pretracheal, paratracheal, prelaryngeal/Delphian, upper mediastinal), unilateral or bilateral"
+      ],
+      [
+       "N1b",
+       "Unilateral, bilateral or contralateral lateral neck (levels I, II, III, IV or V) or retropharyngeal nodes"
+      ]
+     ]
+    }
+   ],
+   "distant": "Nodes outside the neck and upper mediastinum are distant.",
+   "notes": [
+    "Level VI is the central compartment between the carotid sheaths, from the hyoid to the sternal notch; level VII lies below the notch in the upper mediastinum."
+   ],
+   "source": "AJCC 8th edition thyroid N categories, as tabulated in Lamartina L et al. Recent advances in managing differentiated thyroid cancer. F1000Research 2018 (Table 1, PMC full text).",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5773927/",
+   "secondary": true,
+   "checked": "2026-12-28"
+  },
+  {
+   "id": "lung",
+   "group": "thorax",
+   "map": "chest",
+   "order": 10,
+   "name": "Lung (IASLC stations, 9th edition N)",
+   "use": "Hilar and intrapulmonary (10 to 14) are N1; same-side mediastinal and subcarinal are N2a (one station) or N2b (several); opposite side or supraclavicular is N3.",
+   "edition": "AJCC Version 9 / UICC 9th edition, 2025; stations from the IASLC lymph node map",
+   "legend": {
+    "n1": "N1: same-side hilar and intrapulmonary (10–14)",
+    "n2": "N2: same-side mediastinal or subcarinal (N2a one station, N2b several)",
+    "n3": "N3: opposite mediastinal or hilar, or scalene/supraclavicular (1) on either side",
+    "d": "Distant (M1)"
+   },
+   "variants": [
+    {
+     "name": "Right lung tumour",
+     "tumour": "<circle class=\"tum\" cx=\"84\" cy=\"120\" r=\"14\"/>",
+     "nodes": [
+      [
+       "10R",
+       "n1"
+      ],
+      [
+       "11R",
+       "n1"
+      ],
+      [
+       "12-14R",
+       "n1"
+      ],
+      [
+       "2R",
+       "n2"
+      ],
+      [
+       "4R",
+       "n2"
+      ],
+      [
+       "3a",
+       "n2"
+      ],
+      [
+       "3p",
+       "n2"
+      ],
+      [
+       "7",
+       "n2"
+      ],
+      [
+       "8",
+       "n2"
+      ],
+      [
+       "9R",
+       "n2"
+      ],
+      [
+       "1R",
+       "n3"
+      ],
+      [
+       "1L",
+       "n3"
+      ],
+      [
+       "2L",
+       "n3"
+      ],
+      [
+       "4L",
+       "n3"
+      ],
+      [
+       "5",
+       "n3"
+      ],
+      [
+       "6",
+       "n3"
+      ],
+      [
+       "10L",
+       "n3"
+      ],
+      [
+       "11L",
+       "n3"
+      ],
+      [
+       "12-14L",
+       "n3"
+      ],
+      [
+       "9L",
+       "n3"
+      ],
+      [
+       "AX",
+       "d"
+      ],
+      [
+       "ABD",
+       "d"
+      ]
+     ]
+    },
+    {
+     "name": "Left lung tumour",
+     "tumour": "<circle class=\"tum\" cx=\"258\" cy=\"124\" r=\"14\"/>",
+     "nodes": [
+      [
+       "10L",
+       "n1"
+      ],
+      [
+       "11L",
+       "n1"
+      ],
+      [
+       "12-14L",
+       "n1"
+      ],
+      [
+       "2L",
+       "n2"
+      ],
+      [
+       "4L",
+       "n2"
+      ],
+      [
+       "5",
+       "n2"
+      ],
+      [
+       "6",
+       "n2"
+      ],
+      [
+       "3a",
+       "n2"
+      ],
+      [
+       "3p",
+       "n2"
+      ],
+      [
+       "7",
+       "n2"
+      ],
+      [
+       "8",
+       "n2"
+      ],
+      [
+       "9L",
+       "n2"
+      ],
+      [
+       "1R",
+       "n3"
+      ],
+      [
+       "1L",
+       "n3"
+      ],
+      [
+       "2R",
+       "n3"
+      ],
+      [
+       "4R",
+       "n3"
+      ],
+      [
+       "10R",
+       "n3"
+      ],
+      [
+       "11R",
+       "n3"
+      ],
+      [
+       "12-14R",
+       "n3"
+      ],
+      [
+       "9R",
+       "n3"
+      ],
+      [
+       "AX",
+       "d"
+      ],
+      [
+       "ABD",
+       "d"
+      ]
+     ]
+    }
+   ],
+   "tables": [
+    {
+     "caption": "IASLC stations",
+     "head": [
+      "Station",
+      "Name"
+     ],
+     "rows": [
+      [
+       "1R, 1L",
+       "Low cervical, supraclavicular and sternal notch"
+      ],
+      [
+       "2R, 2L",
+       "Upper paratracheal"
+      ],
+      [
+       "3a, 3p",
+       "Prevascular, retrotracheal"
+      ],
+      [
+       "4R, 4L",
+       "Lower paratracheal"
+      ],
+      [
+       "5",
+       "Subaortic (aortopulmonary window)"
+      ],
+      [
+       "6",
+       "Para-aortic (ascending aorta or phrenic)"
+      ],
+      [
+       "7",
+       "Subcarinal"
+      ],
+      [
+       "8",
+       "Paraoesophageal (below the carina)"
+      ],
+      [
+       "9",
+       "Pulmonary ligament"
+      ],
+      [
+       "10",
+       "Hilar"
+      ],
+      [
+       "11",
+       "Interlobar"
+      ],
+      [
+       "12, 13, 14",
+       "Lobar, segmental, subsegmental"
+      ]
+     ]
+    },
+    {
+     "caption": "N categories (9th edition)",
+     "head": [
+      "N",
+      "Definition"
+     ],
+     "rows": [
+      [
+       "N1",
+       "Ipsilateral peribronchial and/or hilar nodes and intrapulmonary nodes, including direct extension"
+      ],
+      [
+       "N2a",
+       "Single N2 station (ipsilateral mediastinal and/or subcarinal)"
+      ],
+      [
+       "N2b",
+       "Multiple N2 stations"
+      ],
+      [
+       "N3",
+       "Contralateral mediastinal, contralateral hilar, ipsilateral or contralateral scalene or supraclavicular nodes"
+      ]
+     ]
+    }
+   ],
+   "distant": "Axillary, cervical (other than scalene or supraclavicular) and abdominal nodes are distant (M1).",
+   "notes": [
+    "Use the switch above the drawing to see a left-sided tumour: stations 5 and 6 are N2 for a left tumour and N3 for a right one.",
+    "In the IASLC map the line between right (2R, 4R) and left (2L, 4L) paratracheal nodes is the left lateral wall of the trachea, not the midline.",
+    "N2a versus N2b counts stations, not nodes."
+   ],
+   "source": "Huang J, Osarogiagbon RU, Giroux DJ et al. The IASLC Lung Cancer Staging Project: proposals for the revision of the N descriptors in the forthcoming 9th edition of the TNM classification. J Thorac Oncol 2024;19:766–85 (Table 3, PMC full text). Station names from the IASLC lymph node map (Rusch VW et al. J Thorac Oncol 2009;4:568–77).",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12323887/",
+   "secondary": false,
+   "checked": "2026-12-28"
+  },
+  {
+   "id": "oeso-upper",
+   "group": "thorax",
+   "map": "oeso",
+   "order": 20,
+   "name": "Oesophagus: upper thoracic",
+   "use": "Upper thoracic: from the thoracic inlet to the lower border of the azygos vein. The regional set is the same for every location; the location changes where spread is most common.",
+   "edition": "AJCC 8th edition (squamous cell carcinoma and adenocarcinoma)",
+   "legend": {
+    "n1": "Regional (N): from cervical level VI/VII down to the coeliac nodes, whatever the location",
+    "d": "Distant (M1)",
+    "hot": "Ring: most often involved for this location"
+   },
+   "nodes": [
+    [
+     "VI",
+     "n1"
+    ],
+    [
+     "VII",
+     "n1"
+    ],
+    [
+     "1R",
+     "n1"
+    ],
+    [
+     "1L",
+     "n1"
+    ],
+    [
+     "2R",
+     "n1"
+    ],
+    [
+     "2L",
+     "n1"
+    ],
+    [
+     "4R",
+     "n1"
+    ],
+    [
+     "4L",
+     "n1"
+    ],
+    [
+     "7",
+     "n1"
+    ],
+    [
+     "8U",
+     "n1"
+    ],
+    [
+     "8M",
+     "n1"
+    ],
+    [
+     "8Lo",
+     "n1"
+    ],
+    [
+     "9R",
+     "n1"
+    ],
+    [
+     "9L",
+     "n1"
+    ],
+    [
+     "15",
+     "n1"
+    ],
+    [
+     "16",
+     "n1"
+    ],
+    [
+     "17",
+     "n1"
+    ],
+    [
+     "18",
+     "n1"
+    ],
+    [
+     "19",
+     "n1"
+    ],
+    [
+     "20",
+     "n1"
+    ],
+    [
+     "SCV",
+     "d"
+    ],
+    [
+     "cSCV",
+     "d"
+    ],
+    [
+     "PAO",
+     "d"
+    ]
+   ],
+   "hot": [
+    "2R",
+    "1R",
+    "1L"
+   ],
+   "tumour": "<rect class=\"tum\" x=\"160\" y=\"72\" width=\"22\" height=\"68\" rx=\"8\"/>",
+   "tables": [
+    {
+     "caption": "Regional stations (AJCC 8th map)",
+     "head": [
+      "Station",
+      "Name"
+     ],
+     "rows": [
+      [
+       "VI, VII",
+       "Cervical periesophageal: anterior central neck (VI), anterior superior mediastinum (VII)"
+      ],
+      [
+       "1R, 1L",
+       "Lower cervical paratracheal"
+      ],
+      [
+       "2R, 2L",
+       "Upper paratracheal"
+      ],
+      [
+       "4R, 4L",
+       "Lower paratracheal"
+      ],
+      [
+       "7",
+       "Subcarinal"
+      ],
+      [
+       "8U, 8M, 8Lo",
+       "Upper, middle and lower thoracic paraesophageal"
+      ],
+      [
+       "9R, 9L",
+       "Pulmonary ligament"
+      ],
+      [
+       "15",
+       "Diaphragmatic"
+      ],
+      [
+       "16",
+       "Paracardial"
+      ],
+      [
+       "17",
+       "Left gastric"
+      ],
+      [
+       "18",
+       "Common hepatic"
+      ],
+      [
+       "19",
+       "Splenic artery"
+      ],
+      [
+       "20",
+       "Coeliac"
+      ]
+     ]
+    },
+    {
+     "caption": "Most often involved for this location",
+     "head": [
+      "Nodes",
+      "How often"
+     ],
+     "rows": [
+      [
+       "Right recurrent laryngeal nerve (2R)",
+       "About 60%"
+      ],
+      [
+       "Right cervical paraesophageal (1R)",
+       "34%"
+      ],
+      [
+       "Left cervical paraesophageal (1L)",
+       "22%"
+      ]
+     ]
+    },
+    {
+     "caption": "N categories",
+     "head": [
+      "N",
+      "Definition"
+     ],
+     "rows": [
+      [
+       "N1",
+       "1–2 regional nodes"
+      ],
+      [
+       "N2",
+       "3–6 regional nodes"
+      ],
+      [
+       "N3",
+       "7 or more regional nodes"
+      ]
+     ]
+    }
+   ],
+   "distant": "Supraclavicular and lateral neck nodes, and abdominal nodes beyond the coeliac axis (such as para-aortic), are distant.",
+   "notes": [
+    "N category counts positive regional nodes; which station is involved does not change it.",
+    "Location is by the tumour's epicentre. It is used for stage grouping of squamous cell carcinoma.",
+    "The Japanese (JES) classification groups stations by tumour location and treats some cervical nodes differently; this map follows AJCC/UICC."
+   ],
+   "source": "Station list: Radiopaedia, AJCC 8th edition oesophageal lymph node map (secondary). Location landmarks and N categories: Rice TW, Patil DT, Blackstone EH. 8th edition AJCC/UICC staging of cancers of the esophagus and esophagogastric junction. Ann Cardiothorac Surg 2017;6:119–30 (PMC full text). Common sites by location: Matsuda S et al. Lymph node metastatic patterns and the development of multidisciplinary treatment for esophageal cancer. Dis Esophagus 2023 (doad006), citing the Hagens systematic review.",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5387145/",
+   "secondary": true,
+   "checked": "2026-12-28"
+  },
+  {
+   "id": "oeso-middle",
+   "group": "thorax",
+   "map": "oeso",
+   "order": 21,
+   "name": "Oesophagus: middle thoracic",
+   "use": "Middle thoracic: from the lower border of the azygos vein to the lower border of the inferior pulmonary vein. The regional set is the same for every location; the location changes where spread is most common.",
+   "edition": "AJCC 8th edition (squamous cell carcinoma and adenocarcinoma)",
+   "legend": {
+    "n1": "Regional (N): from cervical level VI/VII down to the coeliac nodes, whatever the location",
+    "d": "Distant (M1)",
+    "hot": "Ring: most often involved for this location"
+   },
+   "nodes": [
+    [
+     "VI",
+     "n1"
+    ],
+    [
+     "VII",
+     "n1"
+    ],
+    [
+     "1R",
+     "n1"
+    ],
+    [
+     "1L",
+     "n1"
+    ],
+    [
+     "2R",
+     "n1"
+    ],
+    [
+     "2L",
+     "n1"
+    ],
+    [
+     "4R",
+     "n1"
+    ],
+    [
+     "4L",
+     "n1"
+    ],
+    [
+     "7",
+     "n1"
+    ],
+    [
+     "8U",
+     "n1"
+    ],
+    [
+     "8M",
+     "n1"
+    ],
+    [
+     "8Lo",
+     "n1"
+    ],
+    [
+     "9R",
+     "n1"
+    ],
+    [
+     "9L",
+     "n1"
+    ],
+    [
+     "15",
+     "n1"
+    ],
+    [
+     "16",
+     "n1"
+    ],
+    [
+     "17",
+     "n1"
+    ],
+    [
+     "18",
+     "n1"
+    ],
+    [
+     "19",
+     "n1"
+    ],
+    [
+     "20",
+     "n1"
+    ],
+    [
+     "SCV",
+     "d"
+    ],
+    [
+     "cSCV",
+     "d"
+    ],
+    [
+     "PAO",
+     "d"
+    ]
+   ],
+   "hot": [
+    "2R",
+    "1R",
+    "8M"
+   ],
+   "tumour": "<rect class=\"tum\" x=\"160\" y=\"140\" width=\"22\" height=\"74\" rx=\"8\"/>",
+   "tables": [
+    {
+     "caption": "Regional stations (AJCC 8th map)",
+     "head": [
+      "Station",
+      "Name"
+     ],
+     "rows": [
+      [
+       "VI, VII",
+       "Cervical periesophageal: anterior central neck (VI), anterior superior mediastinum (VII)"
+      ],
+      [
+       "1R, 1L",
+       "Lower cervical paratracheal"
+      ],
+      [
+       "2R, 2L",
+       "Upper paratracheal"
+      ],
+      [
+       "4R, 4L",
+       "Lower paratracheal"
+      ],
+      [
+       "7",
+       "Subcarinal"
+      ],
+      [
+       "8U, 8M, 8Lo",
+       "Upper, middle and lower thoracic paraesophageal"
+      ],
+      [
+       "9R, 9L",
+       "Pulmonary ligament"
+      ],
+      [
+       "15",
+       "Diaphragmatic"
+      ],
+      [
+       "16",
+       "Paracardial"
+      ],
+      [
+       "17",
+       "Left gastric"
+      ],
+      [
+       "18",
+       "Common hepatic"
+      ],
+      [
+       "19",
+       "Splenic artery"
+      ],
+      [
+       "20",
+       "Coeliac"
+      ]
+     ]
+    },
+    {
+     "caption": "Most often involved for this location",
+     "head": [
+      "Nodes",
+      "How often"
+     ],
+     "rows": [
+      [
+       "Right recurrent laryngeal nerve (2R)",
+       "23%"
+      ],
+      [
+       "Right cervical paraesophageal (1R)",
+       "24%"
+      ],
+      [
+       "Middle thoracic paraesophageal (8M)",
+       "23%"
+      ]
+     ]
+    },
+    {
+     "caption": "N categories",
+     "head": [
+      "N",
+      "Definition"
+     ],
+     "rows": [
+      [
+       "N1",
+       "1–2 regional nodes"
+      ],
+      [
+       "N2",
+       "3–6 regional nodes"
+      ],
+      [
+       "N3",
+       "7 or more regional nodes"
+      ]
+     ]
+    }
+   ],
+   "distant": "Supraclavicular and lateral neck nodes, and abdominal nodes beyond the coeliac axis (such as para-aortic), are distant.",
+   "notes": [
+    "N category counts positive regional nodes; which station is involved does not change it.",
+    "Location is by the tumour's epicentre. It is used for stage grouping of squamous cell carcinoma.",
+    "The Japanese (JES) classification groups stations by tumour location and treats some cervical nodes differently; this map follows AJCC/UICC."
+   ],
+   "source": "Station list: Radiopaedia, AJCC 8th edition oesophageal lymph node map (secondary). Location landmarks and N categories: Rice TW, Patil DT, Blackstone EH. 8th edition AJCC/UICC staging of cancers of the esophagus and esophagogastric junction. Ann Cardiothorac Surg 2017;6:119–30 (PMC full text). Common sites by location: Matsuda S et al. Lymph node metastatic patterns and the development of multidisciplinary treatment for esophageal cancer. Dis Esophagus 2023 (doad006), citing the Hagens systematic review.",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5387145/",
+   "secondary": true,
+   "checked": "2026-12-28"
+  },
+  {
+   "id": "oeso-lower",
+   "group": "thorax",
+   "map": "oeso",
+   "order": 22,
+   "name": "Oesophagus: lower thoracic and oesophagogastric junction",
+   "use": "Lower thoracic: from the lower border of the inferior pulmonary vein to the stomach, including the oesophagogastric junction. The regional set is the same for every location; the location changes where spread is most common.",
+   "edition": "AJCC 8th edition (squamous cell carcinoma and adenocarcinoma)",
+   "legend": {
+    "n1": "Regional (N): from cervical level VI/VII down to the coeliac nodes, whatever the location",
+    "d": "Distant (M1)",
+    "hot": "Ring: most often involved for this location"
+   },
+   "nodes": [
+    [
+     "VI",
+     "n1"
+    ],
+    [
+     "VII",
+     "n1"
+    ],
+    [
+     "1R",
+     "n1"
+    ],
+    [
+     "1L",
+     "n1"
+    ],
+    [
+     "2R",
+     "n1"
+    ],
+    [
+     "2L",
+     "n1"
+    ],
+    [
+     "4R",
+     "n1"
+    ],
+    [
+     "4L",
+     "n1"
+    ],
+    [
+     "7",
+     "n1"
+    ],
+    [
+     "8U",
+     "n1"
+    ],
+    [
+     "8M",
+     "n1"
+    ],
+    [
+     "8Lo",
+     "n1"
+    ],
+    [
+     "9R",
+     "n1"
+    ],
+    [
+     "9L",
+     "n1"
+    ],
+    [
+     "15",
+     "n1"
+    ],
+    [
+     "16",
+     "n1"
+    ],
+    [
+     "17",
+     "n1"
+    ],
+    [
+     "18",
+     "n1"
+    ],
+    [
+     "19",
+     "n1"
+    ],
+    [
+     "20",
+     "n1"
+    ],
+    [
+     "SCV",
+     "d"
+    ],
+    [
+     "cSCV",
+     "d"
+    ],
+    [
+     "PAO",
+     "d"
+    ]
+   ],
+   "hot": [
+    "17",
+    "8Lo"
+   ],
+   "tumour": "<rect class=\"tum\" x=\"160\" y=\"214\" width=\"22\" height=\"86\" rx=\"8\"/>",
+   "tables": [
+    {
+     "caption": "Regional stations (AJCC 8th map)",
+     "head": [
+      "Station",
+      "Name"
+     ],
+     "rows": [
+      [
+       "VI, VII",
+       "Cervical periesophageal: anterior central neck (VI), anterior superior mediastinum (VII)"
+      ],
+      [
+       "1R, 1L",
+       "Lower cervical paratracheal"
+      ],
+      [
+       "2R, 2L",
+       "Upper paratracheal"
+      ],
+      [
+       "4R, 4L",
+       "Lower paratracheal"
+      ],
+      [
+       "7",
+       "Subcarinal"
+      ],
+      [
+       "8U, 8M, 8Lo",
+       "Upper, middle and lower thoracic paraesophageal"
+      ],
+      [
+       "9R, 9L",
+       "Pulmonary ligament"
+      ],
+      [
+       "15",
+       "Diaphragmatic"
+      ],
+      [
+       "16",
+       "Paracardial"
+      ],
+      [
+       "17",
+       "Left gastric"
+      ],
+      [
+       "18",
+       "Common hepatic"
+      ],
+      [
+       "19",
+       "Splenic artery"
+      ],
+      [
+       "20",
+       "Coeliac"
+      ]
+     ]
+    },
+    {
+     "caption": "Most often involved for this location",
+     "head": [
+      "Nodes",
+      "How often"
+     ],
+     "rows": [
+      [
+       "Left gastric artery (17)",
+       "28%"
+      ],
+      [
+       "Lower thoracic paraesophageal (8Lo)",
+       "23%"
+      ]
+     ]
+    },
+    {
+     "caption": "N categories",
+     "head": [
+      "N",
+      "Definition"
+     ],
+     "rows": [
+      [
+       "N1",
+       "1–2 regional nodes"
+      ],
+      [
+       "N2",
+       "3–6 regional nodes"
+      ],
+      [
+       "N3",
+       "7 or more regional nodes"
+      ]
+     ]
+    }
+   ],
+   "distant": "Supraclavicular and lateral neck nodes, and abdominal nodes beyond the coeliac axis (such as para-aortic), are distant.",
+   "notes": [
+    "N category counts positive regional nodes; which station is involved does not change it.",
+    "Location is by the tumour's epicentre. It is used for stage grouping of squamous cell carcinoma.",
+    "The Japanese (JES) classification groups stations by tumour location and treats some cervical nodes differently; this map follows AJCC/UICC."
+   ],
+   "source": "Station list: Radiopaedia, AJCC 8th edition oesophageal lymph node map (secondary). Location landmarks and N categories: Rice TW, Patil DT, Blackstone EH. 8th edition AJCC/UICC staging of cancers of the esophagus and esophagogastric junction. Ann Cardiothorac Surg 2017;6:119–30 (PMC full text). Common sites by location: Matsuda S et al. Lymph node metastatic patterns and the development of multidisciplinary treatment for esophageal cancer. Dis Esophagus 2023 (doad006), citing the Hagens systematic review.",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5387145/",
+   "secondary": true,
+   "checked": "2026-12-28"
+  },
+  {
+   "id": "stomach",
+   "group": "gi",
+   "map": "stomach",
+   "order": 30,
+   "name": "Stomach (JGCA station numbers)",
+   "use": "Perigastric nodes and those along the coeliac branches (stations 1 to 12) are regional; retropancreatic, mesenteric, middle colic and para-aortic nodes are distant.",
+   "edition": "AJCC 8th edition / UICC 8th edition; JGCA station numbers",
+   "legend": {
+    "n1": "Regional (N)",
+    "d": "Distant (M1)"
+   },
+   "variants": [
+    {
+     "name": "AJCC / UICC",
+     "nodes": [
+      [
+       "1",
+       "n1"
+      ],
+      [
+       "2",
+       "n1"
+      ],
+      [
+       "3",
+       "n1"
+      ],
+      [
+       "4",
+       "n1"
+      ],
+      [
+       "5",
+       "n1"
+      ],
+      [
+       "6",
+       "n1"
+      ],
+      [
+       "7",
+       "n1"
+      ],
+      [
+       "8",
+       "n1"
+      ],
+      [
+       "9",
+       "n1"
+      ],
+      [
+       "10",
+       "n1"
+      ],
+      [
+       "11",
+       "n1"
+      ],
+      [
+       "12",
+       "n1"
+      ],
+      [
+       "13",
+       "d"
+      ],
+      [
+       "14v",
+       "d"
+      ],
+      [
+       "15",
+       "d"
+      ],
+      [
+       "16",
+       "d"
+      ]
+     ]
+    },
+    {
+     "name": "Japanese (JGCA)",
+     "nodes": [
+      [
+       "1",
+       "n1"
+      ],
+      [
+       "2",
+       "n1"
+      ],
+      [
+       "3",
+       "n1"
+      ],
+      [
+       "4",
+       "n1"
+      ],
+      [
+       "5",
+       "n1"
+      ],
+      [
+       "6",
+       "n1"
+      ],
+      [
+       "7",
+       "n1"
+      ],
+      [
+       "8",
+       "n1"
+      ],
+      [
+       "9",
+       "n1"
+      ],
+      [
+       "10",
+       "n1"
+      ],
+      [
+       "11",
+       "n1"
+      ],
+      [
+       "12",
+       "n1"
+      ],
+      [
+       "14v",
+       "n1"
+      ],
+      [
+       "13",
+       "d"
+      ],
+      [
+       "15",
+       "d"
+      ],
+      [
+       "16",
+       "d"
+      ]
+     ]
+    }
+   ],
+   "tables": [
+    {
+     "caption": "JGCA stations",
+     "head": [
+      "Station",
+      "Name"
+     ],
+     "rows": [
+      [
+       "1, 2",
+       "Right and left paracardial"
+      ],
+      [
+       "3, 4",
+       "Lesser and greater curvature"
+      ],
+      [
+       "5, 6",
+       "Suprapyloric and infrapyloric"
+      ],
+      [
+       "7",
+       "Left gastric artery"
+      ],
+      [
+       "8",
+       "Common hepatic artery"
+      ],
+      [
+       "9",
+       "Coeliac artery"
+      ],
+      [
+       "10",
+       "Splenic hilum"
+      ],
+      [
+       "11",
+       "Splenic artery"
+      ],
+      [
+       "12",
+       "Hepatoduodenal ligament"
+      ],
+      [
+       "13",
+       "Posterior surface of the pancreatic head"
+      ],
+      [
+       "14v",
+       "Superior mesenteric vein"
+      ],
+      [
+       "15",
+       "Middle colic"
+      ],
+      [
+       "16",
+       "Para-aortic"
+      ]
+     ]
+    }
+   ],
+   "distant": "AJCC/UICC: retropancreatic, pancreaticoduodenal (peripancreatic), superior mesenteric, middle colic, para-aortic and retroperitoneal nodes are distant (M1).",
+   "notes": [
+    "The two systems differ at station 14v: JGCA counts it as regional, AJCC/UICC as distant (superior mesenteric). Use the switch above the drawing.",
+    "N category counts positive regional nodes (pN1 to pN3b), not stations.",
+    "JGCA adds some lower mediastinal and diaphragmatic stations as regional when the tumour invades the oesophagus."
+   ],
+   "source": "AJCC 8th regional and non-regional lists: ICCR Carcinoma of the Stomach dataset, lymph node notes (secondary). JGCA stations and the 1–12 plus 14v rule: Rosa F et al. Classification of nodal stations in gastric cancer. Transl Gastroenterol Hepatol 2017;2:2 (PMC full text).",
+   "url": "https://www.iccr-cancer.org/datasets/docs/iccr-stomach2-lns",
+   "secondary": true,
+   "checked": "2026-12-28"
+  },
+  {
+   "id": "colon",
+   "group": "gi",
+   "map": "colon",
+   "order": 31,
+   "name": "Colon",
+   "use": "Pericolic nodes and nodes along the arteries that supply the tumour's segment are regional; nodes of other segments and para-aortic nodes are distant.",
+   "edition": "AJCC 8th edition, as in the CAP colorectal protocol 2025 (AJCC Version 9 for colon starts on 1 Jan 2027; its summary of changes names no change to colon regional nodes)",
+   "legend": {
+    "n1": "Regional (N) for this segment",
+    "d": "Distant (M1): non-regional for this segment"
+   },
+   "variants": [
+    {
+     "name": "Caecum / ascending",
+     "tumour": "<circle class=\"tum\" cx=\"70\" cy=\"210\" r=\"12\"/>",
+     "nodes": [
+      [
+       "PCa",
+       "n1"
+      ],
+      [
+       "IC",
+       "n1"
+      ],
+      [
+       "RC",
+       "n1"
+      ],
+      [
+       "MC",
+       "n1"
+      ],
+      [
+       "LC",
+       "d"
+      ],
+      [
+       "SG",
+       "d"
+      ],
+      [
+       "IMA",
+       "d"
+      ],
+      [
+       "SR",
+       "d"
+      ],
+      [
+       "PAO",
+       "d"
+      ]
+     ]
+    },
+    {
+     "name": "Transverse",
+     "tumour": "<circle class=\"tum\" cx=\"160\" cy=\"88\" r=\"12\"/>",
+     "nodes": [
+      [
+       "PCt",
+       "n1"
+      ],
+      [
+       "MC",
+       "n1"
+      ],
+      [
+       "IC",
+       "d"
+      ],
+      [
+       "RC",
+       "d"
+      ],
+      [
+       "LC",
+       "d"
+      ],
+      [
+       "SG",
+       "d"
+      ],
+      [
+       "IMA",
+       "d"
+      ],
+      [
+       "SR",
+       "d"
+      ],
+      [
+       "PAO",
+       "d"
+      ]
+     ]
+    },
+    {
+     "name": "Descending",
+     "tumour": "<circle class=\"tum\" cx=\"278\" cy=\"180\" r=\"12\"/>",
+     "nodes": [
+      [
+       "PCd",
+       "n1"
+      ],
+      [
+       "LC",
+       "n1"
+      ],
+      [
+       "IMA",
+       "n1"
+      ],
+      [
+       "SG",
+       "n1"
+      ],
+      [
+       "IC",
+       "d"
+      ],
+      [
+       "RC",
+       "d"
+      ],
+      [
+       "MC",
+       "d"
+      ],
+      [
+       "SR",
+       "d"
+      ],
+      [
+       "PAO",
+       "d"
+      ]
+     ]
+    },
+    {
+     "name": "Sigmoid",
+     "tumour": "<circle class=\"tum\" cx=\"214\" cy=\"312\" r=\"12\"/>",
+     "nodes": [
+      [
+       "PCs",
+       "n1"
+      ],
+      [
+       "SG",
+       "n1"
+      ],
+      [
+       "IMA",
+       "n1"
+      ],
+      [
+       "SR",
+       "n1"
+      ],
+      [
+       "IC",
+       "d"
+      ],
+      [
+       "RC",
+       "d"
+      ],
+      [
+       "MC",
+       "d"
+      ],
+      [
+       "LC",
+       "d"
+      ],
+      [
+       "PAO",
+       "d"
+      ]
+     ]
+    }
+   ],
+   "tables": [
+    {
+     "caption": "Regional nodes by segment",
+     "head": [
+      "Segment",
+      "Regional nodes"
+     ],
+     "rows": [
+      [
+       "Caecum",
+       "Pericolic, ileocolic, right colic"
+      ],
+      [
+       "Ascending",
+       "Pericolic, ileocolic, right colic, right branch of middle colic"
+      ],
+      [
+       "Hepatic flexure",
+       "Pericolic, ileocolic, middle colic, right colic"
+      ],
+      [
+       "Transverse",
+       "Pericolic, middle colic"
+      ],
+      [
+       "Splenic flexure",
+       "Pericolic, middle colic, left colic"
+      ],
+      [
+       "Descending",
+       "Pericolic, left colic, inferior mesenteric, sigmoid"
+      ],
+      [
+       "Sigmoid",
+       "Pericolic, sigmoid, inferior mesenteric, superior rectal"
+      ],
+      [
+       "Rectosigmoid",
+       "Pericolic, sigmoid, superior rectal"
+      ]
+     ]
+    },
+    {
+     "caption": "N categories",
+     "head": [
+      "N",
+      "Definition"
+     ],
+     "rows": [
+      [
+       "N1a",
+       "1 regional node"
+      ],
+      [
+       "N1b",
+       "2–3 regional nodes"
+      ],
+      [
+       "N1c",
+       "No positive nodes, but tumour deposits"
+      ],
+      [
+       "N2a",
+       "4–6 regional nodes"
+      ],
+      [
+       "N2b",
+       "7 or more regional nodes"
+      ]
+     ]
+    }
+   ],
+   "distant": "Metastasis to any non-regional node (for example para-aortic, or nodes of another segment) is distant (M1).",
+   "notes": [
+    "A tumour spanning two segments takes the regional nodes of both.",
+    "From 1 Jan 2027, AJCC Version 9 reweights T and N in new colon and rectal stage groups and adds tumour deposits to them; the N definitions above are from the current protocol."
+   ],
+   "source": "CAP Protocol for Colon and Rectum, version 4.4.0.1 (September 2025), Explanatory Note E (AJCC 8th edition). Version 9 dates: AJCC Version 9 Colon and Rectal Cancer Staging: Summary of Major Changes (Chang GJ).",
+   "url": "https://documents.cap.org/protocols/ColoRectal_4.4.0.1.REL_CAPCP.pdf",
+   "secondary": false,
+   "checked": "2026-12-28"
+  },
+  {
+   "id": "rectum",
+   "group": "gi",
+   "map": "pelvis",
+   "order": 32,
+   "name": "Rectum (AJCC Version 9, from 1 Jan 2027)",
+   "use": "Mesorectal, superior rectal, inferior mesenteric, internal iliac and obturator nodes are regional; external and common iliac nodes are distant.",
+   "edition": "AJCC Version 9, for rectal cancers diagnosed from 1 January 2027",
+   "legend": {
+    "n1": "Regional (N)",
+    "x": "Regional only if the tumour involves the distal anal canal",
+    "d": "Distant (M1)"
+   },
+   "nodes": [
+    [
+     "MR",
+     "n1"
+    ],
+    [
+     "SR",
+     "n1"
+    ],
+    [
+     "IMA",
+     "n1"
+    ],
+    [
+     "IIR",
+     "n1"
+    ],
+    [
+     "IIL",
+     "n1"
+    ],
+    [
+     "OBR",
+     "n1"
+    ],
+    [
+     "OBL",
+     "n1"
+    ],
+    [
+     "ISR",
+     "x"
+    ],
+    [
+     "ISL",
+     "x"
+    ],
+    [
+     "IDR",
+     "x"
+    ],
+    [
+     "IDL",
+     "x"
+    ],
+    [
+     "EIR",
+     "d"
+    ],
+    [
+     "EIL",
+     "d"
+    ],
+    [
+     "CIR",
+     "d"
+    ],
+    [
+     "CIL",
+     "d"
+    ],
+    [
+     "PAO",
+     "d"
+    ]
+   ],
+   "extra": "<rect class=\"of\" x=\"168\" y=\"296\" width=\"18\" height=\"96\" rx=\"8\"/><text class=\"lx\" x=\"160\" y=\"384\" text-anchor=\"end\">rectum</text>",
+   "tumour": "<circle class=\"tum\" cx=\"177\" cy=\"340\" r=\"11\"/>",
+   "tables": [
+    {
+     "caption": "Regional nodes",
+     "head": [
+      "Group",
+      "Nodes"
+     ],
+     "rows": [
+      [
+       "Mesorectal",
+       "Mesorectal (perirectal), inferior rectal"
+      ],
+      [
+       "Along the vessels",
+       "Superior rectal, inferior mesenteric"
+      ],
+      [
+       "Lateral pelvic",
+       "Internal iliac and obturator (obturator named as regional in Version 9)"
+      ],
+      [
+       "Inguinal",
+       "Only when the tumour involves the distal anal canal"
+      ]
+     ]
+    },
+    {
+     "caption": "N categories",
+     "head": [
+      "N",
+      "Definition"
+     ],
+     "rows": [
+      [
+       "N1a",
+       "1 regional node"
+      ],
+      [
+       "N1b",
+       "2–3 regional nodes"
+      ],
+      [
+       "N1c",
+       "No positive nodes, but tumour deposits"
+      ],
+      [
+       "N2a",
+       "4–6 regional nodes"
+      ],
+      [
+       "N2b",
+       "7 or more regional nodes"
+      ]
+     ]
+    }
+   ],
+   "distant": "External iliac and common iliac nodes are distant (M1), as are para-aortic and other non-regional nodes.",
+   "notes": [
+    "Version 9 also records whether the tumour lies above, across or below the peritoneal reflection.",
+    "The N categories above are the 8th edition ones; the Version 9 summary describes reweighted stage groups but no new N definitions.",
+    "Until 31 Dec 2026 the AJCC 8th edition applies; its rectal list (CAP 2025) names mesorectal, superior rectal, inferior mesenteric, internal iliac and inferior rectal nodes, and calls external and common iliac nodes distant."
+   ],
+   "source": "AJCC Version 9 Colon and Rectal Cancer Staging: Summary of Major Changes (Chang GJ, for the AJCC Version 9 Colon and Rectum Expert Panel), effective 1 Jan 2027. N categories and 8th edition list: CAP colorectal protocol 4.4.0.1 (2025). The full Version 9 protocol was not read.",
+   "url": "https://www.facs.org/media/zpndtxpa/ajcc-v9-colon-and-rectum-cancer-staging-updates-summary-2027.pdf",
+   "secondary": true,
+   "checked": "2026-12-28"
+  },
+  {
+   "id": "anus",
+   "group": "gi",
+   "map": "pelvis",
+   "order": 33,
+   "name": "Anal canal (AJCC Version 9)",
+   "use": "Inguinal, mesorectal, superior rectal, internal iliac and obturator nodes are N1a; external iliac nodes are N1b; both together are N1c.",
+   "edition": "AJCC Version 9 (2023)",
+   "legend": {
+    "n1": "N1a: inguinal, mesorectal, superior rectal, internal iliac, obturator",
+    "n2": "N1b: external iliac (N1c if with any N1a node)",
+    "d": "Distant (M1)"
+   },
+   "nodes": [
+    [
+     "ISR",
+     "n1"
+    ],
+    [
+     "ISL",
+     "n1"
+    ],
+    [
+     "IDR",
+     "n1"
+    ],
+    [
+     "IDL",
+     "n1"
+    ],
+    [
+     "MR",
+     "n1"
+    ],
+    [
+     "SR",
+     "n1"
+    ],
+    [
+     "IIR",
+     "n1"
+    ],
+    [
+     "IIL",
+     "n1"
+    ],
+    [
+     "OBR",
+     "n1"
+    ],
+    [
+     "OBL",
+     "n1"
+    ],
+    [
+     "EIR",
+     "n2"
+    ],
+    [
+     "EIL",
+     "n2"
+    ],
+    [
+     "CIR",
+     "d"
+    ],
+    [
+     "CIL",
+     "d"
+    ],
+    [
+     "PAO",
+     "d"
+    ]
+   ],
+   "extra": "<rect class=\"of\" x=\"168\" y=\"296\" width=\"18\" height=\"80\" rx=\"8\"/><rect class=\"of\" x=\"171\" y=\"374\" width=\"12\" height=\"22\" rx=\"5\"/><text class=\"lx\" x=\"160\" y=\"396\" text-anchor=\"end\">anal canal</text>",
+   "tumour": "<circle class=\"tum\" cx=\"177\" cy=\"384\" r=\"9\"/>",
+   "tables": [
+    {
+     "caption": "N categories",
+     "head": [
+      "N",
+      "Definition"
+     ],
+     "rows": [
+      [
+       "N1a",
+       "Inguinal, mesorectal, superior rectal, internal iliac or obturator (obturator added in Version 9)"
+      ],
+      [
+       "N1b",
+       "External iliac"
+      ],
+      [
+       "N1c",
+       "External iliac with any N1a node"
+      ]
+     ]
+    }
+   ],
+   "distant": "Common iliac, para-aortic and other non-regional nodes are distant (M1).",
+   "notes": [
+    "Nodal drainage of the lower anal canal runs to the inguinal nodes, which is why they are regional here but not for most rectal cancers."
+   ],
+   "source": "NCI PDQ Anal Cancer Treatment, health professional version (updated 12 Feb 2025), Table 5 (AJCC 8th N categories). Version 9 changes: AJCC Anus Version 9 webinar slides (2023), which state that N1a now includes obturator nodes. The Version 9 protocol itself was not read.",
+   "url": "https://www.cancer.gov/types/anal/hp/anal-treatment-pdq",
+   "secondary": true,
+   "checked": "2026-12-28"
+  },
+  {
+   "id": "cervix",
+   "group": "gyn",
+   "map": "pelvis",
+   "order": 40,
+   "name": "Cervix (FIGO 2018; AJCC Version 9)",
+   "use": "Pelvic nodes are IIIC1 (N1); para-aortic nodes are IIIC2 (N2); inguinal nodes count as distant in TNM.",
+   "edition": "FIGO 2018 (kept in the 2025 update); AJCC Version 9 (2021)",
+   "legend": {
+    "n1": "IIIC1 / N1: pelvic nodes",
+    "n2": "IIIC2 / N2: para-aortic nodes",
+    "d": "IVB / M1: inguinal and other distant nodes"
+   },
+   "nodes": [
+    [
+     "CIR",
+     "n1"
+    ],
+    [
+     "CIL",
+     "n1"
+    ],
+    [
+     "EIR",
+     "n1"
+    ],
+    [
+     "EIL",
+     "n1"
+    ],
+    [
+     "IIR",
+     "n1"
+    ],
+    [
+     "IIL",
+     "n1"
+    ],
+    [
+     "OBR",
+     "n1"
+    ],
+    [
+     "OBL",
+     "n1"
+    ],
+    [
+     "PM",
+     "n1"
+    ],
+    [
+     "PS",
+     "n1"
+    ],
+    [
+     "PC",
+     "n2"
+    ],
+    [
+     "IAC",
+     "n2"
+    ],
+    [
+     "PAO",
+     "n2"
+    ],
+    [
+     "PRA",
+     "n2"
+    ],
+    [
+     "PREC",
+     "n2"
+    ],
+    [
+     "ISR",
+     "d"
+    ],
+    [
+     "ISL",
+     "d"
+    ],
+    [
+     "IDR",
+     "d"
+    ],
+    [
+     "IDL",
+     "d"
+    ],
+    [
+     "ABV",
+     "d"
+    ]
+   ],
+   "extra": "<ellipse class=\"of\" cx=\"178\" cy=\"318\" rx=\"22\" ry=\"17\"/><rect class=\"of\" x=\"170\" y=\"332\" width=\"16\" height=\"16\" rx=\"5\"/><ellipse class=\"of\" cx=\"140\" cy=\"312\" rx=\"8\" ry=\"5\"/><ellipse class=\"of\" cx=\"216\" cy=\"312\" rx=\"8\" ry=\"5\"/><path class=\"o\" d=\"M156,314 L148,312 M200,314 L208,312\"/>",
+   "tumour": "<circle class=\"tum\" cx=\"178\" cy=\"340\" r=\"9\"/>",
+   "tables": [
+    {
+     "caption": "Nodal stages",
+     "head": [
+      "Stage",
+      "Definition"
+     ],
+     "rows": [
+      [
+       "IIIC",
+       "Pelvic and/or para-aortic node metastasis, whatever the tumour size and extent (micrometastases included); add r (imaging) or p (pathology)"
+      ],
+      [
+       "IIIC1 / N1",
+       "Pelvic nodes only (N1mi micrometastasis, N1a macrometastasis)"
+      ],
+      [
+       "IIIC2 / N2",
+       "Para-aortic nodes, with or without pelvic nodes (N2mi, N2a)"
+      ],
+      [
+       "M1",
+       "TNM: includes inguinal nodes, intraperitoneal disease, lung, liver or bone; excludes pelvic or para-aortic nodes and vagina"
+      ]
+     ]
+    }
+   ],
+   "distant": "Inguinal nodes and nodes above the diaphragm are distant (TNM M1, FIGO IVB). FIGO 2018 itself does not mention inguinal nodes.",
+   "notes": [
+    "FIGO describes spread first to the obturator, external and internal iliac nodes and then to the common iliac nodes.",
+    "Parametrial and presacral nodes are drawn as pelvic nodes; FIGO's text does not list them by name.",
+    "Isolated tumour cells do not change the stage."
+   ],
+   "source": "Bhatla N et al. Revised FIGO staging for carcinoma of the cervix uteri. Int J Gynecol Obstet 2019, as given in the FIGO 2021 update (PMC full text). AJCC Version 9 N1/N2: AJCC Cervix Uteri Version 9 webinar (2023). M1 wording (inguinal nodes): Radiopaedia, cervical cancer staging (secondary).",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9298213/",
+   "secondary": true,
+   "checked": "2026-12-28"
+  },
+  {
+   "id": "endometrium",
+   "group": "gyn",
+   "map": "pelvis",
+   "order": 41,
+   "name": "Endometrium (FIGO 2023)",
+   "use": "Pelvic nodes are IIIC1; para-aortic nodes up to the renal vessels are IIIC2; nodes above the renal vessels are IVC.",
+   "edition": "FIGO 2023",
+   "legend": {
+    "n1": "IIIC1: pelvic nodes",
+    "n2": "IIIC2: para-aortic nodes up to the renal vessels",
+    "d": "IVC: nodes above the renal vessels and other distant nodes"
+   },
+   "nodes": [
+    [
+     "CIR",
+     "n1"
+    ],
+    [
+     "CIL",
+     "n1"
+    ],
+    [
+     "EIR",
+     "n1"
+    ],
+    [
+     "EIL",
+     "n1"
+    ],
+    [
+     "IIR",
+     "n1"
+    ],
+    [
+     "IIL",
+     "n1"
+    ],
+    [
+     "OBR",
+     "n1"
+    ],
+    [
+     "OBL",
+     "n1"
+    ],
+    [
+     "PM",
+     "n1"
+    ],
+    [
+     "PS",
+     "n1"
+    ],
+    [
+     "PC",
+     "n2"
+    ],
+    [
+     "IAC",
+     "n2"
+    ],
+    [
+     "PAO",
+     "n2"
+    ],
+    [
+     "PRA",
+     "n2"
+    ],
+    [
+     "PREC",
+     "n2"
+    ],
+    [
+     "ARV",
+     "d"
+    ],
+    [
+     "ISR",
+     "d"
+    ],
+    [
+     "ISL",
+     "d"
+    ],
+    [
+     "IDR",
+     "d"
+    ],
+    [
+     "IDL",
+     "d"
+    ],
+    [
+     "ABV",
+     "d"
+    ]
+   ],
+   "extra": "<ellipse class=\"of\" cx=\"178\" cy=\"318\" rx=\"22\" ry=\"17\"/><rect class=\"of\" x=\"170\" y=\"332\" width=\"16\" height=\"16\" rx=\"5\"/><ellipse class=\"of\" cx=\"140\" cy=\"312\" rx=\"8\" ry=\"5\"/><ellipse class=\"of\" cx=\"216\" cy=\"312\" rx=\"8\" ry=\"5\"/><path class=\"o\" d=\"M156,314 L148,312 M200,314 L208,312\"/><path class=\"cut\" d=\"M60,82 L290,82\"/><text class=\"lx\" x=\"290\" y=\"96\" text-anchor=\"end\">renal vessels</text>",
+   "tumour": "<circle class=\"tum\" cx=\"178\" cy=\"316\" r=\"10\"/>",
+   "tables": [
+    {
+     "caption": "Nodal stages (FIGO 2023)",
+     "head": [
+      "Stage",
+      "Definition"
+     ],
+     "rows": [
+      [
+       "IIIC1i / IIIC1ii",
+       "Pelvic nodes: micrometastasis / macrometastasis"
+      ],
+      [
+       "IIIC2i / IIIC2ii",
+       "Para-aortic nodes up to the renal vessels, with or without pelvic nodes: micrometastasis / macrometastasis"
+      ],
+      [
+       "IVC",
+       "Distant metastasis, including any extra- or intra-abdominal nodes above the renal vessels, lung, liver, brain, bone"
+      ]
+     ]
+    }
+   ],
+   "distant": "Nodes above the renal vessels and any extra-abdominal nodes are IVC. FIGO 2009 named inguinal nodes in IVB; the 2023 table speaks of nodes above the renal vessels and extra-abdominal nodes, so inguinal nodes are drawn as distant.",
+   "notes": [
+    "Micrometastasis is 0.2–2 mm and/or over 200 cells; macrometastasis over 2 mm. Isolated tumour cells do not upstage (pN0(i+))."
+   ],
+   "source": "Berek JS et al. FIGO staging of endometrial cancer: 2023. Int J Gynecol Obstet 2023;162:383–94 (PMC full text).",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10482588/",
+   "secondary": false,
+   "checked": "2026-12-28"
+  },
+  {
+   "id": "ovary",
+   "group": "gyn",
+   "map": "pelvis",
+   "order": 42,
+   "name": "Ovary, fallopian tube and peritoneum (FIGO 2014)",
+   "use": "Pelvic and para-aortic (retroperitoneal) nodes alone are IIIA1; inguinal nodes and nodes outside the abdomen are IVB.",
+   "edition": "FIGO 2014 (kept in the 2021 and 2025 updates)",
+   "legend": {
+    "n1": "IIIA1: retroperitoneal nodes (pelvic or para-aortic)",
+    "d": "IVB: inguinal and extra-abdominal nodes"
+   },
+   "nodes": [
+    [
+     "CIR",
+     "n1"
+    ],
+    [
+     "CIL",
+     "n1"
+    ],
+    [
+     "EIR",
+     "n1"
+    ],
+    [
+     "EIL",
+     "n1"
+    ],
+    [
+     "IIR",
+     "n1"
+    ],
+    [
+     "IIL",
+     "n1"
+    ],
+    [
+     "OBR",
+     "n1"
+    ],
+    [
+     "OBL",
+     "n1"
+    ],
+    [
+     "PS",
+     "n1"
+    ],
+    [
+     "PC",
+     "n1"
+    ],
+    [
+     "IAC",
+     "n1"
+    ],
+    [
+     "PAO",
+     "n1"
+    ],
+    [
+     "PRA",
+     "n1"
+    ],
+    [
+     "PREC",
+     "n1"
+    ],
+    [
+     "ARV",
+     "n1"
+    ],
+    [
+     "ISR",
+     "d"
+    ],
+    [
+     "ISL",
+     "d"
+    ],
+    [
+     "IDR",
+     "d"
+    ],
+    [
+     "IDL",
+     "d"
+    ],
+    [
+     "ABV",
+     "d"
+    ]
+   ],
+   "extra": "<ellipse class=\"of\" cx=\"178\" cy=\"318\" rx=\"22\" ry=\"17\"/><rect class=\"of\" x=\"170\" y=\"332\" width=\"16\" height=\"16\" rx=\"5\"/><ellipse class=\"of\" cx=\"140\" cy=\"312\" rx=\"8\" ry=\"5\"/><ellipse class=\"of\" cx=\"216\" cy=\"312\" rx=\"8\" ry=\"5\"/><path class=\"o\" d=\"M156,314 L148,312 M200,314 L208,312\"/>",
+   "tumour": "<circle class=\"tum\" cx=\"216\" cy=\"312\" r=\"9\"/>",
+   "tables": [
+    {
+     "caption": "Nodal stages",
+     "head": [
+      "Stage",
+      "Definition"
+     ],
+     "rows": [
+      [
+       "IIIA1(i)",
+       "Positive retroperitoneal nodes only, metastasis up to 10 mm"
+      ],
+      [
+       "IIIA1(ii)",
+       "Positive retroperitoneal nodes only, metastasis over 10 mm"
+      ],
+      [
+       "IIIA2 to IIIC",
+       "Peritoneal disease beyond the pelvis, with or without positive nodes"
+      ],
+      [
+       "IVB",
+       "Parenchymal metastases and extra-abdominal disease, including inguinal nodes and nodes outside the abdominal cavity"
+      ]
+     ]
+    }
+   ],
+   "distant": "Inguinal nodes and nodes outside the abdominal cavity are IVB.",
+   "notes": [
+    "The 10 mm cut-off in IIIA1 refers to the size of the metastasis, not of the node.",
+    "Once there is peritoneal disease beyond the pelvis, positive nodes no longer change the substage."
+   ],
+   "source": "Prat J. Staging classification for cancer of the ovary, fallopian tube, and peritoneum. Int J Gynecol Obstet 2014;124:1–5, as given in Berek JS et al. Cancer of the ovary, fallopian tube, and peritoneum: 2021 update (PMC full text).",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9298325/",
+   "secondary": false,
+   "checked": "2026-12-28"
+  },
+  {
+   "id": "vulva",
+   "group": "gyn",
+   "map": "pelvis",
+   "order": 43,
+   "name": "Vulva (FIGO 2021)",
+   "use": "Inguinal and femoral nodes are the regional nodes (stage III, or IVA if fixed or ulcerated); pelvic nodes count as distant.",
+   "edition": "FIGO 2021 (an AJCC Version 9 vulva chapter, 2024, also exists; not read)",
+   "legend": {
+    "n1": "Regional: inguinal and femoral (III, or IVA if fixed or ulcerated)",
+    "d": "Distant (IVB / M1), including pelvic nodes"
+   },
+   "nodes": [
+    [
+     "ISR",
+     "n1"
+    ],
+    [
+     "ISL",
+     "n1"
+    ],
+    [
+     "IDR",
+     "n1"
+    ],
+    [
+     "IDL",
+     "n1"
+    ],
+    [
+     "CIR",
+     "d"
+    ],
+    [
+     "CIL",
+     "d"
+    ],
+    [
+     "EIR",
+     "d"
+    ],
+    [
+     "EIL",
+     "d"
+    ],
+    [
+     "IIR",
+     "d"
+    ],
+    [
+     "IIL",
+     "d"
+    ],
+    [
+     "OBR",
+     "d"
+    ],
+    [
+     "OBL",
+     "d"
+    ],
+    [
+     "PC",
+     "d"
+    ],
+    [
+     "IAC",
+     "d"
+    ],
+    [
+     "PAO",
+     "d"
+    ],
+    [
+     "PRA",
+     "d"
+    ],
+    [
+     "PREC",
+     "d"
+    ],
+    [
+     "ABV",
+     "d"
+    ]
+   ],
+   "extra": "<ellipse class=\"of\" cx=\"178\" cy=\"398\" rx=\"12\" ry=\"14\"/><text class=\"lx\" x=\"160\" y=\"416\" text-anchor=\"end\">vulva</text>",
+   "tumour": "<circle class=\"tum\" cx=\"178\" cy=\"398\" r=\"8\"/>",
+   "tables": [
+    {
+     "caption": "Nodal stages (FIGO 2021)",
+     "head": [
+      "Stage",
+      "Definition"
+     ],
+     "rows": [
+      [
+       "IIIA",
+       "Regional node metastases up to 5 mm (or upper two-thirds of urethra or vagina, bladder or rectal mucosa)"
+      ],
+      [
+       "IIIB",
+       "Regional node metastases over 5 mm"
+      ],
+      [
+       "IIIC",
+       "Regional node metastases with extracapsular spread"
+      ],
+      [
+       "IVA",
+       "Fixed or ulcerated regional nodes (or fixed to pelvic bone)"
+      ],
+      [
+       "IVB",
+       "Distant metastases"
+      ]
+     ]
+    }
+   ],
+   "distant": "Pelvic node metastasis is distant (IVB in FIGO 2009, M1 in TNM). The 2021 table does not name pelvic nodes.",
+   "notes": [
+    "Node size follows the micro/macrometastasis rules used for cervix; isolated tumour cells do not count."
+   ],
+   "source": "Olawaiye AB et al. FIGO staging for carcinoma of the vulva: 2021 revision. Int J Gynecol Obstet 2021;155:43–7 (PMC full text).",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9290586/",
+   "secondary": false,
+   "checked": "2026-12-28"
+  },
+  {
+   "id": "bladder",
+   "group": "uro",
+   "map": "pelvis",
+   "order": 50,
+   "name": "Bladder",
+   "use": "Nodes in the true pelvis are N1 (one) or N2 (more than one); common iliac nodes are N3; nodes beyond the common iliacs are M1a.",
+   "edition": "AJCC 8th edition",
+   "legend": {
+    "n1": "True pelvis: N1 if one node, N2 if more",
+    "n3": "N3: common iliac",
+    "d": "M1a: beyond the common iliacs"
+   },
+   "nodes": [
+    [
+     "PV",
+     "n1"
+    ],
+    [
+     "EIR",
+     "n1"
+    ],
+    [
+     "EIL",
+     "n1"
+    ],
+    [
+     "IIR",
+     "n1"
+    ],
+    [
+     "IIL",
+     "n1"
+    ],
+    [
+     "OBR",
+     "n1"
+    ],
+    [
+     "OBL",
+     "n1"
+    ],
+    [
+     "PS",
+     "n1"
+    ],
+    [
+     "CIR",
+     "n3"
+    ],
+    [
+     "CIL",
+     "n3"
+    ],
+    [
+     "PC",
+     "d"
+    ],
+    [
+     "IAC",
+     "d"
+    ],
+    [
+     "PAO",
+     "d"
+    ],
+    [
+     "PRA",
+     "d"
+    ],
+    [
+     "PREC",
+     "d"
+    ],
+    [
+     "ISR",
+     "d"
+    ],
+    [
+     "ISL",
+     "d"
+    ],
+    [
+     "IDR",
+     "d"
+    ],
+    [
+     "IDL",
+     "d"
+    ],
+    [
+     "ABV",
+     "d"
+    ]
+   ],
+   "extra": "<circle class=\"of\" cx=\"178\" cy=\"334\" r=\"22\"/><text class=\"lx\" x=\"206\" y=\"368\">bladder</text>",
+   "tumour": "<circle class=\"tum\" cx=\"190\" cy=\"328\" r=\"9\"/>",
+   "tables": [
+    {
+     "caption": "N and M categories",
+     "head": [
+      "Category",
+      "Definition"
+     ],
+     "rows": [
+      [
+       "N1",
+       "Single regional node in the true pelvis (perivesical, obturator, internal and external iliac, or sacral)"
+      ],
+      [
+       "N2",
+       "Multiple regional nodes in the true pelvis"
+      ],
+      [
+       "N3",
+       "Common iliac nodes"
+      ],
+      [
+       "M1a",
+       "Distant metastasis limited to nodes beyond the common iliacs"
+      ],
+      [
+       "M1b",
+       "Non-nodal distant metastases"
+      ]
+     ]
+    }
+   ],
+   "distant": "Para-aortic, paracaval, interaortocaval and other nodes above the common iliacs are M1a.",
+   "notes": [
+    "Sacral nodes include lateral sacral, presacral and sacral promontory (Gerota) nodes."
+   ],
+   "source": "NCI PDQ Bladder Cancer Treatment, health professional version (AJCC 8th edition N and M tables). Regional node list: SEER training module, bladder EOD regional nodes.",
+   "url": "https://www.cancer.gov/types/bladder/hp/bladder-treatment-pdq",
+   "secondary": false,
+   "checked": "2026-12-28"
+  },
+  {
+   "id": "prostate",
+   "group": "uro",
+   "map": "pelvis",
+   "order": 51,
+   "name": "Prostate",
+   "use": "Pelvic nodes below the common iliac bifurcation are N1; common iliac, para-aortic and inguinal nodes are M1a.",
+   "edition": "AJCC 8th edition",
+   "legend": {
+    "n1": "N1: pelvic nodes",
+    "d": "M1a: non-regional nodes"
+   },
+   "nodes": [
+    [
+     "EIR",
+     "n1"
+    ],
+    [
+     "EIL",
+     "n1"
+    ],
+    [
+     "IIR",
+     "n1"
+    ],
+    [
+     "IIL",
+     "n1"
+    ],
+    [
+     "OBR",
+     "n1"
+    ],
+    [
+     "OBL",
+     "n1"
+    ],
+    [
+     "PS",
+     "n1"
+    ],
+    [
+     "CIR",
+     "d"
+    ],
+    [
+     "CIL",
+     "d"
+    ],
+    [
+     "PC",
+     "d"
+    ],
+    [
+     "IAC",
+     "d"
+    ],
+    [
+     "PAO",
+     "d"
+    ],
+    [
+     "PRA",
+     "d"
+    ],
+    [
+     "PREC",
+     "d"
+    ],
+    [
+     "ISR",
+     "d"
+    ],
+    [
+     "ISL",
+     "d"
+    ],
+    [
+     "IDR",
+     "d"
+    ],
+    [
+     "IDL",
+     "d"
+    ],
+    [
+     "ABV",
+     "d"
+    ]
+   ],
+   "extra": "<circle class=\"lm\" cx=\"178\" cy=\"326\" r=\"18\"/><circle class=\"of\" cx=\"178\" cy=\"352\" r=\"12\"/><text class=\"lx\" x=\"196\" y=\"376\">prostate</text>",
+   "tumour": "<circle class=\"tum\" cx=\"184\" cy=\"350\" r=\"6\"/>",
+   "tables": [
+    {
+     "caption": "Regional and distant nodes",
+     "head": [
+      "Class",
+      "Nodes"
+     ],
+     "rows": [
+      [
+       "N1 (regional)",
+       "Pelvic NOS, hypogastric, obturator, internal and external iliac, sacral (lateral, presacral, promontory)"
+      ],
+      [
+       "M1a (distant)",
+       "Common iliac, para-aortic (lumbar), retroperitoneal, deep and superficial inguinal, supraclavicular, cervical, scalene"
+      ]
+     ]
+    }
+   ],
+   "distant": "Common iliac and all nodes above or outside the pelvis are M1a.",
+   "notes": [
+    "N1 is a single category: the number of positive pelvic nodes does not change it."
+   ],
+   "source": "CAP Protocol for Prostate (radical prostatectomy), version 4.3.0.0 (September 2023), AJCC 8th edition.",
+   "url": "https://documents.cap.org/protocols/Prostate_4.3.0.0.REL_CAPCP.pdf",
+   "secondary": false,
+   "checked": "2026-12-28"
+  },
+  {
+   "id": "testis",
+   "group": "uro",
+   "map": "pelvis",
+   "order": 52,
+   "name": "Testis (germ cell tumours)",
+   "use": "Retroperitoneal nodes around the aorta and IVC are regional; pelvic and inguinal nodes are regional only after scrotal or inguinal surgery or scrotal spread.",
+   "edition": "AJCC 8th edition",
+   "legend": {
+    "n1": "Regional: retroperitoneal (N by node size)",
+    "x": "Regional only with scrotal spread, prior scrotal or inguinal surgery, or bulky lumbar nodes; otherwise M1a",
+    "d": "M1a: non-regional nodes, including above the diaphragm"
+   },
+   "nodes": [
+    [
+     "PC",
+     "n1"
+    ],
+    [
+     "IAC",
+     "n1"
+    ],
+    [
+     "PAO",
+     "n1"
+    ],
+    [
+     "PRA",
+     "n1"
+    ],
+    [
+     "PREC",
+     "n1"
+    ],
+    [
+     "EIR",
+     "x"
+    ],
+    [
+     "EIL",
+     "x"
+    ],
+    [
+     "IIR",
+     "x"
+    ],
+    [
+     "IIL",
+     "x"
+    ],
+    [
+     "ISR",
+     "x"
+    ],
+    [
+     "ISL",
+     "x"
+    ],
+    [
+     "IDR",
+     "x"
+    ],
+    [
+     "IDL",
+     "x"
+    ],
+    [
+     "ABV",
+     "d"
+    ]
+   ],
+   "extra": "<ellipse class=\"of\" cx=\"160\" cy=\"404\" rx=\"9\" ry=\"12\"/><ellipse class=\"of\" cx=\"198\" cy=\"404\" rx=\"9\" ry=\"12\"/><path class=\"cut\" d=\"M160,392 C150,340 150,200 150,120 M198,392 C214,330 222,200 226,72\"/><text class=\"lx\" x=\"179\" y=\"429\" text-anchor=\"middle\">testes</text><text class=\"lx\" x=\"230\" y=\"190\">gonadal vessels</text>",
+   "tumour": "<circle class=\"tum\" cx=\"198\" cy=\"404\" r=\"7\"/>",
+   "tables": [
+    {
+     "caption": "Pathological N (pN)",
+     "head": [
+      "N",
+      "Definition"
+     ],
+     "rows": [
+      [
+       "pN1",
+       "Node mass 2 cm or smaller and 5 or fewer nodes positive"
+      ],
+      [
+       "pN2",
+       "Node mass over 2 cm but not over 5 cm; or more than 5 nodes positive, none over 5 cm; or extranodal extension"
+      ],
+      [
+       "pN3",
+       "Node mass over 5 cm"
+      ],
+      [
+       "M1a",
+       "Non-retroperitoneal nodal or pulmonary metastases"
+      ]
+     ]
+    }
+   ],
+   "distant": "Nodes outside the retroperitoneal group, including those above the diaphragm, are M1a.",
+   "notes": [
+    "Regional nodes: interaortocaval, para-aortic, periaortic, paracaval, preaortic, precaval, retroaortic, retrocaval, and nodes along the spermatic vein.",
+    "The left testis drains first to para-aortic nodes below the left renal vein; the right to interaortocaval and paracaval nodes, following the gonadal veins.",
+    "Clinical N (cN1 to cN3) uses the same 2 cm and 5 cm size cut-offs."
+   ],
+   "source": "CAP Protocol for Testis (radical orchiectomy and retroperitoneal lymphadenectomy), version 4.2.1.0 (June 2024), AJCC 8th edition. cN categories: NCI PDQ Testicular Cancer Treatment.",
+   "url": "https://documents.cap.org/protocols/Testis.RPL_4.2.1.0.REL_CAPCP.pdf",
+   "secondary": false,
+   "checked": "2026-12-28"
+  },
+  {
+   "id": "penis",
+   "group": "uro",
+   "map": "pelvis",
+   "order": 53,
+   "name": "Penis",
+   "use": "Inguinal nodes are N1 to N2 (N3 if fixed or with extranodal extension); pelvic nodes are N3; retroperitoneal nodes above the pelvis are distant.",
+   "edition": "UICC 9th edition (2025), content-identical to the 8th edition and AJCC 8th edition",
+   "legend": {
+    "n1": "Inguinal: cN1 one mobile node one side, cN2 multiple or both sides, cN3 if fixed",
+    "n3": "N3: pelvic nodes",
+    "d": "M1: retroperitoneal above the pelvis and other distant nodes"
+   },
+   "nodes": [
+    [
+     "ISR",
+     "n1"
+    ],
+    [
+     "ISL",
+     "n1"
+    ],
+    [
+     "IDR",
+     "n1"
+    ],
+    [
+     "IDL",
+     "n1"
+    ],
+    [
+     "EIR",
+     "n3"
+    ],
+    [
+     "EIL",
+     "n3"
+    ],
+    [
+     "IIR",
+     "n3"
+    ],
+    [
+     "IIL",
+     "n3"
+    ],
+    [
+     "OBR",
+     "n3"
+    ],
+    [
+     "OBL",
+     "n3"
+    ],
+    [
+     "CIR",
+     "d"
+    ],
+    [
+     "CIL",
+     "d"
+    ],
+    [
+     "PC",
+     "d"
+    ],
+    [
+     "IAC",
+     "d"
+    ],
+    [
+     "PAO",
+     "d"
+    ],
+    [
+     "PRA",
+     "d"
+    ],
+    [
+     "PREC",
+     "d"
+    ],
+    [
+     "ABV",
+     "d"
+    ]
+   ],
+   "extra": "<rect class=\"of\" x=\"170\" y=\"382\" width=\"16\" height=\"36\" rx=\"7\"/><text class=\"lx\" x=\"190\" y=\"416\">penis</text>",
+   "tumour": "<circle class=\"tum\" cx=\"178\" cy=\"408\" r=\"7\"/>",
+   "tables": [
+    {
+     "caption": "N categories",
+     "head": [
+      "N",
+      "Definition"
+     ],
+     "rows": [
+      [
+       "cN1",
+       "Palpable mobile unilateral inguinal node"
+      ],
+      [
+       "cN2",
+       "Palpable mobile multiple or bilateral inguinal nodes"
+      ],
+      [
+       "cN3",
+       "Fixed inguinal nodal mass or pelvic lymphadenopathy, unilateral or bilateral"
+      ],
+      [
+       "pN1",
+       "Metastasis in one or two inguinal nodes"
+      ],
+      [
+       "pN2",
+       "More than two unilateral inguinal nodes or bilateral inguinal nodes"
+      ],
+      [
+       "pN3",
+       "Pelvic node(s), unilateral or bilateral, or extranodal extension of regional node metastasis"
+      ]
+     ]
+    }
+   ],
+   "distant": "Retroperitoneal spread above the pelvic template is extraregional and counts as distant metastasis.",
+   "notes": [
+    "pN is based on biopsy or surgical excision."
+   ],
+   "source": "EAU Guidelines on Penile Cancer, chapter 4 Staging and classification systems (TNM 9th edition, 2025).",
+   "url": "https://uroweb.org/guidelines/penile-cancer/chapter/staging-and-classification-systems",
+   "secondary": false,
+   "checked": "2026-12-28"
+  },
+  {
+   "id": "kidney",
+   "group": "uro",
+   "map": "pelvis",
+   "order": 54,
+   "name": "Kidney (renal cell carcinoma)",
+   "use": "Renal hilar and the retroperitoneal nodes around the IVC and aorta are N1; other nodes are distant.",
+   "edition": "AJCC 8th edition",
+   "legend": {
+    "n1": "N1: regional nodes (hilar, paracaval, aortic groups)",
+    "d": "Distant (M1)"
+   },
+   "nodes": [
+    [
+     "RH",
+     "n1"
+    ],
+    [
+     "LH",
+     "n1"
+    ],
+    [
+     "PC",
+     "n1"
+    ],
+    [
+     "IAC",
+     "n1"
+    ],
+    [
+     "PAO",
+     "n1"
+    ],
+    [
+     "PRA",
+     "n1"
+    ],
+    [
+     "PREC",
+     "n1"
+    ],
+    [
+     "CIR",
+     "d"
+    ],
+    [
+     "CIL",
+     "d"
+    ],
+    [
+     "ABV",
+     "d"
+    ]
+   ],
+   "tumour": "<circle class=\"tum\" cx=\"84\" cy=\"54\" r=\"13\"/>",
+   "tables": [
+    {
+     "caption": "Regional nodes",
+     "head": [
+      "Group",
+      "Nodes"
+     ],
+     "rows": [
+      [
+       "Hilar",
+       "Renal hilar"
+      ],
+      [
+       "Caval",
+       "Precaval, paracaval, retrocaval, interaortocaval"
+      ],
+      [
+       "Aortic",
+       "Preaortic, para-aortic, retroaortic"
+      ],
+      [
+       "pN",
+       "pN0 no regional node metastasis; pN1 metastasis in regional node(s)"
+      ]
+     ]
+    }
+   ],
+   "distant": "Nodes outside the regional groups (for example pelvic or supraclavicular) count as distant metastasis.",
+   "notes": [
+    "N is a single category (N1), whatever the number of positive nodes. Non-contiguous adrenal involvement is M1."
+   ],
+   "source": "CAP Protocol for Kidney (resection), version 4.2.0.0 (June 2024), AJCC 8th edition. That non-regional nodes are M1 follows the general TNM rule; the protocol does not list them.",
+   "url": "https://documents.cap.org/protocols/Kidney_4.2.0.0.REL_CAPCP.pdf",
+   "secondary": false,
+   "checked": "2026-12-28"
+  },
+  {
+   "id": "breast",
+   "group": "breast",
+   "map": "breast",
+   "order": 60,
+   "name": "Breast",
+   "use": "Ipsilateral axillary (levels I to III, intramammary, interpectoral), internal mammary and supraclavicular nodes are regional; cervical and opposite-side nodes are distant.",
+   "edition": "AJCC 8th edition",
+   "legend": {
+    "n1": "Axillary levels I and II (with intramammary and interpectoral): pN1a to pN3a by number",
+    "n2": "Internal mammary: pN1b, pN2b or pN3b",
+    "n3": "Level III (infraclavicular): N3a",
+    "n4": "Ipsilateral supraclavicular: N3c",
+    "d": "Distant (M1)"
+   },
+   "nodes": [
+    [
+     "L1",
+     "n1"
+    ],
+    [
+     "L2",
+     "n1"
+    ],
+    [
+     "RT",
+     "n1"
+    ],
+    [
+     "INT",
+     "n1"
+    ],
+    [
+     "IM",
+     "n2"
+    ],
+    [
+     "L3",
+     "n3"
+    ],
+    [
+     "SCV",
+     "n4"
+    ],
+    [
+     "CAX",
+     "d"
+    ],
+    [
+     "CERV",
+     "d"
+    ]
+   ],
+   "tumour": "<circle class=\"tum\" cx=\"112\" cy=\"208\" r=\"12\"/>",
+   "tables": [
+    {
+     "caption": "Pathological N (pN)",
+     "head": [
+      "pN",
+      "Definition"
+     ],
+     "rows": [
+      [
+       "pN1mi",
+       "Micrometastases (about 200 cells, over 0.2 mm, none over 2 mm)"
+      ],
+      [
+       "pN1a",
+       "1–3 axillary nodes, at least one metastasis over 2 mm"
+      ],
+      [
+       "pN1b",
+       "Ipsilateral internal mammary sentinel nodes, excluding ITCs"
+      ],
+      [
+       "pN1c",
+       "pN1a and pN1b combined"
+      ],
+      [
+       "pN2a",
+       "4–9 axillary nodes (at least one deposit over 2 mm)"
+      ],
+      [
+       "pN2b",
+       "Clinically detected internal mammary nodes, with or without microscopic confirmation, with negative axillary nodes"
+      ],
+      [
+       "pN3a",
+       "10 or more axillary nodes (at least one deposit over 2 mm), or infraclavicular (level III) nodes"
+      ],
+      [
+       "pN3b",
+       "pN1a or pN2a with cN2b (internal mammary positive on imaging), or pN2a with pN1b"
+      ],
+      [
+       "pN3c",
+       "Ipsilateral supraclavicular nodes"
+      ]
+     ]
+    }
+   ],
+   "distant": "Cervical nodes and contralateral axillary or internal mammary nodes are distant (M1).",
+   "notes": [
+    "Level I is lateral to the lateral border of pectoralis minor, level II behind it (with the interpectoral, Rotter, nodes), level III medial to it (apical or infraclavicular).",
+    "Intramammary nodes are counted with the axillary nodes."
+   ],
+   "source": "CAP Protocol for Invasive Carcinoma of the Breast (resection), version 4.11.0.0 (June 2026), AJCC 8th edition pN categories and node notes. Distant node list from AJCC 8th edition as commonly given; not found in the protocol text read.",
+   "url": "https://documents.cap.org/protocols/Breast.Invasive.Res_4.11.0.0.REL_CAPCP.pdf",
+   "secondary": true,
+   "checked": "2026-12-28"
+  }
+ ]
+}

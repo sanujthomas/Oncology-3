@@ -1,6 +1,6 @@
-// Oncology 3 offline cache. Bump VERSION when points.json, scores.json or the page changes.
-const VERSION = 'onc3-v30';
-const FILES = ['./', './index.html', './privacy.html', './points.json', './scores.json', './manifest.webmanifest',
+// Oncology 3 offline cache. Bump VERSION when points.json, scores.json, nodes.json or the page changes.
+const VERSION = 'onc3-v31';
+const FILES = ['./', './index.html', './privacy.html', './points.json', './scores.json', './nodes.json', './manifest.webmanifest',
   './logo.png', './icon-192.png', './icon-512.png', './icon-maskable.png', './apple-touch-icon.png'];
 self.addEventListener('install', e => {
   // cache: 'reload' skips the browser's own HTTP cache, so a new version never stores an old copy.
