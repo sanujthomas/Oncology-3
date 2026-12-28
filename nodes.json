@@ -27,7 +27,7 @@
   },
   {
    "id": "skin",
-   "name": "Skin & sarcoma"
+   "name": "Skin"
   }
  ],
  "maps": {
@@ -5219,87 +5219,6 @@
    ],
    "source": "CAP Protocol for Invasive Melanoma (resection), version 1.2.0.0 (March 2025), AJCC 8th edition.",
    "url": "https://documents.cap.org/documents/New-Cancer-Protocols-March-2025/Skin.Inv_Melanoma.Res_1.2.0.0.REL.CAPCP.pdf",
-   "secondary": false,
-   "checked": "2026-12-28"
-  },
-  {
-   "id": "sarcoma",
-   "group": "skin",
-   "map": "body",
-   "order": 71,
-   "name": "Soft tissue sarcoma (trunk, extremity, retroperitoneum)",
-   "use": "Nodes draining the tumour are regional (N1), but nodal spread is uncommon except in a few subtypes; N1 M0 is staged IIIB in the CAP protocol.",
-   "edition": "AJCC 8th edition, as in the CAP soft tissue protocol 2024",
-   "legend": {
-    "n1": "N1: nodes draining the tumour (thigh primary shown)",
-    "d": "Distant (M1)"
-   },
-   "nodes": [
-    [
-     "IR",
-     "n1"
-    ],
-    [
-     "POR",
-     "d"
-    ],
-    [
-     "IL",
-     "d"
-    ],
-    [
-     "AR",
-     "d"
-    ],
-    [
-     "AL",
-     "d"
-    ],
-    [
-     "CR",
-     "d"
-    ],
-    [
-     "CL",
-     "d"
-    ]
-   ],
-   "tumour": "<circle class=\"tum\" cx=\"148\" cy=\"284\" r=\"14\"/>",
-   "tables": [
-    {
-     "caption": "N category",
-     "head": [
-      "N",
-      "Meaning"
-     ],
-     "rows": [
-      [
-       "pN0",
-       "No regional lymph node metastasis"
-      ],
-      [
-       "pN1",
-       "Regional lymph node metastasis"
-      ],
-      [
-       "Stage",
-       "CAP (2024), citing AJCC 8th: N1 M0 is stage IIIB for trunk, extremity and retroperitoneal sarcoma"
-      ],
-      [
-       "No nodes",
-       "If no nodes are removed, pN is not assigned (pNX is not used for soft tissue tumours)"
-      ]
-     ]
-    }
-   ],
-   "distant": "Nodes outside the draining basin count as distant metastasis.",
-   "notes": [
-    "Nodal metastasis is uncommon in adult soft tissue sarcoma; the exceptions named are epithelioid sarcoma, clear cell sarcoma of soft parts and, rarely, alveolar rhabdomyosarcoma.",
-    "Some printed AJCC 8th stage tables put N1 trunk and extremity sarcoma in stage IV; the CAP protocol follows the IIIB recommendation, so check which table your centre uses.",
-    "The protocol does not list regional nodes by site; the drawing shows the usual draining basin for a thigh tumour."
-   ],
-   "source": "CAP Protocol for Soft Tissue (resection), version 4.2.0.0 (June 2024), AJCC 8th edition.",
-   "url": "https://documents.cap.org/protocols/Soft.Tissue_4.2.0.0.REL_CAPCP.pdf",
    "secondary": false,
    "checked": "2026-12-28"
   }
