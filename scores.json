@@ -851,7 +851,7 @@
       ]
      },
      {
-      "label": "Stress hyperglycaemia (glucose 121 mg/dL or more; 250 mg/dL or more if diabetic or on steroids)",
+      "label": "Stress hyperglycaemia",
       "options": [
        {
         "t": "No",
@@ -940,6 +940,7 @@
    },
    "notes": [
     "Only for patients who look stable within about 3 hours of first assessment: no hypotension (systolic under 90 mm Hg) or septic shock, no acute organ failure, no known severe infection and no other reason that would itself need admission. Patients who are not stable are high risk without scoring.",
+    "Stress hyperglycaemia means glucose 121 mg/dL (6.7 mmol/L) or more, or 250 mg/dL (13.9 mmol/L) or more in a patient with diabetes or on steroids.",
     "Solid tumours only, built in 1,133 patients from 25 Spanish hospitals.",
     "Chronic cardiovascular disease means conditions such as heart failure, cardiomyopathy, valve disease or cor pulmonale that can worsen during the episode. A single past episode of atrial fibrillation does not count.",
     "COPD includes emphysema, chronic bronchitis, reduced forced expiratory volume, or needing oxygen, steroids or bronchodilators.",
