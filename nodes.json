@@ -24,6 +24,10 @@
   {
    "id": "breast",
    "name": "Breast"
+  },
+  {
+   "id": "skin",
+   "name": "Skin & sarcoma"
   }
  ],
  "maps": {
@@ -538,6 +542,236 @@
      312,
      "16",
      "r"
+    ],
+    "pCBD": [
+     84,
+     196,
+     "Bile duct",
+     "l"
+    ],
+    "pCHA": [
+     152,
+     214,
+     "Common hepatic",
+     "t"
+    ],
+    "pPV": [
+     122,
+     234,
+     "Portal vein",
+     "l"
+    ],
+    "pPYL": [
+     112,
+     186,
+     "Pyloric",
+     "r"
+    ],
+    "pPD": [
+     86,
+     254,
+     "Pancreaticoduodenal",
+     "b"
+    ],
+    "pSMV": [
+     164,
+     290,
+     "SMV",
+     "l"
+    ],
+    "pSMA": [
+     190,
+     270,
+     "SMA, right wall",
+     "r"
+    ],
+    "pCEL": [
+     200,
+     222,
+     "Coeliac",
+     "b"
+    ],
+    "pSPA": [
+     244,
+     226,
+     "Splenic artery",
+     "t"
+    ],
+    "pSPH": [
+     290,
+     160,
+     "Splenic hilum",
+     "l"
+    ],
+    "pPAO": [
+     204,
+     318,
+     "Para-aortic",
+     "r"
+    ],
+    "pMC": [
+     118,
+     306,
+     "Middle colic",
+     "b"
+    ]
+   }
+  },
+  "liver": {
+   "view": "0 0 340 330",
+   "title": "Front view of the liver, porta hepatis and coeliac axis (patient right on your left)",
+   "base": "<path class=\"o\" d=\"M20,40 C120,8 220,8 320,40\"/><path class=\"of\" d=\"M30,62 C80,40 230,40 256,72 C236,112 194,138 154,146 C104,156 52,148 30,118 Z\"/><ellipse class=\"of\" cx=\"112\" cy=\"150\" rx=\"10\" ry=\"16\"/><path class=\"of\" d=\"M118,236 C160,228 240,240 290,236 C300,244 296,256 286,258 C240,262 160,258 120,256 Z\"/><path class=\"vn\" d=\"M182,16 L182,326\"/><path class=\"art\" d=\"M206,16 L206,326\"/><path class=\"vn\" d=\"M132,124 C138,160 146,196 156,244\"/><path class=\"o\" d=\"M122,126 C124,160 124,190 120,232\"/><path class=\"art\" d=\"M206,200 L144,200 C136,180 132,150 130,126 M206,200 C236,206 262,214 290,212\"/><text class=\"lx\" x=\"40\" y=\"100\">liver</text><text class=\"lx\" x=\"300\" y=\"34\" text-anchor=\"end\">diaphragm</text><text class=\"lx\" x=\"292\" y=\"274\" text-anchor=\"end\">pancreas</text><text class=\"lx\" x=\"178\" y=\"322\" text-anchor=\"end\">IVC</text><text class=\"lx\" x=\"210\" y=\"322\">aorta</text><text class=\"lt\" x=\"12\" y=\"20\">R</text><text class=\"lt\" x=\"320\" y=\"20\">L</text>",
+   "anchors": {
+    "HIL": [
+     128,
+     116,
+     "Hilar",
+     "l"
+    ],
+    "HDL": [
+     130,
+     172,
+     "Hepatoduodenal",
+     "l"
+    ],
+    "CHA": [
+     168,
+     200,
+     "Common hepatic",
+     "b"
+    ],
+    "PV": [
+     152,
+     230,
+     "Portal vein",
+     "l"
+    ],
+    "IPH": [
+     228,
+     46,
+     "Inferior phrenic",
+     "r"
+    ],
+    "CAV": [
+     188,
+     96,
+     "Caval",
+     "r"
+    ],
+    "CEL": [
+     218,
+     196,
+     "Coeliac",
+     "t"
+    ],
+    "PAO": [
+     218,
+     290,
+     "Para-aortic",
+     "r"
+    ],
+    "PANC": [
+     262,
+     240,
+     "Peripancreatic",
+     "b"
+    ],
+    "ADI": [
+     60,
+     22,
+     "Above the diaphragm",
+     "r"
+    ]
+   }
+  },
+  "body": {
+   "view": "0 0 340 440",
+   "title": "Front view of the body with the main nodal basins (patient right on your left)",
+   "base": "<circle class=\"of\" cx=\"170\" cy=\"38\" r=\"22\"/><path class=\"tube\" d=\"M112,92 L82,180 L64,270 M228,92 L258,180 L276,270 M150,236 L144,330 L140,420 M190,236 L196,330 L200,420\"/><path class=\"of\" d=\"M118,80 L222,80 C228,140 222,200 216,236 L124,236 C118,200 112,140 118,80 Z\"/><rect class=\"of\" x=\"160\" y=\"58\" width=\"20\" height=\"24\" rx=\"6\"/><text class=\"lt\" x=\"12\" y=\"20\">R</text><text class=\"lt\" x=\"320\" y=\"20\">L</text>",
+   "anchors": {
+    "PR": [
+     150,
+     52,
+     "Parotid",
+     "l"
+    ],
+    "CR": [
+     156,
+     74,
+     "Cervical",
+     "l"
+    ],
+    "CL": [
+     184,
+     74,
+     "Cervical",
+     "r"
+    ],
+    "AR": [
+     118,
+     108,
+     "Axillary",
+     "l"
+    ],
+    "AL": [
+     222,
+     108,
+     "Axillary",
+     "r"
+    ],
+    "ER": [
+     84,
+     182,
+     "Epitrochlear",
+     "l"
+    ],
+    "EL": [
+     256,
+     182,
+     "Epitrochlear",
+     "r"
+    ],
+    "IR": [
+     150,
+     240,
+     "Inguinal",
+     "l"
+    ],
+    "IL": [
+     190,
+     240,
+     "Inguinal",
+     "r"
+    ],
+    "POR": [
+     144,
+     332,
+     "Popliteal",
+     "l"
+    ],
+    "POL": [
+     196,
+     332,
+     "Popliteal",
+     "r"
+    ],
+    "ITA": [
+     74,
+     216,
+     "In-transit",
+     "l"
+    ],
+    "ITL": [
+     141,
+     362,
+     "In-transit",
+     "l"
+    ],
+    "ITT": [
+     210,
+     140,
+     "In-transit",
+     "r"
     ]
    }
   },
@@ -723,9 +957,9 @@
     ],
     "PS": [
      180,
-     278,
+     290,
      "Presacral",
-     "t"
+     "b"
     ],
     "IMA": [
      194,
@@ -4209,6 +4443,864 @@
    "source": "CAP Protocol for Invasive Carcinoma of the Breast (resection), version 4.11.0.0 (June 2026), AJCC 8th edition pN categories and node notes. Distant node list from AJCC 8th edition as commonly given; not found in the protocol text read.",
    "url": "https://documents.cap.org/protocols/Breast.Invasive.Res_4.11.0.0.REL_CAPCP.pdf",
    "secondary": true,
+   "checked": "2026-12-28"
+  },
+  {
+   "id": "vagina",
+   "group": "gyn",
+   "map": "pelvis",
+   "order": 44,
+   "name": "Vagina",
+   "use": "Upper two-thirds drain to pelvic and para-aortic nodes; the lower third drains to inguinal and femoral nodes. Either is N1 (FIGO III).",
+   "edition": "AJCC 8th edition, as in the CAP vagina protocol (FIGO 2009 stage groups)",
+   "legend": {
+    "n1": "Regional (N1, FIGO III) for this part of the vagina",
+    "d": "Distant (M1, FIGO IVB): non-regional for this part"
+   },
+   "variants": [
+    {
+     "name": "Upper two-thirds",
+     "tumour": "<circle class=\"tum\" cx=\"178\" cy=\"356\" r=\"8\"/>",
+     "nodes": [
+      [
+       "CIR",
+       "n1"
+      ],
+      [
+       "CIL",
+       "n1"
+      ],
+      [
+       "EIR",
+       "n1"
+      ],
+      [
+       "EIL",
+       "n1"
+      ],
+      [
+       "IIR",
+       "n1"
+      ],
+      [
+       "IIL",
+       "n1"
+      ],
+      [
+       "OBR",
+       "n1"
+      ],
+      [
+       "OBL",
+       "n1"
+      ],
+      [
+       "PM",
+       "n1"
+      ],
+      [
+       "PS",
+       "n1"
+      ],
+      [
+       "PC",
+       "n1"
+      ],
+      [
+       "IAC",
+       "n1"
+      ],
+      [
+       "PAO",
+       "n1"
+      ],
+      [
+       "PRA",
+       "n1"
+      ],
+      [
+       "PREC",
+       "n1"
+      ],
+      [
+       "ISR",
+       "d"
+      ],
+      [
+       "ISL",
+       "d"
+      ],
+      [
+       "IDR",
+       "d"
+      ],
+      [
+       "IDL",
+       "d"
+      ],
+      [
+       "ABV",
+       "d"
+      ]
+     ]
+    },
+    {
+     "name": "Lower third",
+     "tumour": "<circle class=\"tum\" cx=\"178\" cy=\"386\" r=\"8\"/>",
+     "nodes": [
+      [
+       "ISR",
+       "n1"
+      ],
+      [
+       "ISL",
+       "n1"
+      ],
+      [
+       "IDR",
+       "n1"
+      ],
+      [
+       "IDL",
+       "n1"
+      ],
+      [
+       "CIR",
+       "d"
+      ],
+      [
+       "CIL",
+       "d"
+      ],
+      [
+       "EIR",
+       "d"
+      ],
+      [
+       "EIL",
+       "d"
+      ],
+      [
+       "IIR",
+       "d"
+      ],
+      [
+       "IIL",
+       "d"
+      ],
+      [
+       "OBR",
+       "d"
+      ],
+      [
+       "OBL",
+       "d"
+      ],
+      [
+       "PS",
+       "d"
+      ],
+      [
+       "PC",
+       "d"
+      ],
+      [
+       "IAC",
+       "d"
+      ],
+      [
+       "PAO",
+       "d"
+      ],
+      [
+       "PRA",
+       "d"
+      ],
+      [
+       "PREC",
+       "d"
+      ],
+      [
+       "ABV",
+       "d"
+      ]
+     ]
+    }
+   ],
+   "extra": "<ellipse class=\"of\" cx=\"178\" cy=\"318\" rx=\"22\" ry=\"17\"/><rect class=\"of\" x=\"170\" y=\"332\" width=\"16\" height=\"16\" rx=\"5\"/><ellipse class=\"of\" cx=\"140\" cy=\"312\" rx=\"8\" ry=\"5\"/><ellipse class=\"of\" cx=\"216\" cy=\"312\" rx=\"8\" ry=\"5\"/><path class=\"o\" d=\"M156,314 L148,312 M200,314 L208,312\"/><rect class=\"of\" x=\"171\" y=\"346\" width=\"14\" height=\"46\" rx=\"6\"/><text class=\"lx\" x=\"190\" y=\"392\">vagina</text>",
+   "tables": [
+    {
+     "caption": "Regional nodes",
+     "head": [
+      "Part of vagina",
+      "Regional nodes"
+     ],
+     "rows": [
+      [
+       "Upper two-thirds",
+       "Pelvic NOS, parametrial, obturator, internal, external and common iliac, sacral, presacral, para-aortic"
+      ],
+      [
+       "Lower third",
+       "Inguinal and femoral"
+      ]
+     ]
+    },
+    {
+     "caption": "N categories",
+     "head": [
+      "N",
+      "Definition"
+     ],
+     "rows": [
+      [
+       "pN0(i+)",
+       "Isolated tumour cells in regional nodes, no greater than 0.2 mm"
+      ],
+      [
+       "pN1",
+       "Pelvic or inguinal node metastasis"
+      ],
+      [
+       "FIGO III",
+       "T1–T3 tumour with pelvic or inguinal node metastasis (N1), no distant spread"
+      ]
+     ]
+    }
+   ],
+   "distant": "Any involved non-regional node is M1 (FIGO IVB), for example inguinal nodes with an upper-vaginal tumour, or pelvic nodes with a lower-third tumour.",
+   "notes": [
+    "Unlike cervix, para-aortic nodes are regional (N1) here for upper-vaginal tumours.",
+    "A tumour spanning both parts takes both sets of regional nodes."
+   ],
+   "source": "CAP Protocol for Vagina (resection), version 4.3.0.1 (November 2021), AJCC 8th edition and FIGO.",
+   "url": "https://documents.cap.org/protocols/Vagina_4.3.0.1.REL_CAPCP.pdf",
+   "secondary": false,
+   "checked": "2026-12-28"
+  },
+  {
+   "id": "pancreas",
+   "group": "gi",
+   "map": "stomach",
+   "order": 34,
+   "name": "Pancreas (exocrine)",
+   "use": "Head: nodes along the bile duct, hepatic artery, portal vein, pancreaticoduodenal arcades, SMV and right side of the SMA. Body and tail: hepatic artery, coeliac, splenic artery and hilum.",
+   "edition": "AJCC 8th edition, as in the CAP exocrine pancreas protocol 2025",
+   "legend": {
+    "n1": "Regional: N1 1–3 nodes, N2 4 or more",
+    "d": "Distant (M1): other nodal groups"
+   },
+   "variants": [
+    {
+     "name": "Head",
+     "tumour": "<circle class=\"tum\" cx=\"98\" cy=\"250\" r=\"10\"/>",
+     "nodes": [
+      [
+       "pCBD",
+       "n1"
+      ],
+      [
+       "pCHA",
+       "n1"
+      ],
+      [
+       "pPV",
+       "n1"
+      ],
+      [
+       "pPYL",
+       "n1"
+      ],
+      [
+       "pPD",
+       "n1"
+      ],
+      [
+       "pSMV",
+       "n1"
+      ],
+      [
+       "pSMA",
+       "n1"
+      ],
+      [
+       "pCEL",
+       "d"
+      ],
+      [
+       "pSPA",
+       "d"
+      ],
+      [
+       "pSPH",
+       "d"
+      ],
+      [
+       "pPAO",
+       "d"
+      ],
+      [
+       "pMC",
+       "d"
+      ]
+     ]
+    },
+    {
+     "name": "Body and tail",
+     "tumour": "<circle class=\"tum\" cx=\"248\" cy=\"250\" r=\"10\"/>",
+     "nodes": [
+      [
+       "pCHA",
+       "n1"
+      ],
+      [
+       "pCEL",
+       "n1"
+      ],
+      [
+       "pSPA",
+       "n1"
+      ],
+      [
+       "pSPH",
+       "n1"
+      ],
+      [
+       "pCBD",
+       "d"
+      ],
+      [
+       "pPV",
+       "d"
+      ],
+      [
+       "pPYL",
+       "d"
+      ],
+      [
+       "pPD",
+       "d"
+      ],
+      [
+       "pSMV",
+       "d"
+      ],
+      [
+       "pSMA",
+       "d"
+      ],
+      [
+       "pPAO",
+       "d"
+      ],
+      [
+       "pMC",
+       "d"
+      ]
+     ]
+    }
+   ],
+   "tables": [
+    {
+     "caption": "Regional nodes",
+     "head": [
+      "Site",
+      "Regional nodes"
+     ],
+     "rows": [
+      [
+       "Head (and uncinate)",
+       "Common bile duct, common hepatic artery, portal vein, pyloric, anterior and posterior pancreaticoduodenal arcades, superior mesenteric vein, right lateral wall of the superior mesenteric artery"
+      ],
+      [
+       "Body and tail",
+       "Common hepatic artery, coeliac axis, splenic artery, splenic hilum"
+      ]
+     ]
+    },
+    {
+     "caption": "N categories",
+     "head": [
+      "N",
+      "Definition"
+     ],
+     "rows": [
+      [
+       "pN1",
+       "Metastasis in 1–3 regional nodes"
+      ],
+      [
+       "pN2",
+       "Metastasis in 4 or more regional nodes"
+      ]
+     ]
+    }
+   ],
+   "distant": "Tumour in any other nodal group (for example para-aortic, or splenic nodes with a head tumour) is distant metastasis, as are peritoneal seeding and positive peritoneal cytology.",
+   "notes": [
+    "The station numbers on the stomach map are left off here: the Japan Pancreas Society uses its own numbering.",
+    "The N category counts nodes, so both N1 and N2 are drawn in one colour."
+   ],
+   "source": "CAP Protocol for Exocrine Pancreas, version 4.3.0.0 (June 2025), AJCC 8th edition.",
+   "url": "https://documents.cap.org/documents/New-Cancer-Protocols-June-2025/Panc.Exo_4.3.0.0.REL_CAPCP.pdf",
+   "secondary": false,
+   "checked": "2026-12-28"
+  },
+  {
+   "id": "liver",
+   "group": "gi",
+   "map": "liver",
+   "order": 35,
+   "name": "Liver (hepatocellular carcinoma)",
+   "use": "Hilar, hepatoduodenal ligament, inferior phrenic, caval, common hepatic artery and portal vein nodes are regional (N1); other nodes are distant.",
+   "edition": "AJCC 8th edition, as in the CAP hepatocellular carcinoma protocol",
+   "legend": {
+    "n1": "N1: regional nodes",
+    "d": "Distant (M1): non-regional nodes"
+   },
+   "nodes": [
+    [
+     "HIL",
+     "n1"
+    ],
+    [
+     "HDL",
+     "n1"
+    ],
+    [
+     "CHA",
+     "n1"
+    ],
+    [
+     "PV",
+     "n1"
+    ],
+    [
+     "IPH",
+     "n1"
+    ],
+    [
+     "CAV",
+     "n1"
+    ],
+    [
+     "CEL",
+     "d"
+    ],
+    [
+     "PAO",
+     "d"
+    ],
+    [
+     "PANC",
+     "d"
+    ],
+    [
+     "ADI",
+     "d"
+    ]
+   ],
+   "tumour": "<circle class=\"tum\" cx=\"80\" cy=\"96\" r=\"16\"/>",
+   "tables": [
+    {
+     "caption": "Regional nodes",
+     "head": [
+      "Group",
+      "Nodes"
+     ],
+     "rows": [
+      [
+       "Porta hepatis",
+       "Hilar, hepatoduodenal ligament"
+      ],
+      [
+       "Along vessels",
+       "Common hepatic artery, portal vein, caval"
+      ],
+      [
+       "Diaphragm",
+       "Inferior phrenic"
+      ],
+      [
+       "pN",
+       "pN0 no regional node metastasis; pN1 regional node metastasis"
+      ]
+     ]
+    }
+   ],
+   "distant": "Nodes outside the regional list are non-regional and count as distant metastasis.",
+   "notes": [
+    "N is a single category: the number of positive nodes does not change it.",
+    "Intrahepatic cholangiocarcinoma has its own chapter and is not covered here."
+   ],
+   "source": "CAP Protocol for Hepatocellular Carcinoma, version 4.3.0.0 (June 2022), AJCC 8th edition. Which nodes are distant follows the general TNM rule; the protocol lists only \"non-regional lymph node(s)\".",
+   "url": "https://documents.cap.org/protocols/Liver.HCC_4.3.0.0.REL_CAPCP.pdf",
+   "secondary": false,
+   "checked": "2026-12-28"
+  },
+  {
+   "id": "melanoma",
+   "group": "skin",
+   "map": "body",
+   "order": 70,
+   "name": "Melanoma of the skin",
+   "use": "The draining nodal basin is regional; N depends on the number of nodes, whether they were clinically occult or detected, and on in-transit, satellite or microsatellite disease. A non-draining basin is M1.",
+   "edition": "AJCC 8th edition, as in the CAP melanoma resection protocol 2025",
+   "legend": {
+    "n1": "Draining basin: N1–N3 by number of nodes (a occult, b clinically detected)",
+    "n4": "In-transit, satellite or microsatellite disease: N1c, N2c or N3c",
+    "x": "Regional only if lymphoscintigraphy shows drainage there",
+    "d": "M1: a non-draining basin"
+   },
+   "variants": [
+    {
+     "name": "Forearm",
+     "tumour": "<circle class=\"tum\" cx=\"68\" cy=\"250\" r=\"9\"/>",
+     "nodes": [
+      [
+       "ER",
+       "n1"
+      ],
+      [
+       "AR",
+       "n1"
+      ],
+      [
+       "ITA",
+       "n4"
+      ],
+      [
+       "CR",
+       "d"
+      ],
+      [
+       "CL",
+       "d"
+      ],
+      [
+       "AL",
+       "d"
+      ],
+      [
+       "EL",
+       "d"
+      ],
+      [
+       "IR",
+       "d"
+      ],
+      [
+       "IL",
+       "d"
+      ],
+      [
+       "POR",
+       "d"
+      ],
+      [
+       "POL",
+       "d"
+      ]
+     ]
+    },
+    {
+     "name": "Lower leg",
+     "tumour": "<circle class=\"tum\" cx=\"138\" cy=\"388\" r=\"9\"/>",
+     "nodes": [
+      [
+       "POR",
+       "n1"
+      ],
+      [
+       "IR",
+       "n1"
+      ],
+      [
+       "ITL",
+       "n4"
+      ],
+      [
+       "CR",
+       "d"
+      ],
+      [
+       "CL",
+       "d"
+      ],
+      [
+       "AR",
+       "d"
+      ],
+      [
+       "AL",
+       "d"
+      ],
+      [
+       "ER",
+       "d"
+      ],
+      [
+       "EL",
+       "d"
+      ],
+      [
+       "IL",
+       "d"
+      ],
+      [
+       "POL",
+       "d"
+      ]
+     ]
+    },
+    {
+     "name": "Trunk",
+     "tumour": "<circle class=\"tum\" cx=\"204\" cy=\"176\" r=\"10\"/>",
+     "nodes": [
+      [
+       "AL",
+       "n1"
+      ],
+      [
+       "AR",
+       "x"
+      ],
+      [
+       "IL",
+       "x"
+      ],
+      [
+       "IR",
+       "x"
+      ],
+      [
+       "ITT",
+       "n4"
+      ],
+      [
+       "CR",
+       "d"
+      ],
+      [
+       "CL",
+       "d"
+      ],
+      [
+       "ER",
+       "d"
+      ],
+      [
+       "EL",
+       "d"
+      ],
+      [
+       "POR",
+       "d"
+      ],
+      [
+       "POL",
+       "d"
+      ]
+     ]
+    },
+    {
+     "name": "Head and neck",
+     "tumour": "<circle class=\"tum\" cx=\"156\" cy=\"30\" r=\"8\"/>",
+     "nodes": [
+      [
+       "PR",
+       "n1"
+      ],
+      [
+       "CR",
+       "n1"
+      ],
+      [
+       "CL",
+       "x"
+      ],
+      [
+       "AR",
+       "d"
+      ],
+      [
+       "AL",
+       "d"
+      ],
+      [
+       "ER",
+       "d"
+      ],
+      [
+       "EL",
+       "d"
+      ],
+      [
+       "IR",
+       "d"
+      ],
+      [
+       "IL",
+       "d"
+      ],
+      [
+       "POR",
+       "d"
+      ],
+      [
+       "POL",
+       "d"
+      ]
+     ]
+    }
+   ],
+   "tables": [
+    {
+     "caption": "Pathological N (pN)",
+     "head": [
+      "pN",
+      "Nodes",
+      "In-transit, satellite or microsatellite"
+     ],
+     "rows": [
+      [
+       "N1a",
+       "1, clinically occult (found on sentinel node biopsy)",
+       "No"
+      ],
+      [
+       "N1b",
+       "1, clinically detected",
+       "No"
+      ],
+      [
+       "N1c",
+       "None",
+       "Yes"
+      ],
+      [
+       "N2a",
+       "2–3, all clinically occult",
+       "No"
+      ],
+      [
+       "N2b",
+       "2–3, at least one clinically detected",
+       "No"
+      ],
+      [
+       "N2c",
+       "1, occult or detected",
+       "Yes"
+      ],
+      [
+       "N3a",
+       "4 or more, all clinically occult",
+       "No"
+      ],
+      [
+       "N3b",
+       "4 or more, at least one detected, or any matted nodes",
+       "No"
+      ],
+      [
+       "N3c",
+       "2 or more, or any matted nodes",
+       "Yes"
+      ]
+     ]
+    }
+   ],
+   "distant": "Metastasis to a non-draining nodal basin is M1.",
+   "notes": [
+    "Regional disease is confined to one draining basin. When lymphoscintigraphy shows drainage to several basins, disease in any of them is regional; trunk and head and neck primaries often drain to more than one.",
+    "Satellite: a clinically or grossly detected metastasis separate from the primary. Microsatellite: a microscopic discontinuous focus next to or deep to the primary, with no minimum size or distance.",
+    "In-transit metastases lie between the primary and the draining basin (drawn as an orange dot); the protocol groups them with satellites and microsatellites as non-nodal regional disease."
+   ],
+   "source": "CAP Protocol for Invasive Melanoma (resection), version 1.2.0.0 (March 2025), AJCC 8th edition.",
+   "url": "https://documents.cap.org/documents/New-Cancer-Protocols-March-2025/Skin.Inv_Melanoma.Res_1.2.0.0.REL.CAPCP.pdf",
+   "secondary": false,
+   "checked": "2026-12-28"
+  },
+  {
+   "id": "sarcoma",
+   "group": "skin",
+   "map": "body",
+   "order": 71,
+   "name": "Soft tissue sarcoma (trunk, extremity, retroperitoneum)",
+   "use": "Nodes draining the tumour are regional (N1), but nodal spread is uncommon except in a few subtypes; N1 M0 is staged IIIB in the CAP protocol.",
+   "edition": "AJCC 8th edition, as in the CAP soft tissue protocol 2024",
+   "legend": {
+    "n1": "N1: nodes draining the tumour (thigh primary shown)",
+    "d": "Distant (M1)"
+   },
+   "nodes": [
+    [
+     "IR",
+     "n1"
+    ],
+    [
+     "POR",
+     "d"
+    ],
+    [
+     "IL",
+     "d"
+    ],
+    [
+     "AR",
+     "d"
+    ],
+    [
+     "AL",
+     "d"
+    ],
+    [
+     "CR",
+     "d"
+    ],
+    [
+     "CL",
+     "d"
+    ]
+   ],
+   "tumour": "<circle class=\"tum\" cx=\"148\" cy=\"284\" r=\"14\"/>",
+   "tables": [
+    {
+     "caption": "N category",
+     "head": [
+      "N",
+      "Meaning"
+     ],
+     "rows": [
+      [
+       "pN0",
+       "No regional lymph node metastasis"
+      ],
+      [
+       "pN1",
+       "Regional lymph node metastasis"
+      ],
+      [
+       "Stage",
+       "CAP (2024), citing AJCC 8th: N1 M0 is stage IIIB for trunk, extremity and retroperitoneal sarcoma"
+      ],
+      [
+       "No nodes",
+       "If no nodes are removed, pN is not assigned (pNX is not used for soft tissue tumours)"
+      ]
+     ]
+    }
+   ],
+   "distant": "Nodes outside the draining basin count as distant metastasis.",
+   "notes": [
+    "Nodal metastasis is uncommon in adult soft tissue sarcoma; the exceptions named are epithelioid sarcoma, clear cell sarcoma of soft parts and, rarely, alveolar rhabdomyosarcoma.",
+    "Some printed AJCC 8th stage tables put N1 trunk and extremity sarcoma in stage IV; the CAP protocol follows the IIIB recommendation, so check which table your centre uses.",
+    "The protocol does not list regional nodes by site; the drawing shows the usual draining basin for a thigh tumour."
+   ],
+   "source": "CAP Protocol for Soft Tissue (resection), version 4.2.0.0 (June 2024), AJCC 8th edition.",
+   "url": "https://documents.cap.org/protocols/Soft.Tissue_4.2.0.0.REL_CAPCP.pdf",
+   "secondary": false,
    "checked": "2026-12-28"
   }
  ]
