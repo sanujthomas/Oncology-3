@@ -830,6 +830,126 @@
    "secondary": true
   },
   {
+   "id": "cisne",
+   "group": "tox",
+   "name": "CISNE (stable febrile neutropenia)",
+   "use": "Risk of serious complications in outpatients with solid tumours whose febrile neutropenia looks stable.",
+   "calc": {
+    "type": "sum",
+    "items": [
+     {
+      "label": "ECOG performance status 2 or more",
+      "options": [
+       {
+        "t": "No",
+        "p": 0
+       },
+       {
+        "t": "Yes",
+        "p": 2
+       }
+      ]
+     },
+     {
+      "label": "Stress hyperglycaemia (glucose 121 mg/dL or more; 250 mg/dL or more if diabetic or on steroids)",
+      "options": [
+       {
+        "t": "No",
+        "p": 0
+       },
+       {
+        "t": "Yes",
+        "p": 2
+       }
+      ]
+     },
+     {
+      "label": "COPD",
+      "options": [
+       {
+        "t": "No",
+        "p": 0
+       },
+       {
+        "t": "Yes",
+        "p": 1
+       }
+      ]
+     },
+     {
+      "label": "Chronic cardiovascular disease",
+      "options": [
+       {
+        "t": "No",
+        "p": 0
+       },
+       {
+        "t": "Yes",
+        "p": 1
+       }
+      ]
+     },
+     {
+      "label": "Mucositis grade 2 or more (NCI CTC)",
+      "options": [
+       {
+        "t": "No",
+        "p": 0
+       },
+       {
+        "t": "Yes",
+        "p": 1
+       }
+      ]
+     },
+     {
+      "label": "Monocytes under 200/µL",
+      "options": [
+       {
+        "t": "No",
+        "p": 0
+       },
+       {
+        "t": "Yes",
+        "p": 1
+       }
+      ]
+     }
+    ],
+    "max": 8,
+    "bands": [
+     {
+      "min": 0,
+      "max": 0,
+      "label": "0: low risk (class I)",
+      "detail": "Serious complications 1.1% (derivation and validation); deaths 0%."
+     },
+     {
+      "min": 1,
+      "max": 2,
+      "label": "1–2: intermediate risk (class II)",
+      "detail": "Serious complications 6.1% and 6.2%; deaths 1.6% and 0%."
+     },
+     {
+      "min": 3,
+      "max": 8,
+      "label": "3 or more: high risk (class III)",
+      "detail": "Serious complications 32.5% and 36%; deaths 4.3% and 3.1%."
+     }
+    ]
+   },
+   "notes": [
+    "Only for patients who look stable within about 3 hours of first assessment: no hypotension (systolic under 90 mm Hg) or septic shock, no acute organ failure, no known severe infection and no other reason that would itself need admission. Patients who are not stable are high risk without scoring.",
+    "Solid tumours only, built in 1,133 patients from 25 Spanish hospitals.",
+    "Chronic cardiovascular disease means conditions such as heart failure, cardiomyopathy, valve disease or cor pulmonale that can worsen during the episode. A single past episode of atrial fibrillation does not count.",
+    "COPD includes emphysema, chronic bronchitis, reduced forced expiratory volume, or needing oxygen, steroids or bronchodilators.",
+    "In validation, CISNE separated outcomes better than MASCC (AUC 0.868 vs 0.721) in this stable group."
+   ],
+   "source": "Carmona-Bayonas A et al. J Clin Oncol 2015;33:465–71 (points, classes and outcomes checked in the PubMed abstract). Item definitions checked in Jiménez-Fonseca P et al, Br J Cancer 2016 (PMC).",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/25559804/",
+   "checked": "2026-12-28"
+  },
+  {
    "id": "khorana",
    "group": "tox",
    "name": "Khorana score (VTE on chemotherapy)",
