@@ -1,5 +1,5 @@
 {
- "checked": "2026-12-23",
+ "checked": "2026-12-28",
  "groups": [
   {
    "id": "general",
@@ -32,6 +32,10 @@
   {
    "id": "breast",
    "name": "Breast"
+  },
+  {
+   "id": "gyn",
+   "name": "Gynaecology"
   },
   {
    "id": "sarcoma",
@@ -3302,6 +3306,826 @@
    },
    "source": "Fisher CG et al. Spine 2010;35:E1221–9. Checked in Global Spine J 2017 (PMC).",
    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5721994"
+  },
+  {
+   "id": "figo-cervix",
+   "group": "gyn",
+   "name": "FIGO staging: cervix (2018)",
+   "use": "Stage of cervical cancer. Clinical staging, with imaging and pathology allowed to assign the stage.",
+   "basis": "Mixed. Clinical examination first; imaging and pathology may be used for tumour size and extent at any stage, and pathology overrides imaging and clinical findings. Nodes are tagged r (imaging) or p (pathology).",
+   "tables": [
+    {
+     "head": [
+      "Stage",
+      "Definition"
+     ],
+     "rows": [
+      [
+       "I",
+       "Confined to the cervix (extension to the uterine corpus is disregarded)"
+      ],
+      [
+       "IA",
+       "Invasive carcinoma seen only on microscopy, deepest stromal invasion up to 5 mm"
+      ],
+      [
+       "IA1",
+       "Stromal invasion up to 3 mm"
+      ],
+      [
+       "IA2",
+       "Stromal invasion over 3 mm and up to 5 mm"
+      ],
+      [
+       "IB",
+       "Deepest invasion over 5 mm, still limited to the cervix; size is the greatest tumour dimension"
+      ],
+      [
+       "IB1",
+       "Invasion over 5 mm and tumour up to 2 cm"
+      ],
+      [
+       "IB2",
+       "Over 2 cm and up to 4 cm"
+      ],
+      [
+       "IB3",
+       "Over 4 cm"
+      ],
+      [
+       "II",
+       "Beyond the uterus, but not to the lower third of the vagina or the pelvic wall"
+      ],
+      [
+       "IIA",
+       "Upper two-thirds of the vagina, no parametrial involvement"
+      ],
+      [
+       "IIA1",
+       "Up to 4 cm"
+      ],
+      [
+       "IIA2",
+       "Over 4 cm"
+      ],
+      [
+       "IIB",
+       "Parametrial involvement, not up to the pelvic wall"
+      ],
+      [
+       "III",
+       "Lower third of the vagina, and/or pelvic wall, and/or hydronephrosis or non-functioning kidney, and/or pelvic or para-aortic nodes"
+      ],
+      [
+       "IIIA",
+       "Lower third of the vagina, no extension to the pelvic wall"
+      ],
+      [
+       "IIIB",
+       "Pelvic wall, and/or hydronephrosis or non-functioning kidney (unless known to be from another cause)"
+      ],
+      [
+       "IIIC",
+       "Pelvic and/or para-aortic node metastasis (micrometastases included), whatever the tumour size and extent; add r or p"
+      ],
+      [
+       "IIIC1",
+       "Pelvic nodes only"
+      ],
+      [
+       "IIIC2",
+       "Para-aortic nodes"
+      ],
+      [
+       "IV",
+       "Beyond the true pelvis, or biopsy-proven involvement of bladder or rectal mucosa (bullous oedema alone is not stage IV)"
+      ],
+      [
+       "IVA",
+       "Spread to adjacent pelvic organs"
+      ],
+      [
+       "IVB",
+       "Spread to distant organs"
+      ]
+     ]
+    }
+   ],
+   "notes": [
+    "When in doubt, assign the lower stage. The stage is set once all imaging and pathology are back, and is not changed later, including at recurrence.",
+    "IA1 and IA2 are diagnosed on a cone biopsy that removes the whole lesion; a cone with invasive cancer at the margin is staged IB1.",
+    "Lymphovascular space invasion does not change the stage. Isolated tumour cells do not change it but should be recorded. Lateral (horizontal) spread is no longer used (2019 corrigendum).",
+    "Record the imaging method or pathology technique behind any r or p, for example IIIC1r on PET-CT.",
+    "Still the current version: FIGO's 2025 Cancer Report updated staging only for GTN."
+   ],
+   "source": "Bhatla N et al. Revised FIGO staging for carcinoma of the cervix uteri. Int J Gynecol Obstet 2019;145:129–35, with the corrigendum (2019;147:279–80). Table read in FIGO's 'Cancer of the cervix uteri: 2021 update' (Int J Gynecol Obstet 2021;155 Suppl 1:28–44, PMC full text); kept in the 2025 update (2025;171 Suppl 1:87–108).",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9298213",
+   "checked": "2026-12-28"
+  },
+  {
+   "id": "figo-endometrium",
+   "group": "gyn",
+   "name": "FIGO staging: endometrium (2023)",
+   "use": "Stage of endometrial carcinoma, with histotype, LVSI and optional molecular class. Surgical-pathological staging.",
+   "basis": "Surgical-pathological: hysterectomy and node pathology set the stage, adjusted by histological type, LVSI and (where tested) molecular class. The stage can change when grade review or molecular results arrive.",
+   "tables": [
+    {
+     "caption": "FIGO 2023",
+     "head": [
+      "Stage",
+      "Definition"
+     ],
+     "rows": [
+      [
+       "I",
+       "Confined to the uterine corpus and ovary"
+      ],
+      [
+       "IA",
+       "Limited to the endometrium, or non-aggressive type with under half myometrial invasion and no or focal LVSI, or good-prognosis disease (IA3)"
+      ],
+      [
+       "IA1",
+       "Non-aggressive type limited to a polyp or confined to the endometrium"
+      ],
+      [
+       "IA2",
+       "Non-aggressive type, under half myometrial invasion, no or focal LVSI"
+      ],
+      [
+       "IA3",
+       "Low-grade endometrioid carcinoma limited to the uterus and ovary (all four conditions in the notes)"
+      ],
+      [
+       "IB",
+       "Non-aggressive type, half or more myometrial invasion, no or focal LVSI"
+      ],
+      [
+       "IC",
+       "Aggressive type limited to a polyp or confined to the endometrium"
+      ],
+      [
+       "II",
+       "Cervical stromal invasion without spread outside the uterus, or substantial LVSI, or aggressive type with myometrial invasion"
+      ],
+      [
+       "IIA",
+       "Non-aggressive type invading the cervical stroma"
+      ],
+      [
+       "IIB",
+       "Non-aggressive type with substantial LVSI"
+      ],
+      [
+       "IIC",
+       "Aggressive type with any myometrial involvement"
+      ],
+      [
+       "III",
+       "Local and/or regional spread"
+      ],
+      [
+       "IIIA1",
+       "Ovary or fallopian tube (unless IA3 criteria are met)"
+      ],
+      [
+       "IIIA2",
+       "Uterine subserosa, or through the uterine serosa"
+      ],
+      [
+       "IIIB1",
+       "Vagina and/or parametria (metastasis or direct spread)"
+      ],
+      [
+       "IIIB2",
+       "Pelvic peritoneum"
+      ],
+      [
+       "IIIC1i / IIIC1ii",
+       "Pelvic nodes: micrometastasis / macrometastasis"
+      ],
+      [
+       "IIIC2i / IIIC2ii",
+       "Para-aortic nodes up to the renal vessels, with or without pelvic nodes: micrometastasis / macrometastasis"
+      ],
+      [
+       "IVA",
+       "Bladder and/or intestinal mucosa"
+      ],
+      [
+       "IVB",
+       "Abdominal peritoneal metastasis beyond the pelvis"
+      ],
+      [
+       "IVC",
+       "Distant metastasis, including any extra- or intra-abdominal nodes above the renal vessels, lung, liver, brain, bone"
+      ]
+     ]
+    },
+    {
+     "caption": "Molecular class (when known)",
+     "head": [
+      "Finding",
+      "Effect on stage"
+     ],
+     "rows": [
+      [
+       "POLE pathogenic mutation, stage I or II",
+       "Stage IAm POLEmut, whatever the LVSI or histotype"
+      ],
+      [
+       "p53 abnormal, stage I or II with any myometrial invasion",
+       "Stage IICm p53abn"
+      ],
+      [
+       "MMR deficient or NSMP, stage I or II",
+       "Stage unchanged; recorded as, for example, IAm MMRd or IIm NSMP"
+      ],
+      [
+       "Any class, stage III or IV",
+       "Stage unchanged; class added, for example IIIm p53abn"
+      ]
+     ]
+    },
+    {
+     "caption": "FIGO 2009, for comparison",
+     "head": [
+      "Stage",
+      "Definition"
+     ],
+     "rows": [
+      [
+       "IA",
+       "None or under half myometrial invasion"
+      ],
+      [
+       "IB",
+       "Half or more myometrial invasion"
+      ],
+      [
+       "II",
+       "Cervical stromal invasion, not beyond the uterus"
+      ],
+      [
+       "IIIA",
+       "Serosa and/or adnexa"
+      ],
+      [
+       "IIIB",
+       "Vaginal and/or parametrial involvement"
+      ],
+      [
+       "IIIC1 / IIIC2",
+       "Pelvic nodes / para-aortic nodes"
+      ],
+      [
+       "IVA",
+       "Bladder and/or bowel mucosa"
+      ],
+      [
+       "IVB",
+       "Distant metastases, including intra-abdominal spread and/or inguinal nodes"
+      ]
+     ]
+    }
+   ],
+   "notes": [
+    "Non-aggressive: low-grade (grade 1–2) endometrioid. Aggressive: grade 3 endometrioid, serous, clear cell, mixed, undifferentiated, carcinosarcoma, mesonephric-like and gastrointestinal-type mucinous carcinoma.",
+    "LVSI: focal is under 5 vessels; substantial is 5 or more (WHO 2020 threshold).",
+    "IA3 needs all of: no more than superficial (under 50%) myometrial invasion, no substantial LVSI, no other metastases, and a one-sided ovarian tumour limited to the ovary without capsule invasion or rupture.",
+    "Nodes: micrometastasis 0.2–2 mm and/or over 200 cells; macrometastasis over 2 mm. Isolated tumour cells do not upstage (pN0(i+)).",
+    "How 2023 relates to 2009: 2009 IA splits into IA1, IA2 and IC, or moves to IIB (substantial LVSI) or IIC (aggressive type); 2009 IB becomes IB or IIC; 2009 IIIA with a low-grade ovarian tumour can become IA3; 2009 IIIC gains micro/macro substages; pelvic peritoneum is now IIIB2 and abdominal peritoneum IVB, with distant disease IVC. Stages III and IV are otherwise anatomic, as in 2009.",
+    "Molecular testing is encouraged but optional. Without it, grade 3 endometrioid is grouped with the aggressive types. Many trials and some guidelines still report 2009 stages.",
+    "Carcinosarcoma is staged with this system, not the sarcoma one."
+   ],
+   "source": "Berek JS et al. FIGO staging of endometrial cancer: 2023. Int J Gynecol Obstet 2023;162:383–94 (PMC full text). Molecular rules and IA3 conditions checked in Koskas M et al. Cancer of the corpus uteri: a 2025 update. Int J Gynecol Obstet 2025;171 Suppl 1:60–77 (PMC full text). The 2009 comparison is from those papers.",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10482588",
+   "checked": "2026-12-28"
+  },
+  {
+   "id": "figo-ovary",
+   "group": "gyn",
+   "name": "FIGO staging: ovary, fallopian tube and peritoneum (2014)",
+   "use": "Stage of epithelial ovarian, tubal and primary peritoneal cancer. Surgical-pathological staging.",
+   "basis": "Surgical-pathological: set at laparotomy or laparoscopy with histology and cytology. Imaging helps but does not replace surgical staging. Nodes must be proven by cytology or histology. If chemotherapy is given first, diagnosis must be confirmed by histology or cytology.",
+   "tables": [
+    {
+     "head": [
+      "Stage",
+      "Definition"
+     ],
+     "rows": [
+      [
+       "IA",
+       "One ovary (capsule intact) or one tube; no tumour on the surface; negative ascites or washings"
+      ],
+      [
+       "IB",
+       "Both ovaries or both tubes; otherwise as IA"
+      ],
+      [
+       "IC1",
+       "Limited to ovaries or tubes, with surgical spill"
+      ],
+      [
+       "IC2",
+       "Capsule ruptured before surgery, or tumour on the ovarian or tubal surface"
+      ],
+      [
+       "IC3",
+       "Malignant cells in ascites or peritoneal washings"
+      ],
+      [
+       "IIA",
+       "Extension and/or implants on the uterus, tubes or ovaries"
+      ],
+      [
+       "IIB",
+       "Extension to other pelvic intraperitoneal tissues"
+      ],
+      [
+       "IIIA1(i)",
+       "Positive retroperitoneal nodes only, metastasis up to 10 mm"
+      ],
+      [
+       "IIIA1(ii)",
+       "Positive retroperitoneal nodes only, metastasis over 10 mm"
+      ],
+      [
+       "IIIA2",
+       "Microscopic peritoneal involvement above the pelvic brim, with or without positive nodes"
+      ],
+      [
+       "IIIB",
+       "Macroscopic peritoneal metastasis beyond the pelvis, up to 2 cm, with or without positive nodes"
+      ],
+      [
+       "IIIC",
+       "Macroscopic peritoneal metastasis beyond the pelvis, over 2 cm, with or without positive nodes; includes spread to the liver or spleen capsule without parenchymal involvement"
+      ],
+      [
+       "IVA",
+       "Pleural effusion with positive cytology"
+      ],
+      [
+       "IVB",
+       "Parenchymal metastases and extra-abdominal disease, including inguinal nodes and nodes outside the abdominal cavity"
+      ]
+     ]
+    }
+   ],
+   "notes": [
+    "Primary peritoneal cancer has no stage I. Record the primary site (ovary, tube or peritoneum, or undesignated) and the histological type.",
+    "Omental spread into the spleen or liver is IIIC; an isolated parenchymal metastasis in the spleen or liver is IVB.",
+    "Still the current version: FIGO's 2021 and 2025 updates both keep the 2014 staging."
+   ],
+   "source": "Prat J. Staging classification for cancer of the ovary, fallopian tube, and peritoneum. Int J Gynecol Obstet 2014;124:1–5. Table read in Berek JS et al. Cancer of the ovary, fallopian tube, and peritoneum: 2021 update. Int J Gynecol Obstet 2021;155 Suppl 1:61–85 (PMC full text); the 2025 update (Renz M et al.) keeps it.",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9298325",
+   "checked": "2026-12-28"
+  },
+  {
+   "id": "figo-vulva",
+   "group": "gyn",
+   "name": "FIGO staging: vulva (2021)",
+   "use": "Stage of vulvar cancer (all types except melanoma). Surgical-pathological staging, with imaging findings allowed.",
+   "basis": "Mainly surgical-pathological (excision and groin node pathology). The 2021 revision lets cross-sectional imaging findings be used in staging, as in cervical cancer.",
+   "tables": [
+    {
+     "head": [
+      "Stage",
+      "Definition"
+     ],
+     "rows": [
+      [
+       "I",
+       "Confined to the vulva"
+      ],
+      [
+       "IA",
+       "Tumour up to 2 cm and stromal invasion up to 1 mm"
+      ],
+      [
+       "IB",
+       "Tumour over 2 cm or stromal invasion over 1 mm"
+      ],
+      [
+       "II",
+       "Any size, extending to the lower third of the urethra, vagina or anus, with negative nodes"
+      ],
+      [
+       "III",
+       "Any size, extending to the upper part of adjacent perineal structures, or any number of non-fixed, non-ulcerated nodes"
+      ],
+      [
+       "IIIA",
+       "Upper two-thirds of the urethra or vagina, bladder or rectal mucosa, or regional node metastases up to 5 mm"
+      ],
+      [
+       "IIIB",
+       "Regional node metastases over 5 mm"
+      ],
+      [
+       "IIIC",
+       "Regional node metastases with extracapsular spread"
+      ],
+      [
+       "IV",
+       "Fixed to bone, or fixed or ulcerated nodes, or distant metastases"
+      ],
+      [
+       "IVA",
+       "Fixed to pelvic bone, or fixed or ulcerated regional nodes"
+      ],
+      [
+       "IVB",
+       "Distant metastases"
+      ]
+     ]
+    }
+   ],
+   "notes": [
+    "Regional nodes are inguinal and femoral. The 2021 table does not name pelvic nodes; in the 2009 version and in TNM, pelvic node metastasis counts as distant (IVB/M1).",
+    "Depth of invasion is now measured from the basement membrane of the deepest adjacent dysplastic, tumour-free rete ridge (or nearest dysplastic rete peg) to the deepest point of invasion.",
+    "Node size follows the micro/macrometastasis rules used for cervix; isolated tumour cells do not count. Recording HPV status is strongly advised.",
+    "Still the current version: FIGO's 2025 Cancer Report updated staging only for GTN."
+   ],
+   "source": "Olawaiye AB et al. FIGO staging for carcinoma of the vulva: 2021 revision. Int J Gynecol Obstet 2021;155:43–7 (PMC full text).",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9290586",
+   "checked": "2026-12-28"
+  },
+  {
+   "id": "figo-vagina",
+   "group": "gyn",
+   "name": "FIGO staging: vagina (2009)",
+   "use": "Stage of primary vaginal cancer. Clinical staging.",
+   "basis": "Clinical: examination (often under anaesthesia), biopsy and imaging before treatment. CT, MRI and PET-CT findings should be recorded but do not change the clinical stage.",
+   "tables": [
+    {
+     "head": [
+      "Stage",
+      "Definition"
+     ],
+     "rows": [
+      [
+       "I",
+       "Limited to the vaginal wall"
+      ],
+      [
+       "II",
+       "Into the paravaginal (subvaginal) tissues, not to the pelvic wall"
+      ],
+      [
+       "III",
+       "Extends to the pelvic wall. FIGO's chapter table (aligned with TNM) also puts here: lower third of the vagina, hydronephrosis or non-functioning kidney, or pelvic or inguinal node metastasis"
+      ],
+      [
+       "IVA",
+       "Invades bladder or rectal mucosa, and/or extends beyond the true pelvis"
+      ],
+      [
+       "IVB",
+       "Distant metastasis (for example lung, bone)"
+      ]
+     ]
+    }
+   ],
+   "notes": [
+    "A tumour that involves the cervix is staged as cervical cancer, and one that involves the vulva as vulvar cancer.",
+    "TNM (AJCC 8th) further splits I and II into A (up to 2 cm) and B (over 2 cm); FIGO does not.",
+    "Still the current version: FIGO's 2021 and 2025 vaginal chapters describe the 2009 staging."
+   ],
+   "source": "FIGO 2009 staging, as given in Adams TS, Rogers LJ, Cuello MA. Cancer of the vagina: 2021 update. Int J Gynecol Obstet 2021;155 Suppl 1:19–27 (PMC full text); 2025 update by Adams TS et al.",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9298013",
+   "checked": "2026-12-28"
+  },
+  {
+   "id": "figo-sarcoma",
+   "group": "gyn",
+   "name": "FIGO staging: uterine sarcoma (2009)",
+   "use": "Stage of uterine leiomyosarcoma, endometrial stromal sarcoma and adenosarcoma. Surgical-pathological staging.",
+   "basis": "Surgical-pathological: set from the hysterectomy specimen and surgical findings.",
+   "tables": [
+    {
+     "caption": "Leiomyosarcoma and endometrial stromal sarcoma",
+     "head": [
+      "Stage",
+      "Definition"
+     ],
+     "rows": [
+      [
+       "IA",
+       "Limited to the uterus, up to 5 cm"
+      ],
+      [
+       "IB",
+       "Limited to the uterus, over 5 cm"
+      ],
+      [
+       "IIA",
+       "Beyond the uterus within the pelvis: adnexa"
+      ],
+      [
+       "IIB",
+       "Other pelvic tissues"
+      ],
+      [
+       "IIIA",
+       "Infiltrates abdominal tissues (not just protruding into the abdomen): one site"
+      ],
+      [
+       "IIIB",
+       "More than one site"
+      ],
+      [
+       "IIIC",
+       "Pelvic and/or para-aortic node metastasis"
+      ],
+      [
+       "IVA",
+       "Invades bladder and/or rectum"
+      ],
+      [
+       "IVB",
+       "Distant metastasis"
+      ]
+     ]
+    },
+    {
+     "caption": "Adenosarcoma",
+     "head": [
+      "Stage",
+      "Definition"
+     ],
+     "rows": [
+      [
+       "IA",
+       "Limited to the endometrium or endocervix, no myometrial invasion"
+      ],
+      [
+       "IB",
+       "Up to half myometrial invasion"
+      ],
+      [
+       "IC",
+       "More than half myometrial invasion"
+      ],
+      [
+       "II–IV",
+       "As for leiomyosarcoma"
+      ]
+     ]
+    }
+   ],
+   "notes": [
+    "Carcinosarcoma is staged as endometrial carcinoma.",
+    "Synchronous tumours of the uterine corpus and ovary or pelvis with ovarian or pelvic endometriosis are classed as separate primaries.",
+    "The 2009 paper grouped endometrial stromal sarcoma with adenosarcoma; later FIGO reports and TNM stage it like leiomyosarcoma, as shown here.",
+    "No newer FIGO sarcoma staging has been published; the 2025 Cancer Report updated staging only for GTN."
+   ],
+   "source": "Prat J. FIGO staging for uterine sarcomas. Int J Gynecol Obstet 2009;104:177–8. Checked in the MSD Manual table (FIGO/AJCC 8th) and a 2014 review reproducing Prat's table (secondary).",
+   "url": "https://www.msdmanuals.com/professional/multimedia/table/figo-surgical-staging-of-uterine-sarcoma-leiomyosarcoma-and-endometrial-stromal-sarcoma",
+   "secondary": true,
+   "checked": "2026-12-28"
+  },
+  {
+   "id": "figo-gtn",
+   "group": "gyn",
+   "name": "FIGO staging: gestational trophoblastic neoplasia (2026)",
+   "use": "Anatomic stage plus the FIGO-modified WHO risk score, written as stage:score (for example III:8). Staged from hCG, imaging and pathology.",
+   "basis": "Non-surgical: hCG, imaging and, where available, pathology. Record the imaging method or pathology technique used. Nodes count when 10 mm or more in short axis and are tagged r (imaging) or p (pathology); surgical node staging is not recommended.",
+   "tables": [
+    {
+     "caption": "Anatomic stage (FIGO 2026)",
+     "head": [
+      "Stage",
+      "Definition"
+     ],
+     "rows": [
+      [
+       "I",
+       "Confined to the uterine corpus and cervix"
+      ],
+      [
+       "II",
+       "Extends to the adnexa, vagina or broad ligament, but limited to the genital structures"
+      ],
+      [
+       "III",
+       "Lung metastasis, with or without genital tract involvement, or node metastasis below the diaphragm"
+      ],
+      [
+       "IV",
+       "All other metastatic sites, including node metastasis above the diaphragm"
+      ]
+     ]
+    },
+    {
+     "caption": "PSTT and ETT (not scored)",
+     "head": [
+      "Stage",
+      "Prognostic factor"
+     ],
+     "rows": [
+      [
+       "I–III:GP",
+       "Good prognosis: under 48 months from the antecedent pregnancy"
+      ],
+      [
+       "I–III:PP",
+       "Poor prognosis: 48 months or more from the antecedent pregnancy"
+      ],
+      [
+       "IV",
+       "Always poor prognosis"
+      ]
+     ]
+    },
+    {
+     "caption": "Post-molar GTN: hCG criteria (2026)",
+     "head": [
+      "Pattern",
+      "Definition"
+     ],
+     "rows": [
+      [
+       "Plateau",
+       "Change under 10% (rise or fall) across four values over at least 3 weeks (days 1, 7, 14, 21)"
+      ],
+      [
+       "Rise",
+       "Rise over 10% across three consecutive weekly values over at least 2 weeks (days 1, 7, 14)"
+      ]
+     ]
+    }
+   ],
+   "calc": {
+    "type": "sum",
+    "table": true,
+    "items": [
+     {
+      "label": "Age",
+      "options": [
+       {
+        "t": "Under 40",
+        "p": 0
+       },
+       {
+        "t": "40 or older",
+        "p": 1
+       }
+      ]
+     },
+     {
+      "label": "Antecedent pregnancy",
+      "options": [
+       {
+        "t": "Hydatidiform mole",
+        "p": 0
+       },
+       {
+        "t": "Abortion, miscarriage or ectopic",
+        "p": 1
+       },
+       {
+        "t": "Term pregnancy",
+        "p": 2
+       }
+      ]
+     },
+     {
+      "label": "Interval from index pregnancy (months)",
+      "options": [
+       {
+        "t": "Under 4",
+        "p": 0
+       },
+       {
+        "t": "4–6",
+        "p": 1
+       },
+       {
+        "t": "7–12",
+        "p": 2
+       },
+       {
+        "t": "Over 12",
+        "p": 4
+       }
+      ]
+     },
+     {
+      "label": "Pretreatment hCG (mIU/mL)",
+      "options": [
+       {
+        "t": "Under 1,000",
+        "p": 0
+       },
+       {
+        "t": "1,000 to under 10,000",
+        "p": 1
+       },
+       {
+        "t": "10,000 to under 100,000",
+        "p": 2
+       },
+       {
+        "t": "100,000 or more",
+        "p": 4
+       }
+      ]
+     },
+     {
+      "label": "Largest tumour, uterine or metastatic (cm)",
+      "options": [
+       {
+        "t": "Under 3",
+        "p": 0
+       },
+       {
+        "t": "3–5",
+        "p": 1
+       },
+       {
+        "t": "Over 5",
+        "p": 2
+       }
+      ]
+     },
+     {
+      "label": "Site of metastases (highest-scoring site)",
+      "options": [
+       {
+        "t": "None, lung or vagina",
+        "p": 0
+       },
+       {
+        "t": "Spleen or kidney",
+        "p": 1
+       },
+       {
+        "t": "Gastrointestinal tract",
+        "p": 2
+       },
+       {
+        "t": "Brain or liver",
+        "p": 4
+       }
+      ]
+     },
+     {
+      "label": "Number of metastases",
+      "options": [
+       {
+        "t": "None",
+        "p": 0
+       },
+       {
+        "t": "1–4",
+        "p": 1
+       },
+       {
+        "t": "5–8",
+        "p": 2
+       },
+       {
+        "t": "Over 8",
+        "p": 4
+       }
+      ]
+     }
+    ],
+    "max": 21,
+    "bands": [
+     {
+      "min": 0,
+      "max": 6,
+      "label": "0–6: low risk",
+      "detail": "Usually single-agent chemotherapy. Scores of 5–6 resist single agents more often; with other adverse features, multi-agent first-line treatment may be considered."
+     },
+     {
+      "min": 7,
+      "max": 12,
+      "label": "7–12: high risk",
+      "detail": "Multi-agent chemotherapy."
+     },
+     {
+      "min": 13,
+      "max": 21,
+      "label": "13 or more: ultra-high risk",
+      "detail": "New in 2026. May benefit from induction chemotherapy."
+     }
+    ]
+   },
+   "notes": [
+    "Changes from FIGO 2000: cervix added to stage I and broad ligament to stage II; node metastasis staged (below diaphragm III, above IV); 'previous failed chemotherapy' removed from the score; ectopic now scored with abortion; size means tumour, not uterine, size; new ultra-high-risk group; the 6-month persistent hCG criterion dropped; PSTT and ETT now staged with a GP/PP factor instead of the score.",
+    "Count only lung lesions 1 cm or more, on chest X-ray or chest CT; micrometastases do not count for stage or score. Do not count the uterine tumour as a metastasis. Assess vaginal metastases clinically and by imaging.",
+    "With several earlier pregnancies, the most recent one (including the current pregnancy) is the index pregnancy.",
+    "Measure tumour size by MRI, Doppler ultrasound or pathology, not CT. Do imaging and hCG as close as possible to the start of treatment.",
+    "A corrigendum to the 2026 paper has been published; check it against this table."
+   ],
+   "source": "Ngan HYS et al. FIGO staging for gestational trophoblastic neoplasia: 2026. Int J Gynecol Obstet 2026;174:1172–80 (PMC full text).",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13505264",
+   "checked": "2026-12-28"
   }
  ]
 }

@@ -148,6 +148,7 @@ h2{font-size:20px;line-height:1.2;margin:0 0 12px}
 .calc .clr{background:none;border:0;color:var(--teal);text-decoration:underline;cursor:pointer;font-size:14px;padding:8px 0 0;min-height:36px}
 .scn{font-size:14px;margin:6px 0;padding-left:18px}
 .scn li{margin-bottom:4px}
+.basis{font-size:14px;margin:0 0 10px;padding:8px 10px;border-left:3px solid var(--teal);background:var(--tealbg);border-radius:6px}
 .sec2{display:inline-block;font-size:12px;font-weight:700;border:1.5px solid var(--warn);color:var(--warn);border-radius:999px;padding:0 8px;margin-left:6px}
 @media(max-width:420px){nav a{padding:12px 4px;font-size:15px}.tw table{font-size:13px}}
 </style>
@@ -201,7 +202,7 @@ h2{font-size:20px;line-height:1.2;margin:0 0 12px}
 
   <section id="scores" hidden>
     <h2>Scores and classifications</h2>
-    <p class="theme">Standard oncology risk scores, grading systems and response criteria, each with its source. Tap a name to open it, or the star to keep it under Favourites; where the inputs are simple there is a calculator under the table. <b>For learning only:</b> check the original paper before using a score in patient care.</p>
+    <p class="theme">Standard oncology risk scores, grading and staging systems and response criteria, each with its source. Tap a name to open it, or the star to keep it under Favourites; where the inputs are simple there is a calculator under the table. <b>For learning only:</b> check the original paper before using a score in patient care.</p>
     <div class="scbar"><input id="sq" type="search" placeholder="Search scores, e.g. IPI, Child-Pugh, RECIST" aria-label="Search scores"></div>
     <div class="chips" id="scChips" role="group" aria-label="Score group"></div>
     <p class="count" id="scCount"></p>
@@ -398,7 +399,7 @@ function scMatch(x){
   if (scGroup === 'fav' ? !isFav(x.id) : (scGroup !== 'all' && x.group !== scGroup)) return false;
   const q = $('sq').value.trim().toLowerCase();
   if (!q) return true;
-  const hay = [x.name, x.use, x.source, ...(x.notes || []), ...(x.tables || []).flatMap(t => [t.caption || '', ...t.rows.flat()]),
+  const hay = [x.name, x.use, x.basis || '', x.source, ...(x.notes || []), ...(x.tables || []).flatMap(t => [t.caption || '', ...t.rows.flat()]),
     ...((x.calc && x.calc.items) || []).map(i => i.label)].join(' ').toLowerCase();
   return hay.includes(q);
 }
@@ -589,8 +590,9 @@ function scoreHTML(x){
   return `<div class="scw"><details class="sc" id="sc-${esc(x.id)}" data-id="${esc(x.id)}">
     <summary><span class="nm"><span>${esc(x.name)}</span></span><span class="us">${esc(x.use)}</span>${(scGroup === 'all' || scGroup === 'fav') && g ? `<span class="gp">${esc(g.name)}</span>` : ''}</summary>
     <div class="in">
+      ${x.basis ? `<p class="basis"><b>Staging basis:</b> ${esc(x.basis)}</p>` : ''}
       ${(x.tables || []).map(tableHTML).join('')}
-      ${x.calc && x.calc.items && (x.calc.type === 'max' || !(x.tables || []).length) ? scoreTable(x) : ''}
+      ${x.calc && x.calc.items && (x.calc.type === 'max' || x.calc.table || !(x.tables || []).length) ? scoreTable(x) : ''}
       ${calcHTML(x)}
       ${(x.notes || []).length ? `<ul class="scn">${x.notes.map(n => `<li>${esc(n)}</li>`).join('')}</ul>` : ''}
       <p class="src">${esc(x.source)}${x.checked && fmtDate(x.checked) ? ` Checked ${esc(fmtDate(x.checked))}.` : ''}${x.secondary ? '<span class="sec2">checked via a secondary source</span>' : ''}${x.url ? ` · <a href="${esc(x.url)}" target="_blank" rel="noopener">Open source</a>` : ''}</p>
