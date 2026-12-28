@@ -464,6 +464,11 @@ function calcHTML(x){
     fs(x.id + '-out', 'At least 1 bone metastasis outside the spine and pelvis', [{t:'No',p:0},{t:'Yes',p:1}]),
     fs(x.id + '-visc', 'Visceral metastases', [{t:'None'},{t:'Present, not measurable'},{t:'Measurable'}]),
     fs(x.id + '-gl', 'Gleason 8 or more', [{t:'No',p:0},{t:'Yes',p:1}])].join('');
+  else if (c.type === 'sedlis') body = [
+    fs(x.id + '-neg', 'Nodes, margins and parametria all negative', [{t:'Yes'},{t:'No'}]),
+    fs(x.id + '-lvsi', 'LVSI', [{t:'Absent'},{t:'Present'}]),
+    fs(x.id + '-str', 'Stromal invasion', [{t:'Superficial third'},{t:'Middle third'},{t:'Deep third'}]),
+    fs(x.id + '-size', 'Clinical tumour size', [{t:'Under 2 cm'},{t:'2 to under 4 cm'},{t:'4 to under 5 cm'},{t:'5 cm or more'}])].join('');
   else if (c.type === 'albi') body = `
     <div class="num"><label for="${x.id}-bil">Bilirubin</label><input id="${x.id}-bil" type="number" inputmode="decimal" min="0" step="any"><select id="${x.id}-bilu" aria-label="Bilirubin unit"><option value="1">µmol/L</option><option value="17.1">mg/dL</option></select></div>
     <div class="num"><label for="${x.id}-alb">Albumin</label><input id="${x.id}-alb" type="number" inputmode="decimal" min="0" step="any"><select id="${x.id}-albu" aria-label="Albumin unit"><option value="1">g/L</option><option value="10">g/dL</option></select></div>`;
@@ -690,6 +695,14 @@ function runCalc(form){
     else if (z === 0 && m === 1) r = 'Intermediate';
     else r = z === 0 ? 'Very low' : 'Low';
     return show(`${r} risk`, '');
+  }
+  if (c.type === 'sedlis') {
+    const ng = pick(form, x.id + '-neg'), lv = pick(form, x.id + '-lvsi'), st = pick(form, x.id + '-str'), z = pick(form, x.id + '-size');
+    if (ng === 1) return show('High risk, not Sedlis', 'Positive nodes, margins or parametria: Peters criteria apply (chemoradiation).');
+    if (lv === null || st === null || z === null) return show('Answer LVSI, stromal invasion and size', '');
+    const meets = lv === 1 ? (st === 2 || (st === 1 && z >= 1) || (st === 0 && z === 3)) : (st >= 1 && z >= 2);
+    return meets ? show('Meets Sedlis criteria', 'Intermediate risk: adjuvant pelvic radiotherapy (GOG 92).')
+      : show('Does not meet Sedlis criteria', 'No combination of LVSI, stromal invasion and size qualifies.');
   }
   if (c.type === 'mhspc') {
     const bo = pick(form, x.id + '-bone'), ou = pick(form, x.id + '-out'), vi = pick(form, x.id + '-visc'), gl = pick(form, x.id + '-gl');
