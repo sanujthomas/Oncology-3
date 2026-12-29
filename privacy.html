@@ -8,14 +8,14 @@
 <link rel="icon" href="icon-192.png">
 <style>
 :root{color-scheme:light;--bg:#fff;--ink:#11181c;--mute:#5b6770;--line:#e3e8ea;--card:#f5f8f8;--teal:#0d8080}
-:root.night{color-scheme:dark;--bg:#0d1315;--ink:#e8eef0;--mute:#97a6ad;--line:#22302f;--card:#152022;--teal:#3cc7c2}
+:root.night:not([data-theme]),:root[data-theme=dark]{color-scheme:dark;--bg:#0d1315;--ink:#e8eef0;--mute:#97a6ad;--line:#22302f;--card:#152022;--teal:#3cc7c2}
 *{box-sizing:border-box}
 html,body{margin:0}
 body{background:var(--bg);color:var(--ink);font:16px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif}
 a{color:var(--teal)}
 .wrap{max-width:760px;margin:0 auto;padding:0 max(16px,env(safe-area-inset-left,0px)) 40px max(16px,env(safe-area-inset-right,0px))}
 header{background:#0d8080;color:#fff}
-:root.night header{background:#0f2e2d}
+:root.night:not([data-theme]) header,:root[data-theme=dark] header{background:#0f2e2d}
 header .wrap{padding-top:28px;padding-bottom:22px}
 header a{color:#fff;font-weight:600}
 h1{font-size:clamp(28px,6vw,40px);line-height:1.1;margin:10px 0 6px;font-weight:750}
@@ -26,7 +26,7 @@ li{margin-bottom:6px}
 .box{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin-top:22px}
 .mute{color:var(--mute);font-size:14px}
 </style>
-<script>{const r=document.documentElement,f=()=>{const h=new Date().getHours(),n=h<6||h>=18;r.classList.toggle('night',n);const m=document.querySelector('meta[name=theme-color]');if(m)m.setAttribute('content',n?'#0f2e2d':'#0d8080');};f();setInterval(f,60000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)f();});}</script>
+<script>{const r=document.documentElement,f=()=>{let t='auto';try{t=localStorage.getItem('onc3-theme')||'auto';}catch(e){}if(t==='light'||t==='dark')r.dataset.theme=t;else delete r.dataset.theme;const h=new Date().getHours(),n=h<6||h>=18;r.classList.toggle('night',n);const d=t==='dark'||(t!=='light'&&n);const m=document.querySelector('meta[name=theme-color]');if(m)m.setAttribute('content',d?'#0f2e2d':'#0d8080');};f();setInterval(f,60000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)f();});}</script>
 </head>
 <body>
 <header>
@@ -49,6 +49,7 @@ li{margin-bottom:6px}
   <ul>
     <li><b>Your quiz marks.</b> When you tap "I knew it" or "Review again" on a quiz, the app saves that choice so the To review list works.</li>
     <li><b>Your favourite scores.</b> When you star a score on the Scores page, the app saves which ones you starred so the Favourites list works.</li>
+    <li><b>Your theme choice.</b> If you pick Light or Dark in the menu, the app saves that choice so the page keeps that look. Auto, the default, saves nothing.</li>
     <li><b>That you have seen the disclaimer.</b> The app remembers that you read the educational-use notice, so it does not show it every time.</li>
     <li><b>An offline copy of the app.</b> The app saves its own pages, icons, study points, scores and node maps on your device so it opens without a connection.</li>
   </ul>
