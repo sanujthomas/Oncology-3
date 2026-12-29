@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>Oncology 3</title>
-<meta name="claude:search" content="Oncology 3 is a daily study app for medical oncology residents: three points a day, one quiz with a tap-to-reveal answer and two facts, each with an evidence tag and a source link. It follows a weekly tumour-site plan, has a browse view with search and a review list, a Scores page of oncology risk scores and classifications with simple calculators, a Nodes page with drawn lymph node maps showing regional and distant nodes for each tumour site, and uses a white page from 6 am and a dark page from 6 pm with teal highlights. Like a flashcard or daily-learning app.">
+<meta name="claude:search" content="Oncology 3 is a daily study app for medical oncology residents: three points a day, one quiz with a tap-to-reveal answer and two facts, each with an evidence tag and a source link. It follows a weekly tumour-site plan, has a browse view with search and a review list, a Scores page of oncology risk scores and classifications with simple calculators, a Nodes page with drawn lymph node maps showing regional and distant nodes for each tumour site, a How to use page and an About page with landmark papers in a menu at the top right, and uses a white page from 6 am and a dark page from 6 pm with teal highlights. Like a flashcard or daily-learning app.">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#0d8080">
 <link rel="manifest" href="manifest.webmanifest">
@@ -172,6 +172,48 @@ h2{font-size:20px;line-height:1.2;margin:0 0 12px}
 .lg li{display:flex;gap:8px;align-items:flex-start;margin-bottom:5px}
 .lg svg{flex:none;width:18px;height:18px;margin-top:2px}
 .ndp{font-size:15px;margin:6px 0 10px}
+/* Menu in the top right of the header: How to use and About. */
+header .wrap{position:relative}
+.menu{position:absolute;top:14px;right:max(12px,env(safe-area-inset-right,0px));z-index:30}
+.menubtn{display:flex;align-items:center;gap:6px;min-height:44px;padding:8px 14px 8px 12px;border-radius:999px;border:1.5px solid rgba(255,255,255,.6);background:rgba(255,255,255,.12);color:#fff;font-weight:650;font-size:15px;cursor:pointer}
+.menubtn svg{width:18px;height:18px;flex:none}
+.menubtn .cv{width:12px;height:12px;transition:transform .15s}
+.menubtn[aria-expanded=true]{background:rgba(255,255,255,.26)}
+.menubtn[aria-expanded=true] .cv{transform:rotate(180deg)}
+.menubtn:focus-visible{outline:3px solid #fff;outline-offset:2px}
+.menulist{position:absolute;right:0;top:calc(100% + 8px);width:min(270px,calc(100vw - 24px));margin:0;padding:6px;list-style:none;background:var(--bg);color:var(--ink);border:1px solid var(--line);border-radius:14px;box-shadow:0 12px 32px rgba(0,0,0,.28)}
+.menulist[hidden]{display:none}
+.menulist a{display:block;padding:10px 12px;min-height:44px;border-radius:10px;color:var(--ink);text-decoration:none;font-weight:650;font-size:16px;line-height:1.3}
+.menulist a small{display:block;font-weight:400;color:var(--mute);font-size:13px;margin-top:2px}
+.menulist a:hover,.menulist a:focus-visible{background:var(--tealbg);outline:none}
+.menulist a[aria-current=page]{color:var(--teal)}
+@media(max-width:360px){.menubtn .ml{display:none}.menubtn{padding:8px 10px}}
+/* How to use and About pages */
+.doc h3{font-size:18px;line-height:1.3;margin:26px 0 8px;scroll-margin-top:12px}
+.doc p{margin:0 0 10px}
+.doc ul,.doc ol{margin:0 0 12px;padding-left:22px}
+.doc li{margin-bottom:6px}
+.doc .lead{font-size:17px;margin:0 0 14px}
+.doc .toc{flex-wrap:wrap;overflow:visible}
+.doc .toc button{font-size:14px;min-height:38px}
+.facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:4px 0 16px}
+.facts div{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px 8px;text-align:center}
+.facts b{display:block;font-size:24px;line-height:1.1;color:var(--teal)}
+.facts span{font-size:13px;color:var(--mute)}
+.parts{list-style:none;padding:0!important}
+.parts li{border:1px solid var(--line);background:var(--card);border-radius:14px;padding:12px 14px;margin-bottom:10px}
+.parts li b{color:var(--teal)}
+.papers{list-style:none;padding:0!important;counter-reset:pp}
+.papers li{border-left:4px solid var(--teal);background:var(--card);border-radius:0 12px 12px 0;padding:10px 14px;margin-bottom:12px}
+.papers .yr{font-weight:750;color:var(--teal);font-size:14px}
+.papers .pt{display:block;font-weight:650;margin:2px 0 4px;line-height:1.35}
+.papers .pw{display:block;font-size:15px;margin-bottom:4px}
+.papers .pc{display:block;font-size:14px;color:var(--mute)}
+.keys{display:flex;flex-direction:column;gap:6px;margin:8px 0}
+.key{display:flex;align-items:flex-start;gap:8px;font-size:15px}
+.key svg{width:20px;height:20px;flex:none;margin-top:1px}
+.tip{background:var(--tealbg);border-radius:12px;padding:10px 14px;margin:0 0 12px;font-size:15px}
+code.h{font-size:14px;background:var(--card);border:1px solid var(--line);border-radius:6px;padding:1px 5px;white-space:nowrap}
 @media(max-width:420px){nav{gap:2px}nav a{padding:12px 2px;font-size:14px;line-height:1.2}.tw table{font-size:13px}}
 </style>
 <script>{const h=new Date().getHours();if(h<6||h>=18){document.documentElement.classList.add('night');document.querySelector('meta[name=theme-color]').setAttribute('content','#0f2e2d');}}</script>
@@ -179,6 +221,13 @@ h2{font-size:20px;line-height:1.2;margin:0 0 12px}
 <body>
 <header>
   <div class="wrap">
+    <div class="menu">
+      <button type="button" class="menubtn" id="menuBtn" aria-expanded="false" aria-controls="menuList"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" fill="none"/></svg><span class="ml">Menu</span><svg class="cv" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M2 4.2l4 3.8 4-3.8" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+      <ul class="menulist" id="menuList" hidden>
+        <li><a href="#how-to-use" id="menu-how-to-use">How to use Oncology 3<small>Find your way around the app</small></a></li>
+        <li><a href="#about" id="menu-about">About Oncology 3<small>What it is, and landmark papers to read</small></a></li>
+      </ul>
+    </div>
     <h1 class="brand"><span>Oncology</span><img src="logo.png" alt="3" width="52" height="52"></h1>
     <p class="tagline">Learn three things in oncology today</p>
     <p class="sub" id="sub"></p>
@@ -239,6 +288,149 @@ h2{font-size:20px;line-height:1.2;margin:0 0 12px}
     <div class="chips" id="ndChips" role="group" aria-label="Site group"></div>
     <p class="count" id="ndCount"></p>
     <div id="ndList"><p class="theme">Loading node maps…</p></div>
+  </section>
+
+  <section id="howto" class="doc" hidden>
+    <h2>How to use Oncology 3</h2>
+    <p class="lead">Oncology 3 gives you three short points a day, plus reference tools you can open on a ward round. This page shows where everything is and how to get the most from it.</p>
+    <div class="chips toc" role="group" aria-label="On this page">
+      <button type="button" data-goto="hu-start">Quick start</button>
+      <button type="button" data-goto="hu-today">Today</button>
+      <button type="button" data-goto="hu-week">Week plan</button>
+      <button type="button" data-goto="hu-browse">Browse</button>
+      <button type="button" data-goto="hu-scores">Scores</button>
+      <button type="button" data-goto="hu-nodes">Nodes</button>
+      <button type="button" data-goto="hu-links">Links</button>
+      <button type="button" data-goto="hu-install">Install and offline</button>
+      <button type="button" data-goto="hu-data">Your data</button>
+    </div>
+
+    <h3 id="hu-start">Quick start</h3>
+    <ol>
+      <li>Open <b>Today</b> and try the quiz before you tap <b>Show answer</b>.</li>
+      <li>Mark it <b>I knew it</b> or <b>Review again</b>, then read the two facts below it.</li>
+      <li>Come back tomorrow. Each week covers one tumour site, from epidemiology to follow-up.</li>
+    </ol>
+    <p class="tip">The five tabs under the title take you around the app: <b>Today</b>, <b>Week plan</b>, <b>Browse</b>, <b>Scores</b> and <b>Nodes</b>. The <b>Menu</b> button in the top right corner opens this page and the About page.</p>
+    <p>Under the title you'll see today's date and the tumour site of the week. The page is white from 6 am to 6 pm and switches to dark colours from 6 pm to 6 am, following your phone's clock, so it's easy on the eyes on a night shift.</p>
+
+    <h3 id="hu-today">Today: three points a day</h3>
+    <p>Each day has a theme and three cards: one quiz and two facts.</p>
+    <ul>
+      <li><b>The coloured strip</b> on the left of each card shows the part of care it covers: <b>Epi</b> (epidemiology and risk), <b>Workup</b> (diagnosis and staging), <b>Tx</b> (treatment) and <b>F/U</b> (follow-up and survivorship).</li>
+      <li><b>The evidence tag</b> shows what the point rests on, such as <b>Ph III</b> for a phase 3 trial, <b>Guideline</b>, <b>Meta-analysis</b>, <b>Cohort</b> or <b>Registry</b>.</li>
+      <li><b>Survival data</b> marks a fact that gives survival figures.</li>
+      <li><b>Open source</b> under each point takes you to the paper, guideline or report it was checked against.</li>
+      <li>After you reveal a quiz answer, <b>I knew it</b> or <b>Review again</b> saves your mark on this phone. Tap the same button again to clear it.</li>
+    </ul>
+
+    <h3 id="hu-week">Week plan: what's coming</h3>
+    <ul>
+      <li>The row of sites at the top lists the full schedule. Written sites take turns each Monday, and those marked <b>coming soon</b> join once their points are written and checked.</li>
+      <li>Tap a written site to see its week, then tap any day to read that day's points early or catch up on one you missed. <b>Back to today</b> brings you home.</li>
+      <li>Today's row is shaded, so you can see where you are in the week.</li>
+    </ul>
+
+    <h3 id="hu-browse">Browse: every point in one list</h3>
+    <ul>
+      <li>Search for a trial, drug or topic, such as <i>FOLFOX</i> or <i>Lynch</i>.</li>
+      <li>Use the site buttons to narrow to one tumour site, and the filters for <b>Quizzes</b>, one part of care, or <b>Survival data</b>.</li>
+      <li><b>To review</b> collects every quiz you marked <b>Review again</b>. It's the quickest way to revise before an exam or a viva.</li>
+    </ul>
+
+    <h3 id="hu-scores">Scores: risk scores, staging and calculators</h3>
+    <ul>
+      <li>Scores are listed A to Z. Search by name, such as <i>IPI</i>, <i>Child-Pugh</i> or <i>RECIST</i>, or use the group buttons (for example Fitness, Dosing, Response, Toxicity and support, Gynaecology).</li>
+      <li>Tap a name to open it. You'll see the criteria table, notes and the source. Where the inputs are simple there's a calculator under the table: the result updates as you enter values, and <b>Clear</b> empties it.</li>
+      <li>Tap the <b>star</b> beside a score to keep it under <b>★ Favourites</b>, so the ones you use every day are one tap away.</li>
+      <li>A note saying <b>checked via a secondary source</b> means the original paper couldn't be read in full, so it's worth checking against the paper before relying on it.</li>
+    </ul>
+
+    <h3 id="hu-nodes">Nodes: lymph node maps</h3>
+    <ul>
+      <li>Each tumour site has a drawing and a list of which nodes count as regional (N) and which as distant (M1), with the staging edition and source.</li>
+      <li>The drawings are schematic and not to scale. The patient faces you, so their right side is on your left.</li>
+      <li>Some sites have switch buttons above the map, such as right or left lung, a colon segment, or AJCC versus Japanese gastric staging. Tap one to redraw the map.</li>
+      <li>How to read the markers:
+        <span class="keys">
+          <span class="key"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="6.5" fill="var(--n1)"/></svg>filled circle: regional node group (the colours match the map's legend)</span>
+          <span class="key"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="6.5" fill="var(--bg)" stroke="var(--n4)" stroke-width="2.4" stroke-dasharray="3 2"/></svg>dashed ring: regional only in some situations (see the legend)</span>
+          <span class="key"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="6" width="12" height="12" rx="2" fill="var(--bg)" stroke="var(--dm)" stroke-width="2"/><path d="M8.5,8.5L15.5,15.5M15.5,8.5L8.5,15.5" stroke="var(--dm)" stroke-width="1.6"/></svg>crossed square: distant (M1)</span>
+        </span>
+        Each map's own legend gives the exact meaning for that site.</li>
+      <li>Search works on node names too, such as <i>obturator</i> or <i>4R</i>.</li>
+    </ul>
+
+    <h3 id="hu-links">Links straight to a page</h3>
+    <p>Every part of the app has its own link, so you can save it or send it to a colleague. Add these to the end of the app's address:</p>
+    <ul>
+      <li><code class="h">#today</code>, <code class="h">#week</code>, <code class="h">#browse</code>, <code class="h">#scores</code>, <code class="h">#nodes</code> for each tab.</li>
+      <li><code class="h">#score-ipi</code> opens one score, and <code class="h">#node-cervix</code> opens one node map. The name after the dash is the score or site.</li>
+      <li><code class="h">#how-to-use</code> and <code class="h">#about</code> open these pages.</li>
+    </ul>
+
+    <h3 id="hu-install">Install it and use it offline</h3>
+    <ul>
+      <li><b>Android, in Chrome:</b> open the menu (⋮) and choose <b>Install app</b> or <b>Add to Home screen</b>. The <b>Install Oncology 3</b> button on the Week plan tab does the same when your phone offers it.</li>
+      <li><b>iPhone, in Safari:</b> tap <b>Share</b>, then <b>Add to Home Screen</b>.</li>
+      <li>Once you've opened the app from its own address, it keeps a copy on your phone and works without a connection. New points and fixes load the next time you open it online.</li>
+    </ul>
+
+    <h3 id="hu-data">Your data</h3>
+    <p>There are no accounts and no tracking. Your quiz marks and starred scores are saved only on this phone, in this browser. Clearing your browser data removes them, and they don't move to another device. The footer links to the disclaimer and the privacy policy.</p>
+    <p><a href="#today">Go to Today</a> · <a href="#about">About Oncology 3</a></p>
+  </section>
+
+  <section id="about" class="doc" hidden>
+    <h2>About Oncology 3</h2>
+    <p class="lead"><b>Learn three things in oncology today.</b> Oncology 3 is a free study companion for medical oncology residents and other clinicians in training. It turns a big, fast-moving field into three checked points a day, and keeps the reference tools you reach for most in one place.</p>
+    <div class="facts" aria-label="Oncology 3 at a glance">
+      <div><b id="abPts">3</b><span>points a day</span></div>
+      <div><b id="abScores">·</b><span>scores and staging systems</span></div>
+      <div><b id="abNodes">·</b><span>node maps</span></div>
+    </div>
+
+    <h3>Why three points?</h3>
+    <p>Residency leaves little time for long reading. A quiz and two facts take a few minutes, and they add up: over a week you cover one tumour site from epidemiology and workup to treatment and follow-up. The quiz makes you recall before you read, which helps it stick, and your <b>Review again</b> list shows what to come back to.</p>
+
+    <h3>What's inside</h3>
+    <ul class="parts">
+      <li><b>Today.</b> One quiz and two facts each day, with the evidence behind each one and a link to its source.</li>
+      <li><b>Week plan.</b> One tumour site a week. The schedule runs through <span id="abSites">13</span> sites across solid tumours and haematological cancers, and once every site is covered it starts again with fresh points.</li>
+      <li><b>Browse.</b> Every point in one searchable list, with your review list.</li>
+      <li><b>Scores.</b> Prognostic scores, fitness and dosing tools, response criteria and staging systems, including the latest FIGO staging for gynaecological cancers, many with a calculator.</li>
+      <li><b>Nodes.</b> Original drawings of regional and distant lymph nodes for each tumour site, with the staging edition each one follows.</li>
+    </ul>
+
+    <h3>How the content is checked and kept current</h3>
+    <ul>
+      <li>Every point carries an evidence tag and a source line, and is checked against that source before it goes in. The footer shows when each site was last checked.</li>
+      <li>New tumour sites are written and added each week, and every week all points and scores are reviewed against new evidence, so outdated figures are corrected.</li>
+      <li>Where an original paper couldn't be read in full and a figure was checked through a reliable report instead, the entry says so.</li>
+    </ul>
+
+    <h3>Who it's for, and its limits</h3>
+    <p>Oncology 3 is for <b>education only</b>. It is written for doctors and other clinicians in training, not for patients. It is not medical advice and does not replace clinical judgement, the current guideline or the drug label. Check the full paper and current guidance before using any point in patient care.</p>
+    <p>There are no accounts, ads or tracking. Your marks and favourites stay on your phone. See the <a href="privacy.html">privacy policy</a>.</p>
+
+    <h3 id="ab-papers">Landmark papers worth reading</h3>
+    <p>Much of what Oncology 3 teaches stands on a handful of trials that changed practice. Each one below is a good read in full: notice the question it asked, who was enrolled, what the control arm was, and why the result changed what we do. The links open the paper's PubMed record or the journal page.</p>
+    <ul class="papers">
+      <li><span class="yr">1977 · Testicular germ cell</span><span class="pt">Cis-diamminedichloroplatinum, vinblastine, and bleomycin combination chemotherapy in disseminated testicular cancer</span><span class="pw">Einhorn and Donohue reported that cisplatin-based combination chemotherapy put most men with widespread testicular cancer into remission, with surgery clearing residual disease in some. It showed that a disseminated solid tumour could be cured with drugs.</span><span class="pc"><a href="https://pubmed.ncbi.nlm.nih.gov/71004/" target="_blank" rel="noopener">PubMed</a></span></li>
+      <li><span class="yr">2001 · Breast</span><span class="pt">Use of chemotherapy plus a monoclonal antibody against HER2 for metastatic breast cancer that overexpresses HER2</span><span class="pw">Slamon and colleagues showed that adding trastuzumab to chemotherapy slowed progression and lengthened survival in HER2-positive metastatic breast cancer. It also revealed heart toxicity, a lesson in why trials watch for harm as closely as for benefit. The start of targeted therapy for a molecular subgroup.</span><span class="pc">N Engl J Med 2001 · <a href="https://pubmed.ncbi.nlm.nih.gov/11248153/" target="_blank" rel="noopener">PubMed</a> · <a href="https://doi.org/10.1056/NEJM200103153441101" target="_blank" rel="noopener">Journal</a></span></li>
+      <li><span class="yr">2002 · Breast</span><span class="pt">Twenty-five-year follow-up of a randomized trial comparing radical mastectomy, total mastectomy, and total mastectomy followed by irradiation (NSABP B-04)</span><span class="pw">Fisher and colleagues found that less extensive surgery, with or without radiation, gave survival similar to radical mastectomy over 25 years. A cornerstone of the move away from ever bigger operations.</span><span class="pc">N Engl J Med 2002 · <a href="https://pubmed.ncbi.nlm.nih.gov/12192016/" target="_blank" rel="noopener">PubMed</a> · <a href="https://doi.org/10.1056/NEJMoa020128" target="_blank" rel="noopener">Journal</a></span></li>
+      <li><span class="yr">2006 · Oesophagus and stomach</span><span class="pt">Perioperative chemotherapy versus surgery alone for resectable gastroesophageal cancer (MAGIC)</span><span class="pw">Cunningham and colleagues showed that chemotherapy given before and after surgery shrank and downstaged tumours and helped patients live longer than surgery alone. It set the pattern for perioperative treatment in gastric cancer.</span><span class="pc">N Engl J Med 2006 · <a href="https://pubmed.ncbi.nlm.nih.gov/16822992/" target="_blank" rel="noopener">PubMed</a> · <a href="https://doi.org/10.1056/NEJMoa055531" target="_blank" rel="noopener">Journal</a></span></li>
+      <li><span class="yr">2009 · Lung</span><span class="pt">Gefitinib or carboplatin-paclitaxel in pulmonary adenocarcinoma (IPASS)</span><span class="pw">Mok and colleagues found that gefitinib beat chemotherapy as first-line treatment only when the tumour carried an EGFR mutation, while patients without the mutation did better with chemotherapy. The trial that made molecular testing part of lung cancer care.</span><span class="pc">N Engl J Med 2009 · <a href="https://pubmed.ncbi.nlm.nih.gov/19692680" target="_blank" rel="noopener">PubMed</a> · <a href="https://doi.org/10.1056/NEJMoa0810699" target="_blank" rel="noopener">Journal</a></span></li>
+      <li><span class="yr">2010 · Oesophagus and stomach</span><span class="pt">Trastuzumab with chemotherapy versus chemotherapy alone for HER2-positive advanced gastric or gastro-oesophageal junction cancer (ToGA)</span><span class="pw">Bang and colleagues took the HER2 story from breast to stomach: adding trastuzumab to chemotherapy lengthened survival. A clear example of one target crossing tumour types.</span><span class="pc">Lancet 2010 · <a href="https://pubmed.ncbi.nlm.nih.gov/20728210/" target="_blank" rel="noopener">PubMed</a> · <a href="https://doi.org/10.1016/S0140-6736(10)61121-X" target="_blank" rel="noopener">Journal</a></span></li>
+      <li><span class="yr">2015 · Colorectal and beyond</span><span class="pt">PD-1 blockade in tumors with mismatch-repair deficiency</span><span class="pw">Le and colleagues showed that tumours with defective mismatch repair, which carry many more mutations, responded well to pembrolizumab. It led to treating cancers by their biology rather than their organ of origin, and is why MMR testing is now routine.</span><span class="pc">N Engl J Med 2015 · <a href="https://pubmed.ncbi.nlm.nih.gov/26028255/" target="_blank" rel="noopener">PubMed</a> · <a href="https://doi.org/10.1056/NEJMoa1500596" target="_blank" rel="noopener">Journal</a></span></li>
+      <li><span class="yr">2018 · Ovary</span><span class="pt">Maintenance olaparib in patients with newly diagnosed advanced ovarian cancer (SOLO-1)</span><span class="pw">Moore and colleagues showed that maintenance olaparib after first-line chemotherapy greatly delayed progression in women with a BRCA1 or BRCA2 mutation. It moved PARP inhibitors into first-line care and made BRCA testing at diagnosis essential.</span><span class="pc">N Engl J Med 2018 · <a href="https://pubmed.ncbi.nlm.nih.gov/30345884/" target="_blank" rel="noopener">PubMed</a> · <a href="https://doi.org/10.1056/NEJMoa1810858" target="_blank" rel="noopener">Journal</a></span></li>
+      <li><span class="yr">2020 · Liver</span><span class="pt">Atezolizumab plus bevacizumab in unresectable hepatocellular carcinoma (IMbrave150)</span><span class="pw">Finn and colleagues found that immunotherapy combined with an anti-VEGF antibody helped patients live longer, with slower progression, than sorafenib. It changed first-line treatment for advanced liver cancer.</span><span class="pc">N Engl J Med 2020 · <a href="https://pubmed.ncbi.nlm.nih.gov/32402160/" target="_blank" rel="noopener">PubMed</a> · <a href="https://doi.org/10.1056/NEJMoa1915745" target="_blank" rel="noopener">Journal</a></span></li>
+    </ul>
+    <p class="tip">Reading tip: after each paper, look up what came next. Most of these trials started a line of follow-up studies, and tracing it is the fastest way to understand today's standard of care. Many of them appear in the Today points and Browse.</p>
+
+    <h3>Get in touch</h3>
+    <p>Spotted an error or have an idea? Write through the app's <a href="https://github.com/sanujthomas/Oncology-3/issues" target="_blank" rel="noopener">GitHub page</a>.</p>
+    <p><a href="#how-to-use">How to use Oncology 3</a> · <a href="#today">Go to Today</a></p>
   </section>
 
   <div class="note">
@@ -326,14 +518,19 @@ function shownAnswer(p){
   <div class="mark"><button type="button" data-mark="got" data-id="${esc(p.id)}" aria-pressed="${m==='got'}">I knew it</button><button type="button" data-mark="again" data-id="${esc(p.id)}" aria-pressed="${m==='again'}">Review again</button></div>`;
 }
 
+// Date and this week's site under the title, on every page.
+function setSub(){
+  if (!bank) return;
+  const dateTxt = today.toLocaleDateString(undefined, {weekday:'long', day:'numeric', month:'long'});
+  $('sub').innerHTML = `${esc(dateTxt)} · <b>${esc(liveSite().name)} week</b>`;
+}
 function renderToday(){
   const cur = liveSite();
   const site = (viewSite && siteById(viewSite)) || cur;
   const other = site.id !== cur.id;
   const i = viewDay ?? todayIdx;
   const {d, ids} = dayPoints(site, i);
-  const dateTxt = today.toLocaleDateString(undefined, {weekday:'long', day:'numeric', month:'long'});
-  $('sub').innerHTML = `${esc(dateTxt)} · <b>${esc(cur.name)} week</b>`;
+  setSub();
   $('dayHead').textContent = other ? `${site.name} · ${DAYS[i]} · day ${i + 1} of 7` : (viewDay === null ? `Today · day ${i + 1} of 7` : `${DAYS[i]} · day ${i + 1} of 7`);
   const preview = other ? ` (preview of ${site.name.toLowerCase()} week, ${whenLabel(site)})` : (viewDay !== null && viewDay !== todayIdx ? ' (preview of another day)' : '');
   $('dayTheme').textContent = d.theme + preview;
@@ -379,6 +576,30 @@ function renderBrowse(){
   $('allList').innerHTML = list.map(p => card(p, {site: siteFilter === 'all'})).join('') || '<p class="theme">No points match. Try another word or filter.</p>';
 }
 
+// Menu in the top right: How to use and About.
+const menuBtn = $('menuBtn'), menuList = $('menuList');
+function setMenu(open){
+  menuList.hidden = !open; menuBtn.setAttribute('aria-expanded', String(open));
+  if (open) { const a = menuList.querySelector('a'); if (a) a.focus(); }
+}
+menuBtn.addEventListener('click', () => setMenu(menuList.hidden));
+document.addEventListener('click', e => { if (!menuList.hidden && !e.target.closest('.menu')) setMenu(false); });
+menuList.addEventListener('click', e => { if (e.target.closest('a')) setMenu(false); });
+menuList.addEventListener('keydown', e => {
+  const items = [...menuList.querySelectorAll('a')], i = items.indexOf(document.activeElement);
+  if (e.key === 'ArrowDown' || e.key === 'ArrowUp') { e.preventDefault(); items[(i + (e.key === 'ArrowDown' ? 1 : items.length - 1)) % items.length].focus(); }
+  else if (e.key === 'Tab' && ((e.shiftKey && i === 0) || (!e.shiftKey && i === items.length - 1))) setMenu(false);
+});
+addEventListener('keydown', e => { if (e.key === 'Escape' && !menuList.hidden) { setMenu(false); menuBtn.focus(); } });
+// "On this page" buttons scroll to a heading without changing the page's address.
+document.addEventListener('click', e => { const g = e.target.closest('[data-goto]'); if (g) { const t = $(g.dataset.goto); if (t) t.scrollIntoView({behavior: 'smooth', block: 'start'}); } });
+// Live counts on the About page.
+function fillAbout(){
+  if (bank) $('abSites').textContent = bank.sites.length;
+  loadScores().then(d => { $('abScores').textContent = d.scores.length; }).catch(() => {});
+  loadNodes().then(d => { $('abNodes').textContent = d.sites.length; }).catch(() => {});
+}
+
 function route(){
   let h = location.hash.slice(1) || 'today';
   let m, openScore = null;
@@ -388,9 +609,12 @@ function route(){
   else if ((m = h.match(/^node-([a-z0-9-]+)$/))) { openScore = m[1]; h = 'nodes'; }
   else if (h === 'today') { viewDay = null; viewSite = null; }
   else if (h === 'week') { planSite = null; }
-  const VIEWS = ['today','week','browse','scores','nodes'];
-  if (!VIEWS.includes(h)) h = 'today';
+  const VIEWS = ['today','week','browse','scores','nodes'], PAGES = {'how-to-use': 'howto', 'about': 'about'};
+  if (!VIEWS.includes(h) && !PAGES[h]) h = 'today';
   for (const s of VIEWS) { $(s).hidden = s !== h; $('nav-' + s).removeAttribute('aria-current'); if (s === h) $('nav-' + s).setAttribute('aria-current','page'); }
+  for (const [k, id] of Object.entries(PAGES)) { $(id).hidden = k !== h; $('menu-' + k).toggleAttribute('aria-current', k === h); if (k === h) $('menu-' + k).setAttribute('aria-current', 'page'); }
+  setMenu(false);
+  if (PAGES[h]) { if (h === 'about') fillAbout(); window.scrollTo(0, 0); return; }
   if (h === 'scores') { showScores(openScore); return; }
   if (h === 'nodes') { showNodes(openScore); return; }
   if (!bank) return;
@@ -913,6 +1137,7 @@ fetch('points.json').then(r => { if (!r.ok) throw new Error(r.status); return r.
   const dated = liveSites().filter(s => s.checked && fmtDate(s.checked));
   if (dated.length) $('checked').textContent = '(' + dated.map(s => `${s.name.toLowerCase()} on ${fmtDate(s.checked)}`).join(', ') + ')';
   else if (fmtDate(bank.checked)) $('checked').textContent = 'on ' + fmtDate(bank.checked);
+  setSub();
   route();
 }).catch(() => { $('todayList').innerHTML = '<p class="theme">The points could not load. Check your connection and open the app again.</p>'; });
 }
