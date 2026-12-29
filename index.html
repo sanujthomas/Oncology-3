@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>Oncology 3</title>
-<meta name="claude:search" content="Oncology 3 is a daily study app for medical oncology residents: three points a day, one quiz with a tap-to-reveal answer and two facts, each with an evidence tag and a source link. It follows a weekly tumour-site plan, has a browse view with search and a review list, a Scores page of oncology risk scores and classifications with simple calculators, a Nodes page with drawn lymph node maps showing regional and distant nodes for each tumour site, a How to use page and an About page with landmark papers in a menu at the top right, and uses a white page from 6 am and a dark page from 6 pm with teal highlights. Like a flashcard or daily-learning app.">
+<meta name="claude:search" content="Oncology 3 is a daily study app for medical oncology residents: three points a day, one quiz with a tap-to-reveal answer and two facts, each with an evidence tag and a source link. It follows a weekly tumour-site plan, has a browse view with search and a review list, a Scores page of oncology risk scores and classifications with simple calculators, a Nodes page with drawn lymph node maps showing regional and distant nodes for each tumour site, a How to use page and an About page in a menu at the top right, and uses a white page from 6 am and a dark page from 6 pm with teal highlights. Like a flashcard or daily-learning app.">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#0d8080">
 <link rel="manifest" href="manifest.webmanifest">
@@ -203,15 +203,10 @@ header .wrap{position:relative}
 .parts{list-style:none;padding:0!important}
 .parts li{border:1px solid var(--line);background:var(--card);border-radius:14px;padding:12px 14px;margin-bottom:10px}
 .parts li b{color:var(--teal)}
-.papers{list-style:none;padding:0!important;counter-reset:pp}
-.papers li{border-left:4px solid var(--teal);background:var(--card);border-radius:0 12px 12px 0;padding:10px 14px;margin-bottom:12px}
-.papers .yr{font-weight:750;color:var(--teal);font-size:14px}
-.papers .pt{display:block;font-weight:650;margin:2px 0 4px;line-height:1.35}
-.papers .pw{display:block;font-size:15px;margin-bottom:4px}
-.papers .pc{display:block;font-size:14px;color:var(--mute)}
 .keys{display:flex;flex-direction:column;gap:6px;margin:8px 0}
 .key{display:flex;align-items:flex-start;gap:8px;font-size:15px}
 .key svg{width:20px;height:20px;flex:none;margin-top:1px}
+.readon{background:var(--tealbg);border-radius:12px;padding:10px 14px;margin:2px 0 14px;font-size:15px}
 .tip{background:var(--tealbg);border-radius:12px;padding:10px 14px;margin:0 0 12px;font-size:15px}
 code.h{font-size:14px;background:var(--card);border:1px solid var(--line);border-radius:6px;padding:1px 5px;white-space:nowrap}
 @media(max-width:420px){nav{gap:2px}nav a{padding:12px 2px;font-size:14px;line-height:1.2}.tw table{font-size:13px}}
@@ -225,7 +220,7 @@ code.h{font-size:14px;background:var(--card);border:1px solid var(--line);border
       <button type="button" class="menubtn" id="menuBtn" aria-expanded="false" aria-controls="menuList"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" fill="none"/></svg><span class="ml">Menu</span><svg class="cv" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M2 4.2l4 3.8 4-3.8" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
       <ul class="menulist" id="menuList" hidden>
         <li><a href="#how-to-use" id="menu-how-to-use">How to use Oncology 3<small>Find your way around the app</small></a></li>
-        <li><a href="#about" id="menu-about">About Oncology 3<small>What it is, and landmark papers to read</small></a></li>
+        <li><a href="#about" id="menu-about">About Oncology 3<small>What it is and how it's made</small></a></li>
       </ul>
     </div>
     <h1 class="brand"><span>Oncology</span><img src="logo.png" alt="3" width="52" height="52"></h1>
@@ -309,6 +304,7 @@ code.h{font-size:14px;background:var(--card);border:1px solid var(--line);border
     <ol>
       <li>Open <b>Today</b> and try the quiz before you tap <b>Show answer</b>.</li>
       <li>Mark it <b>I knew it</b> or <b>Review again</b>, then read the two facts below it.</li>
+      <li>Tap <b>Open source</b> on at least one point and read the paper behind it.</li>
       <li>Come back tomorrow. Each week covers one tumour site, from epidemiology to follow-up.</li>
     </ol>
     <p class="tip">The five tabs under the title take you around the app: <b>Today</b>, <b>Week plan</b>, <b>Browse</b>, <b>Scores</b> and <b>Nodes</b>. The <b>Menu</b> button in the top right corner opens this page and the About page.</p>
@@ -320,7 +316,7 @@ code.h{font-size:14px;background:var(--card);border:1px solid var(--line);border
       <li><b>The coloured strip</b> on the left of each card shows the part of care it covers: <b>Epi</b> (epidemiology and risk), <b>Workup</b> (diagnosis and staging), <b>Tx</b> (treatment) and <b>F/U</b> (follow-up and survivorship).</li>
       <li><b>The evidence tag</b> shows what the point rests on, such as <b>Ph III</b> for a phase 3 trial, <b>Guideline</b>, <b>Meta-analysis</b>, <b>Cohort</b> or <b>Registry</b>.</li>
       <li><b>Survival data</b> marks a fact that gives survival figures.</li>
-      <li><b>Open source</b> under each point takes you to the paper, guideline or report it was checked against.</li>
+      <li><b>Open source</b> under each point takes you to the paper, guideline or report it was checked against. Tap it and read the paper: the points are a way in to the landmark trials, not a replacement for them.</li>
       <li>After you reveal a quiz answer, <b>I knew it</b> or <b>Review again</b> saves your mark on this phone. Tap the same button again to clear it.</li>
     </ul>
 
@@ -413,20 +409,10 @@ code.h{font-size:14px;background:var(--card);border:1px solid var(--line);border
     <p>Oncology 3 is for <b>education only</b>. It is written for doctors and other clinicians in training, not for patients. It is not medical advice and does not replace clinical judgement, the current guideline or the drug label. Check the full paper and current guidance before using any point in patient care.</p>
     <p>There are no accounts, ads or tracking. Your marks and favourites stay on your phone. See the <a href="privacy.html">privacy policy</a>.</p>
 
-    <h3 id="ab-papers">Landmark papers worth reading</h3>
-    <p>Much of what Oncology 3 teaches stands on a handful of trials that changed practice. Each one below is a good read in full: notice the question it asked, who was enrolled, what the control arm was, and why the result changed what we do. The links open the paper's PubMed record or the journal page.</p>
-    <ul class="papers">
-      <li><span class="yr">1977 · Testicular germ cell</span><span class="pt">Cis-diamminedichloroplatinum, vinblastine, and bleomycin combination chemotherapy in disseminated testicular cancer</span><span class="pw">Einhorn and Donohue reported that cisplatin-based combination chemotherapy put most men with widespread testicular cancer into remission, with surgery clearing residual disease in some. It showed that a disseminated solid tumour could be cured with drugs.</span><span class="pc"><a href="https://pubmed.ncbi.nlm.nih.gov/71004/" target="_blank" rel="noopener">PubMed</a></span></li>
-      <li><span class="yr">2001 · Breast</span><span class="pt">Use of chemotherapy plus a monoclonal antibody against HER2 for metastatic breast cancer that overexpresses HER2</span><span class="pw">Slamon and colleagues showed that adding trastuzumab to chemotherapy slowed progression and lengthened survival in HER2-positive metastatic breast cancer. It also revealed heart toxicity, a lesson in why trials watch for harm as closely as for benefit. The start of targeted therapy for a molecular subgroup.</span><span class="pc">N Engl J Med 2001 · <a href="https://pubmed.ncbi.nlm.nih.gov/11248153/" target="_blank" rel="noopener">PubMed</a> · <a href="https://doi.org/10.1056/NEJM200103153441101" target="_blank" rel="noopener">Journal</a></span></li>
-      <li><span class="yr">2002 · Breast</span><span class="pt">Twenty-five-year follow-up of a randomized trial comparing radical mastectomy, total mastectomy, and total mastectomy followed by irradiation (NSABP B-04)</span><span class="pw">Fisher and colleagues found that less extensive surgery, with or without radiation, gave survival similar to radical mastectomy over 25 years. A cornerstone of the move away from ever bigger operations.</span><span class="pc">N Engl J Med 2002 · <a href="https://pubmed.ncbi.nlm.nih.gov/12192016/" target="_blank" rel="noopener">PubMed</a> · <a href="https://doi.org/10.1056/NEJMoa020128" target="_blank" rel="noopener">Journal</a></span></li>
-      <li><span class="yr">2006 · Oesophagus and stomach</span><span class="pt">Perioperative chemotherapy versus surgery alone for resectable gastroesophageal cancer (MAGIC)</span><span class="pw">Cunningham and colleagues showed that chemotherapy given before and after surgery shrank and downstaged tumours and helped patients live longer than surgery alone. It set the pattern for perioperative treatment in gastric cancer.</span><span class="pc">N Engl J Med 2006 · <a href="https://pubmed.ncbi.nlm.nih.gov/16822992/" target="_blank" rel="noopener">PubMed</a> · <a href="https://doi.org/10.1056/NEJMoa055531" target="_blank" rel="noopener">Journal</a></span></li>
-      <li><span class="yr">2009 · Lung</span><span class="pt">Gefitinib or carboplatin-paclitaxel in pulmonary adenocarcinoma (IPASS)</span><span class="pw">Mok and colleagues found that gefitinib beat chemotherapy as first-line treatment only when the tumour carried an EGFR mutation, while patients without the mutation did better with chemotherapy. The trial that made molecular testing part of lung cancer care.</span><span class="pc">N Engl J Med 2009 · <a href="https://pubmed.ncbi.nlm.nih.gov/19692680" target="_blank" rel="noopener">PubMed</a> · <a href="https://doi.org/10.1056/NEJMoa0810699" target="_blank" rel="noopener">Journal</a></span></li>
-      <li><span class="yr">2010 · Oesophagus and stomach</span><span class="pt">Trastuzumab with chemotherapy versus chemotherapy alone for HER2-positive advanced gastric or gastro-oesophageal junction cancer (ToGA)</span><span class="pw">Bang and colleagues took the HER2 story from breast to stomach: adding trastuzumab to chemotherapy lengthened survival. A clear example of one target crossing tumour types.</span><span class="pc">Lancet 2010 · <a href="https://pubmed.ncbi.nlm.nih.gov/20728210/" target="_blank" rel="noopener">PubMed</a> · <a href="https://doi.org/10.1016/S0140-6736(10)61121-X" target="_blank" rel="noopener">Journal</a></span></li>
-      <li><span class="yr">2015 · Colorectal and beyond</span><span class="pt">PD-1 blockade in tumors with mismatch-repair deficiency</span><span class="pw">Le and colleagues showed that tumours with defective mismatch repair, which carry many more mutations, responded well to pembrolizumab. It led to treating cancers by their biology rather than their organ of origin, and is why MMR testing is now routine.</span><span class="pc">N Engl J Med 2015 · <a href="https://pubmed.ncbi.nlm.nih.gov/26028255/" target="_blank" rel="noopener">PubMed</a> · <a href="https://doi.org/10.1056/NEJMoa1500596" target="_blank" rel="noopener">Journal</a></span></li>
-      <li><span class="yr">2018 · Ovary</span><span class="pt">Maintenance olaparib in patients with newly diagnosed advanced ovarian cancer (SOLO-1)</span><span class="pw">Moore and colleagues showed that maintenance olaparib after first-line chemotherapy greatly delayed progression in women with a BRCA1 or BRCA2 mutation. It moved PARP inhibitors into first-line care and made BRCA testing at diagnosis essential.</span><span class="pc">N Engl J Med 2018 · <a href="https://pubmed.ncbi.nlm.nih.gov/30345884/" target="_blank" rel="noopener">PubMed</a> · <a href="https://doi.org/10.1056/NEJMoa1810858" target="_blank" rel="noopener">Journal</a></span></li>
-      <li><span class="yr">2020 · Liver</span><span class="pt">Atezolizumab plus bevacizumab in unresectable hepatocellular carcinoma (IMbrave150)</span><span class="pw">Finn and colleagues found that immunotherapy combined with an anti-VEGF antibody helped patients live longer, with slower progression, than sorafenib. It changed first-line treatment for advanced liver cancer.</span><span class="pc">N Engl J Med 2020 · <a href="https://pubmed.ncbi.nlm.nih.gov/32402160/" target="_blank" rel="noopener">PubMed</a> · <a href="https://doi.org/10.1056/NEJMoa1915745" target="_blank" rel="noopener">Journal</a></span></li>
-    </ul>
-    <p class="tip">Reading tip: after each paper, look up what came next. Most of these trials started a line of follow-up studies, and tracing it is the fastest way to understand today's standard of care. Many of them appear in the Today points and Browse.</p>
+    <h3 id="ab-papers">Read the papers behind each point</h3>
+    <p>Three points a day are a starting point, not the whole story. Every point on the <a href="#today">Today</a> page links to the trial, guideline or report it was checked against. <b>Tap Open source under each point and read the paper.</b> Most of what Oncology 3 teaches stands on landmark trials that changed practice, and reading them is how a fact becomes understanding you can defend on a ward round or in a viva.</p>
+    <p>As you read, ask four questions: what question did the trial ask, who was enrolled, what was the control arm, and why did the result change what we do? Then look up what came next, because most landmark trials started a line of follow-up studies that leads to today's standard of care.</p>
+    <p class="tip">Make it a habit: answer the quiz, read the two facts, then open at least one source each day. Over a week that's seven papers on one tumour site.</p>
 
     <h3>Get in touch</h3>
     <p>Spotted an error or have an idea? Write through the app's <a href="https://github.com/sanujthomas/Oncology-3/issues" target="_blank" rel="noopener">GitHub page</a>.</p>
@@ -535,6 +521,7 @@ function renderToday(){
   const preview = other ? ` (preview of ${site.name.toLowerCase()} week, ${whenLabel(site)})` : (viewDay !== null && viewDay !== todayIdx ? ' (preview of another day)' : '');
   $('dayTheme').textContent = d.theme + preview;
   $('todayList').innerHTML = ids.map((id, n) => card(byId[id], {n: n + 1})).join('') +
+    `<p class="readon"><b>Read the papers.</b> Tap <b>Open source</b> under each point to read the trial or guideline behind it. That's where the real learning is.</p>` +
     (other || (viewDay !== null && viewDay !== todayIdx) ? `<p><a href="#today" id="backToday">Back to today</a></p>` : '');
 }
 
