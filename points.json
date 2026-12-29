@@ -35,8 +35,18 @@
    "live": false
   },
   {
-   "id": "gu",
-   "name": "Prostate, kidney and bladder",
+   "id": "prostate",
+   "name": "Prostate",
+   "live": false
+  },
+  {
+   "id": "kidney-bladder",
+   "name": "Kidney and bladder",
+   "live": false
+  },
+  {
+   "id": "testis",
+   "name": "Testicular germ cell",
    "live": false
   },
   {
@@ -46,7 +56,17 @@
   },
   {
    "id": "lymphoma",
-   "name": "Lymphoma and myeloma",
+   "name": "Lymphoma",
+   "live": false
+  },
+  {
+   "id": "myeloma",
+   "name": "Myeloma",
+   "live": false
+  },
+  {
+   "id": "leukaemia",
+   "name": "Leukaemia",
    "live": false
   }
  ],
