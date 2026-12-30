@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>Oncology 3</title>
-<meta name="claude:search" content="Oncology 3 is a daily study app for medical oncology residents: three points a day, one quiz with a tap-to-reveal answer and two facts, each with an evidence tag and a source link. It follows a weekly tumour-site plan, has a browse view with search and a review list, a Scores page of oncology risk scores and classifications with simple calculators, a Nodes page with drawn lymph node maps showing regional and distant nodes for each tumour site, a How to use page and an About page in a menu at the top right, and has a theme choice in the menu: Auto (white from 6 am, dark from 6 pm), Light or Dark, with teal highlights. Like a flashcard or daily-learning app.">
+<meta name="claude:search" content="Oncology 3 is a daily study app for medical oncology residents: three points a day, one quiz with a tap-to-reveal answer and two facts, each with an evidence tag and a source link. It follows a weekly tumour-site plan, has a browse view with search and a review list, a Scores page of oncology risk scores and classifications with simple calculators, a Nodes page with drawn lymph node maps showing regional and distant nodes for each tumour site, a Drug of the day card under the daily points with dose, mechanism, pharmacokinetics and adverse effects from the FDA label, a Drugs page listing every drug A to Z, a How to use page and an About page in a menu at the top right, and has a theme choice in the menu: Auto (white from 6 am, dark from 6 pm), Light or Dark, with teal highlights. Like a flashcard or daily-learning app.">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#0d8080">
 <link rel="manifest" href="manifest.webmanifest">
@@ -172,6 +172,25 @@ h2{font-size:20px;line-height:1.2;margin:0 0 12px}
 .lg li{display:flex;gap:8px;align-items:flex-start;margin-bottom:5px}
 .lg svg{flex:none;width:18px;height:18px;margin-top:2px}
 .ndp{font-size:15px;margin:6px 0 10px}
+/* Drug of the day (Today) and the Drugs A to Z page */
+.drug{border:1.5px solid var(--teal);border-radius:14px;background:var(--card);padding:14px 16px 12px;margin:0 0 14px}
+.dlab{margin:0;font-size:12px;font-weight:750;letter-spacing:.05em;text-transform:uppercase;color:var(--teal)}
+.dname{font-size:20px;line-height:1.25;margin:2px 0 0;font-weight:750}
+.dcls{color:var(--mute);font-size:14px;margin:2px 0 10px}
+.ddose{margin:0 0 6px;font-size:16px}
+.ddose b{display:block;font-size:13px;font-weight:650;color:var(--mute)}
+.dmore>summary{list-style:none;cursor:pointer;display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:8px 16px;margin-top:4px;border-radius:999px;border:1.5px solid var(--teal);color:var(--teal);font-weight:650;font-size:15px}
+.dmore>summary::-webkit-details-marker{display:none}
+.dmore>summary::after{content:"+";font-weight:700;font-size:18px;line-height:1}
+.dmore[open]>summary::after{content:"\2212"}
+.dmore[open]>summary{background:var(--tealbg)}
+.dfl{margin:10px 0 8px}
+.dfl dt{font-weight:700;font-size:14px;color:var(--teal);margin-top:10px}
+.dfl dd{margin:2px 0 0;font-size:15px;line-height:1.5}
+.dsee{font-size:14px;margin:6px 0 0}
+.dlinks{margin:8px 0 0;font-size:14px}
+.sc.dg>summary{padding-right:16px}
+.dtag{display:inline-block;font-size:12px;font-weight:700;color:var(--bg);background:var(--teal);border-radius:999px;padding:0 8px;margin-left:8px;vertical-align:2px}
 /* Menu in the top right of the header: How to use and About. */
 header .wrap{position:relative}
 .menu{position:absolute;top:14px;right:max(12px,env(safe-area-inset-right,0px));z-index:30}
@@ -219,6 +238,7 @@ header .wrap{position:relative}
 .tip{background:var(--tealbg);border-radius:12px;padding:10px 14px;margin:0 0 12px;font-size:15px}
 code.h{font-size:14px;background:var(--card);border:1px solid var(--line);border-radius:6px;padding:1px 5px;white-space:nowrap}
 @media(max-width:420px){nav{gap:2px}nav a{padding:12px 2px;font-size:14px;line-height:1.2}.tw table{font-size:13px}}
+@media(max-width:380px){nav a{font-size:13px}}
 </style>
 <script>{const r=document.documentElement;let t='auto';try{t=localStorage.getItem('onc3-theme')||'auto';}catch(e){}if(t==='light'||t==='dark')r.dataset.theme=t;const h=new Date().getHours(),n=h<6||h>=18;r.classList.toggle('night',n);const d=t==='dark'||(t!=='light'&&n);document.querySelector('meta[name=theme-color]').setAttribute('content',d?'#0f2e2d':'#0d8080');}</script>
 </head>
@@ -250,6 +270,7 @@ code.h{font-size:14px;background:var(--card);border:1px solid var(--line);border
       <a href="#browse" id="nav-browse">Browse</a>
       <a href="#scores" id="nav-scores">Scores</a>
       <a href="#nodes" id="nav-nodes">Nodes</a>
+      <a href="#drugs" id="nav-drugs">Drugs</a>
     </nav>
   </div>
 </header>
@@ -303,6 +324,15 @@ code.h{font-size:14px;background:var(--card);border:1px solid var(--line);border
     <div id="ndList"><p class="theme">Loading node maps…</p></div>
   </section>
 
+  <section id="drugs" hidden>
+    <h2>Drugs A to Z</h2>
+    <p class="theme">Every Drug of the day, with its usual dose, mechanism, pharmacodynamics, pharmacokinetics, metabolism and common adverse effects, each checked against the FDA label. Each tumour-site week brings seven drugs, one a day. Tap a name to open it. <b>For learning only:</b> check the current label and your local protocol before prescribing.</p>
+    <div class="scbar"><input id="dq" type="search" placeholder="Search drugs, e.g. EGFR, CYP3A4, neuropathy" aria-label="Search drugs"></div>
+    <div class="chips" id="dgChips" role="group" aria-label="Tumour site"></div>
+    <p class="count" id="dgCount"></p>
+    <div id="dgList"><p class="theme">Loading drugs…</p></div>
+  </section>
+
   <section id="howto" class="doc" hidden>
     <h2>How to use Oncology 3</h2>
     <p class="lead">Oncology 3 gives you three short points a day, plus reference tools you can open on a ward round. This page shows where everything is and how to get the most from it.</p>
@@ -313,6 +343,7 @@ code.h{font-size:14px;background:var(--card);border:1px solid var(--line);border
       <button type="button" data-goto="hu-browse">Browse</button>
       <button type="button" data-goto="hu-scores">Scores</button>
       <button type="button" data-goto="hu-nodes">Nodes</button>
+      <button type="button" data-goto="hu-drugs">Drugs</button>
       <button type="button" data-goto="hu-links">Links</button>
       <button type="button" data-goto="hu-install">Install and offline</button>
       <button type="button" data-goto="hu-data">Your data</button>
@@ -321,22 +352,23 @@ code.h{font-size:14px;background:var(--card);border:1px solid var(--line);border
     <h3 id="hu-start">Quick start</h3>
     <ol>
       <li>Open <b>Today</b> and try the quiz before you tap <b>Show answer</b>.</li>
-      <li>Mark it <b>I knew it</b> or <b>Review again</b>, then read the two facts below it.</li>
+      <li>Mark it <b>I knew it</b> or <b>Review again</b>, then read the two facts below it and the <b>Drug of the day</b>.</li>
       <li>Tap <b>Open source</b> on at least one point and read the paper behind it.</li>
       <li>Come back tomorrow. Each week covers one tumour site, from epidemiology to follow-up.</li>
     </ol>
-    <p class="tip">The five tabs under the title take you around the app: <b>Today</b>, <b>Week plan</b>, <b>Browse</b>, <b>Scores</b> and <b>Nodes</b>. The <b>Menu</b> button in the top right corner opens this page, the About page and the theme choice.</p>
+    <p class="tip">The six tabs under the title take you around the app: <b>Today</b>, <b>Week plan</b>, <b>Browse</b>, <b>Scores</b>, <b>Nodes</b> and <b>Drugs</b>. The <b>Menu</b> button in the top right corner opens this page, the About page and the theme choice.</p>
     <p>Under the title you'll see today's date and the tumour site of the week.</p>
     <p><b>Light or dark.</b> Open the <b>Menu</b> and pick a theme. <b>Auto</b>, the default, keeps the page white from 6 am to 6 pm and switches to dark colours from 6 pm to 6 am, following your phone's clock, so it's easy on the eyes on a night shift. <b>Light</b> or <b>Dark</b> keeps that look all day. Your choice is saved on this phone.</p>
 
     <h3 id="hu-today">Today: three points a day</h3>
-    <p>Each day has a theme and three cards: one quiz and two facts.</p>
+    <p>Each day has a theme and three cards: one quiz and two facts. Below them is the <b>Drug of the day</b>.</p>
     <ul>
       <li><b>The coloured strip</b> on the left of each card shows the part of care it covers: <b>Epi</b> (epidemiology and risk), <b>Workup</b> (diagnosis and staging), <b>Tx</b> (treatment) and <b>F/U</b> (follow-up and survivorship).</li>
       <li><b>The evidence tag</b> shows what the point rests on, such as <b>Ph III</b> for a phase 3 trial, <b>Guideline</b>, <b>Meta-analysis</b>, <b>Cohort</b> or <b>Registry</b>.</li>
       <li><b>Survival data</b> marks a fact that gives survival figures.</li>
       <li><b>Open source</b> under each point takes you to the paper, guideline or report it was checked against. Tap it and read the paper: the points are a way in to the landmark trials, not a replacement for them.</li>
       <li>After you reveal a quiz answer, <b>I knew it</b> or <b>Review again</b> saves your mark on this phone. Tap the same button again to clear it.</li>
+      <li><b>Drug of the day</b> shows one drug from that week's tumour site, with its class and usual dose. Tap <b>More</b> for its mechanism, pharmacodynamics, pharmacokinetics, metabolism, common adverse effects, other regimens and dose adjustments, with a link to the FDA label it was checked against.</li>
     </ul>
 
     <h3 id="hu-week">Week plan: what's coming</h3>
@@ -376,11 +408,19 @@ code.h{font-size:14px;background:var(--card);border:1px solid var(--line);border
       <li>Search works on node names too, such as <i>obturator</i> or <i>4R</i>.</li>
     </ul>
 
+    <h3 id="hu-drugs">Drugs: every Drug of the day, A to Z</h3>
+    <ul>
+      <li>The <b>Drugs</b> tab keeps every Drug of the day in one list, sorted A to Z, so you can come back to one you saw last week.</li>
+      <li>Search by name, class, enzyme or side effect, such as <i>EGFR</i>, <i>CYP3A4</i> or <i>neuropathy</i>, or use the site buttons to see one tumour site's seven drugs. Today's drug is marked <b>Today</b>.</li>
+      <li>Each drug shows the week and day it comes up, and links to the FDA label. Where a dose depends on kidney function or body size, there's a link to the matching calculator in <b>Scores</b>.</li>
+      <li>Doses are the usual label doses for that tumour site. Always check the current label and your local protocol before prescribing.</li>
+    </ul>
+
     <h3 id="hu-links">Links straight to a page</h3>
     <p>Every part of the app has its own link, so you can save it or send it to a colleague. Add these to the end of the app's address:</p>
     <ul>
-      <li><code class="h">#today</code>, <code class="h">#week</code>, <code class="h">#browse</code>, <code class="h">#scores</code>, <code class="h">#nodes</code> for each tab.</li>
-      <li><code class="h">#score-ipi</code> opens one score, and <code class="h">#node-cervix</code> opens one node map. The name after the dash is the score or site.</li>
+      <li><code class="h">#today</code>, <code class="h">#week</code>, <code class="h">#browse</code>, <code class="h">#scores</code>, <code class="h">#nodes</code>, <code class="h">#drugs</code> for each tab.</li>
+      <li><code class="h">#score-ipi</code> opens one score, <code class="h">#node-cervix</code> opens one node map, and <code class="h">#drug-osimertinib</code> opens one drug. The name after the dash is the score, site or drug.</li>
       <li><code class="h">#how-to-use</code> and <code class="h">#about</code> open these pages.</li>
     </ul>
 
@@ -404,22 +444,25 @@ code.h{font-size:14px;background:var(--card);border:1px solid var(--line);border
       <div><b id="abScores">·</b><span>scores and staging systems</span></div>
       <div><b id="abNodes">·</b><span>node maps</span></div>
     </div>
+    <p>Plus a <b>Drug of the day</b>, with <b id="abDrugs">·</b> drugs so far in the Drugs list.</p>
 
     <h3>Why three points?</h3>
     <p>Residency leaves little time for long reading. A quiz and two facts take a few minutes, and they add up: over a week you cover one tumour site from epidemiology and workup to treatment and follow-up. The quiz makes you recall before you read, which helps it stick, and your <b>Review again</b> list shows what to come back to.</p>
 
     <h3>What's inside</h3>
     <ul class="parts">
-      <li><b>Today.</b> One quiz and two facts each day, with the evidence behind each one and a link to its source.</li>
+      <li><b>Today.</b> One quiz and two facts each day, with the evidence behind each one and a link to its source, plus a Drug of the day from that week's tumour site.</li>
       <li><b>Week plan.</b> One tumour site a week. The schedule runs through <span id="abSites">13</span> sites across solid tumours and haematological cancers, and once every site is covered it starts again with fresh points.</li>
       <li><b>Browse.</b> Every point in one searchable list, with your review list.</li>
       <li><b>Scores.</b> Prognostic scores, fitness and dosing tools, response criteria and staging systems, including the latest FIGO staging for gynaecological cancers, many with a calculator.</li>
       <li><b>Nodes.</b> Original drawings of regional and distant lymph nodes for each tumour site, with the staging edition each one follows.</li>
+      <li><b>Drugs.</b> Every Drug of the day, A to Z: usual dose, mechanism, pharmacodynamics, pharmacokinetics, metabolism, common adverse effects and dose adjustments, each checked against the FDA label.</li>
     </ul>
 
     <h3>How the content is checked and kept current</h3>
     <ul>
       <li>Every point carries an evidence tag and a source line, and is checked against that source before it goes in. The footer shows when each site was last checked.</li>
+      <li>Every drug's dose and kinetics come from its FDA prescribing information, linked under the drug. Where an older label version was used for one section, the source line says so.</li>
       <li>New tumour sites are written and added each week, and every week all points and scores are reviewed against new evidence, so outdated figures are corrected.</li>
       <li>Where an original paper couldn't be read in full and a figure was checked through a reliable report instead, the entry says so.</li>
     </ul>
@@ -555,8 +598,10 @@ function renderToday(){
   const preview = other ? ` (preview of ${site.name.toLowerCase()} week, ${whenLabel(site)})` : (viewDay !== null && viewDay !== todayIdx ? ' (preview of another day)' : '');
   $('dayTheme').textContent = d.theme + preview;
   $('todayList').innerHTML = ids.map((id, n) => card(byId[id], {n: n + 1})).join('') +
+    `<div id="todayDrug"></div>` +
     `<p class="readon"><b>Read the papers.</b> Tap <b>Open source</b> under each point to read the trial or guideline behind it. That's where the real learning is.</p>` +
     (other || (viewDay !== null && viewDay !== todayIdx) ? `<p><a href="#today" id="backToday">Back to today</a></p>` : '');
+  fillTodayDrug(site, i);
 }
 
 function renderWeek(){
@@ -619,6 +664,7 @@ function fillAbout(){
   if (bank) $('abSites').textContent = bank.sites.length;
   loadScores().then(d => { $('abScores').textContent = d.scores.length; }).catch(() => {});
   loadNodes().then(d => { $('abNodes').textContent = d.sites.length; }).catch(() => {});
+  loadDrugs().then(d => { $('abDrugs').textContent = d.drugs.length; }).catch(() => {});
 }
 
 function route(){
@@ -628,9 +674,10 @@ function route(){
   else if ((m = h.match(/^week-([a-z0-9-]+)$/))) { planSite = m[1]; h = 'week'; }
   else if ((m = h.match(/^score-([a-z0-9-]+)$/))) { openScore = m[1]; h = 'scores'; }
   else if ((m = h.match(/^node-([a-z0-9-]+)$/))) { openScore = m[1]; h = 'nodes'; }
+  else if ((m = h.match(/^drug-([a-z0-9-]+)$/))) { openScore = m[1]; h = 'drugs'; }
   else if (h === 'today') { viewDay = null; viewSite = null; }
   else if (h === 'week') { planSite = null; }
-  const VIEWS = ['today','week','browse','scores','nodes'], PAGES = {'how-to-use': 'howto', 'about': 'about'};
+  const VIEWS = ['today','week','browse','scores','nodes','drugs'], PAGES = {'how-to-use': 'howto', 'about': 'about'};
   if (!VIEWS.includes(h) && !PAGES[h]) h = 'today';
   for (const s of VIEWS) { $(s).hidden = s !== h; $('nav-' + s).removeAttribute('aria-current'); if (s === h) $('nav-' + s).setAttribute('aria-current','page'); }
   for (const [k, id] of Object.entries(PAGES)) { $(id).hidden = k !== h; $('menu-' + k).toggleAttribute('aria-current', k === h); if (k === h) $('menu-' + k).setAttribute('aria-current', 'page'); }
@@ -638,10 +685,89 @@ function route(){
   if (PAGES[h]) { if (h === 'about') fillAbout(); window.scrollTo(0, 0); return; }
   if (h === 'scores') { showScores(openScore); return; }
   if (h === 'nodes') { showNodes(openScore); return; }
+  if (h === 'drugs') { showDrugs(openScore); return; }
   if (!bank) return;
   if (h === 'today') renderToday(); else if (h === 'week') renderWeek(); else renderBrowse();
   window.scrollTo(0, 0);
 }
+
+// ---- Drug of the day (drugs.json). days maps each written site to 7 drug ids, Monday to Sunday. ----
+let dg = null, dgLoading = null, dgSite = 'all';
+function loadDrugs(){
+  if (dg) return Promise.resolve(dg);
+  if (!dgLoading) dgLoading = fetch('drugs.json').then(r => { if (!r.ok) throw new Error(r.status); return r.json(); })
+    .then(d => (dg = d)).catch(e => { dgLoading = null; throw e; });
+  return dgLoading;
+}
+const DFIELDS = [['moa','Mechanism of action'],['pd','Pharmacodynamics'],['pk','Pharmacokinetics'],['metab','Metabolism and excretion'],['ae','Common adverse effects'],['regimens','Other regimens'],['adjust','Dose adjustments']];
+const SEE = {calvert: 'Calvert carboplatin dose', crcl: 'Creatinine clearance', bsa: 'Body surface area'};
+function drugBody(x){
+  return `<dl class="dfl">${DFIELDS.filter(([k]) => x[k]).map(([k, t]) => `<dt>${t}</dt><dd>${esc(x[k])}</dd>`).join('')}</dl>
+    ${(x.see || []).length ? `<p class="dsee">Calculators: ${x.see.map(id => `<a href="#score-${esc(id)}">${esc(SEE[id] || id)}</a>`).join(' · ')}</p>` : ''}
+    <p class="src">${esc(x.src)}.${x.checked && fmtDate(x.checked) ? ` Checked ${esc(fmtDate(x.checked))}.` : ''}${x.url ? ` · <a href="${esc(x.url)}" target="_blank" rel="noopener">Open label</a>` : ''}</p>`;
+}
+// Where a drug comes up: the site week and the day.
+function drugWhere(id){
+  const out = [];
+  for (const [site, list] of Object.entries(dg.days)) list.forEach((d, i) => { if (d === id) out.push(`${bank ? siteName(site) : site} · ${DAYS[i]}`); });
+  return out.join('; ');
+}
+function todaysDrugId(){
+  if (!bank || !dg) return null;
+  const l = dg.days[liveSite().id]; return l ? l[todayIdx] : null;
+}
+function drugCard(x){
+  return `<article class="drug" aria-labelledby="dn-${esc(x.id)}">
+    <p class="dlab">Drug of the day</p>
+    <h3 class="dname" id="dn-${esc(x.id)}">${esc(x.name)}</h3>
+    <p class="dcls">${esc(x.cls)}</p>
+    <p class="ddose"><b>Usual dose</b>${esc(x.dose)}</p>
+    <details class="dmore"><summary>More</summary>${drugBody(x)}</details>
+    <p class="dlinks"><a href="#drugs">All drugs A to Z</a></p>
+  </article>`;
+}
+function fillTodayDrug(site, i){
+  const el = $('todayDrug'); if (!el) return;
+  loadDrugs().then(d => {
+    if ($('todayDrug') !== el) return;
+    const id = (d.days[site.id] || [])[i], x = id && d.drugs.find(g => g.id === id);
+    el.innerHTML = x ? drugCard(x) : '';
+  }).catch(() => { el.innerHTML = ''; });
+}
+function showDrugs(openId){
+  loadDrugs().then(() => {
+    const want = openId && dg.drugs.find(x => x.id === openId);
+    if (want && !dgMatch(want)) { dgSite = 'all'; $('dq').value = ''; }
+    renderDrugs();
+    if (openId) {
+      const el = $('dg-' + openId);
+      if (el) { el.open = true; setTimeout(() => el.scrollIntoView({block:'start'}), 0); return; }
+    }
+    window.scrollTo(0, 0);
+  }).catch(() => { $('dgList').innerHTML = '<p class="theme">The drugs could not load. Check your connection and open the app again.</p>'; });
+}
+function dgMatch(x){
+  if (dgSite !== 'all' && !(dg.days[dgSite] || []).includes(x.id)) return false;
+  const q = $('dq').value.trim().toLowerCase();
+  if (!q) return true;
+  return [x.name, x.cls, x.dose, ...DFIELDS.map(([k]) => x[k] || ''), x.src, drugWhere(x.id)].join(' ').toLowerCase().includes(q);
+}
+function drugHTML(x, today){
+  return `<details class="sc dg" id="dg-${esc(x.id)}">
+    <summary><span class="nm"><span>${esc(x.name)}${x.id === today ? '<span class="dtag">Today</span>' : ''}</span></span><span class="us">${esc(x.cls)}</span><span class="gp">${esc(drugWhere(x.id))}</span></summary>
+    <div class="in"><p class="ddose"><b>Usual dose</b>${esc(x.dose)}</p>${drugBody(x)}</div></details>`;
+}
+function renderDrugs(){
+  const sites = Object.keys(dg.days);
+  $('dgChips').innerHTML = ['all', ...sites].map(s => `<button type="button" data-dgs="${esc(s)}" aria-pressed="${s === dgSite}">${s === 'all' ? 'All' : esc(bank ? siteName(s) : s)}</button>`).join('');
+  // A to Z by the name shown, as on the Scores and Nodes pages.
+  const list = dg.drugs.filter(dgMatch).sort((a, b) => a.name.localeCompare(b.name, 'en', {sensitivity: 'base', numeric: true}));
+  $('dgCount').textContent = `${list.length} of ${dg.drugs.length} drugs · checked ${fmtDate(dg.checked)}`;
+  const today = todaysDrugId();
+  $('dgList').innerHTML = list.map(x => drugHTML(x, today)).join('') || '<p class="theme">No drugs match. Try another word or site.</p>';
+}
+$('dq').addEventListener('input', () => dg && renderDrugs());
+document.addEventListener('click', e => { const b = e.target.closest('[data-dgs]'); if (b && dg) { dgSite = b.dataset.dgs; renderDrugs(); } });
 
 // ---- Scores and classifications (scores.json, kept apart from the daily points) ----
 let sc = null, scGroup = 'all', scLoading = null;
