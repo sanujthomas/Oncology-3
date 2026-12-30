@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>Oncology 3</title>
-<meta name="claude:search" content="Oncology 3 is a daily study app for medical oncology residents: three points a day, one quiz with a tap-to-reveal answer and two facts, each with an evidence tag and a source link. It follows a weekly tumour-site plan, has a browse view with search and a review list, a Scores page of oncology risk scores and classifications with simple calculators, a Nodes page with drawn lymph node maps showing regional and distant nodes for each tumour site, a Drug of the day card under the daily points with dose, mechanism, pharmacokinetics and adverse effects from the FDA label, a Drugs page listing every drug A to Z, a How to use page and an About page in a menu at the top right, and has a theme choice in the menu: Auto (white from 6 am, dark from 6 pm), Light or Dark, with teal highlights. Like a flashcard or daily-learning app.">
+<meta name="claude:search" content="Oncology 3 is a daily study app for medical oncology residents: three points a day, one quiz with a tap-to-reveal answer and two facts, each with an evidence tag and a source link. It follows a weekly tumour-site plan, has a browse view with search and a review list, a Scores page of oncology risk scores and classifications with simple calculators, a Nodes page with drawn lymph node maps showing regional and distant nodes for each tumour site, a Drug of the day card under the daily points with dose, mechanism, pharmacokinetics and adverse effects from the FDA label, a Drugs page listing every drug A to Z, a Trial of the week page in the menu at the top right with a full breakdown of one key trial per tumour-site week (setting, phase, eligibility, baseline characteristics, response rate, results, adverse events, interpretation, criticisms and whether it changed practice) and an archive of past trials, a How to use page and an About page in the same menu, and has a theme choice in the menu: Auto (white from 6 am, dark from 6 pm), Light or Dark, with teal highlights. Like a flashcard or daily-learning app.">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#0d8080">
 <link rel="manifest" href="manifest.webmanifest">
@@ -191,6 +191,19 @@ h2{font-size:20px;line-height:1.2;margin:0 0 12px}
 .dlinks{margin:8px 0 0;font-size:14px}
 .sc.dg>summary{padding-right:16px}
 .dtag{display:inline-block;font-size:12px;font-weight:700;color:var(--bg);background:var(--teal);border-radius:999px;padding:0 8px;margin-left:8px;vertical-align:2px}
+/* Trial of the week (Menu) and its archive */
+.trial .tq{font-size:16px;margin:4px 0 10px;line-height:1.45}
+.tchips{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 8px;padding:0;list-style:none}
+.tchips li{font-size:13px;font-weight:650;border:1.5px solid var(--teal);color:var(--teal);border-radius:999px;padding:2px 10px}
+.tfl{margin:6px 0 4px}
+.tfl dt{font-weight:700;font-size:14px;color:var(--teal);margin-top:14px}
+.tfl dd{margin:3px 0 0;font-size:15px;line-height:1.5}
+.tfl dd ul{margin:2px 0 0;padding-left:20px}
+.tfl dd li{margin-bottom:4px}
+.tfl dd small{display:block;color:var(--mute);font-size:13px;margin-bottom:2px}
+.tview{border-left:3px solid var(--teal);padding:2px 0 2px 10px}
+.tverdict{display:inline-block;font-size:13px;font-weight:700;color:var(--bg);background:var(--teal);border-radius:999px;padding:1px 10px;margin-right:6px}
+.tarch{margin-top:26px}
 /* Menu in the top right of the header: How to use and About. */
 header .wrap{position:relative}
 .menu{position:absolute;top:14px;right:max(12px,env(safe-area-inset-right,0px));z-index:30}
@@ -248,6 +261,7 @@ code.h{font-size:14px;background:var(--card);border:1px solid var(--line);border
     <div class="menu">
       <button type="button" class="menubtn" id="menuBtn" aria-expanded="false" aria-controls="menuList"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" fill="none"/></svg><span class="ml">Menu</span><svg class="cv" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M2 4.2l4 3.8 4-3.8" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
       <ul class="menulist" id="menuList" hidden>
+        <li><a href="#trial-of-the-week" id="menu-trial-of-the-week">Trial of the week<small id="menuTrialSub">One key trial, in depth</small></a></li>
         <li><a href="#how-to-use" id="menu-how-to-use">How to use Oncology 3<small>Find your way around the app</small></a></li>
         <li><a href="#about" id="menu-about">About Oncology 3<small>What it is and how it's made</small></a></li>
         <li class="thm" role="group" aria-labelledby="thmLabel">
@@ -333,6 +347,19 @@ code.h{font-size:14px;background:var(--card);border:1px solid var(--line);border
     <div id="dgList"><p class="theme">Loading drugs…</p></div>
   </section>
 
+  <section id="trials" hidden>
+    <h2>Trial of the week</h2>
+    <p class="theme">One landmark or practice-relevant trial for each tumour-site week, taken apart the way you would for a journal club: setting, design, who was enrolled, baseline characteristics, response rate, results, adverse events, the authors' interpretation, and our view on its weaknesses and whether it changed practice. Trials are included whether or not the drug is approved. <b>For learning only:</b> read the full paper before quoting a figure.</p>
+    <div id="trWeek"><p class="theme">Loading the trial…</p></div>
+    <div class="tarch">
+      <h2 id="trArchHead">All trials</h2>
+      <div class="scbar"><input id="tq" type="search" placeholder="Search trials, e.g. HER2-low, crossover, MSI" aria-label="Search trials"></div>
+      <div class="chips" id="trChips" role="group" aria-label="Tumour site"></div>
+      <p class="count" id="trCount"></p>
+      <div id="trList"></div>
+    </div>
+  </section>
+
   <section id="howto" class="doc" hidden>
     <h2>How to use Oncology 3</h2>
     <p class="lead">Oncology 3 gives you three short points a day, plus reference tools you can open on a ward round. This page shows where everything is and how to get the most from it.</p>
@@ -344,6 +371,7 @@ code.h{font-size:14px;background:var(--card);border:1px solid var(--line);border
       <button type="button" data-goto="hu-scores">Scores</button>
       <button type="button" data-goto="hu-nodes">Nodes</button>
       <button type="button" data-goto="hu-drugs">Drugs</button>
+      <button type="button" data-goto="hu-trials">Trial of the week</button>
       <button type="button" data-goto="hu-links">Links</button>
       <button type="button" data-goto="hu-install">Install and offline</button>
       <button type="button" data-goto="hu-data">Your data</button>
@@ -356,7 +384,7 @@ code.h{font-size:14px;background:var(--card);border:1px solid var(--line);border
       <li>Tap <b>Open source</b> on at least one point and read the paper behind it.</li>
       <li>Come back tomorrow. Each week covers one tumour site, from epidemiology to follow-up.</li>
     </ol>
-    <p class="tip">The six tabs under the title take you around the app: <b>Today</b>, <b>Week plan</b>, <b>Browse</b>, <b>Scores</b>, <b>Nodes</b> and <b>Drugs</b>. The <b>Menu</b> button in the top right corner opens this page, the About page and the theme choice.</p>
+    <p class="tip">The six tabs under the title take you around the app: <b>Today</b>, <b>Week plan</b>, <b>Browse</b>, <b>Scores</b>, <b>Nodes</b> and <b>Drugs</b>. The <b>Menu</b> button in the top right corner opens the <b>Trial of the week</b>, this page, the About page and the theme choice.</p>
     <p>Under the title you'll see today's date and the tumour site of the week.</p>
     <p><b>Light or dark.</b> Open the <b>Menu</b> and pick a theme. <b>Auto</b>, the default, keeps the page white from 6 am to 6 pm and switches to dark colours from 6 pm to 6 am, following your phone's clock, so it's easy on the eyes on a night shift. <b>Light</b> or <b>Dark</b> keeps that look all day. Your choice is saved on this phone.</p>
 
@@ -416,11 +444,21 @@ code.h{font-size:14px;background:var(--card);border:1px solid var(--line);border
       <li>Doses are the usual label doses for that tumour site. Always check the current label and your local protocol before prescribing.</li>
     </ul>
 
+    <h3 id="hu-trials">Trial of the week: one key trial, in depth</h3>
+    <ul>
+      <li>Open <b>Menu</b>, then <b>Trial of the week</b>. Each tumour-site week brings one landmark or practice-relevant trial from that site, shown in full.</li>
+      <li>Each trial covers the setting, phase, single or multicentre design, inclusion and exclusion criteria, baseline characteristics, overall response rate, results with hazard ratios, adverse events and the authors' interpretation.</li>
+      <li>It ends with a sentence on the methodology, our criticisms and whether the trial changed practice. These last parts are Oncology 3's own view, marked as such, so read them as a starting point for discussion.</li>
+      <li>Trials are included whether or not the drug is approved. Every figure comes from the paper or registry linked under the trial; where only a report could be read, the source line says so.</li>
+      <li>Past and coming trials stay under <b>All trials</b> on the same page, A to Z, with search and site buttons. This week's trial is marked <b>This week</b>.</li>
+    </ul>
+
     <h3 id="hu-links">Links straight to a page</h3>
     <p>Every part of the app has its own link, so you can save it or send it to a colleague. Add these to the end of the app's address:</p>
     <ul>
       <li><code class="h">#today</code>, <code class="h">#week</code>, <code class="h">#browse</code>, <code class="h">#scores</code>, <code class="h">#nodes</code>, <code class="h">#drugs</code> for each tab.</li>
       <li><code class="h">#score-ipi</code> opens one score, <code class="h">#node-cervix</code> opens one node map, and <code class="h">#drug-osimertinib</code> opens one drug. The name after the dash is the score, site or drug.</li>
+      <li><code class="h">#trial-of-the-week</code> opens this week's trial, and <code class="h">#trial-keynote-189</code> opens one trial from the list.</li>
       <li><code class="h">#how-to-use</code> and <code class="h">#about</code> open these pages.</li>
     </ul>
 
@@ -444,7 +482,7 @@ code.h{font-size:14px;background:var(--card);border:1px solid var(--line);border
       <div><b id="abScores">·</b><span>scores and staging systems</span></div>
       <div><b id="abNodes">·</b><span>node maps</span></div>
     </div>
-    <p>Plus a <b>Drug of the day</b>, with <b id="abDrugs">·</b> drugs so far in the Drugs list.</p>
+    <p>Plus a <b>Drug of the day</b>, with <b id="abDrugs">·</b> drugs so far in the Drugs list, and a <b>Trial of the week</b>, with <b id="abTrials">·</b> trials so far.</p>
 
     <h3>Why three points?</h3>
     <p>Residency leaves little time for long reading. A quiz and two facts take a few minutes, and they add up: over a week you cover one tumour site from epidemiology and workup to treatment and follow-up. The quiz makes you recall before you read, which helps it stick, and your <b>Review again</b> list shows what to come back to.</p>
@@ -457,12 +495,14 @@ code.h{font-size:14px;background:var(--card);border:1px solid var(--line);border
       <li><b>Scores.</b> Prognostic scores, fitness and dosing tools, response criteria and staging systems, including the latest FIGO staging for gynaecological cancers, many with a calculator.</li>
       <li><b>Nodes.</b> Original drawings of regional and distant lymph nodes for each tumour site, with the staging edition each one follows.</li>
       <li><b>Drugs.</b> Every Drug of the day, A to Z: usual dose, mechanism, pharmacodynamics, pharmacokinetics, metabolism, common adverse effects and dose adjustments, each checked against the FDA label.</li>
+      <li><b>Trial of the week</b> (in the Menu). One key trial for each tumour-site week, in depth: setting, phase, eligibility, baseline characteristics, response rate, results, adverse events and interpretation, with our view on its methods, criticisms and whether it changed practice. Past trials stay in an archive.</li>
     </ul>
 
     <h3>How the content is checked and kept current</h3>
     <ul>
       <li>Every point carries an evidence tag and a source line, and is checked against that source before it goes in. The footer shows when each site was last checked.</li>
       <li>Every drug's dose and kinetics come from its FDA prescribing information, linked under the drug. Where an older label version was used for one section, the source line says so.</li>
+      <li>Each Trial of the week is built from the trial's paper or registry entry, linked under it. The criticisms and the practice verdict are labelled as Oncology 3's own view. Trials are rechecked each week for updated analyses.</li>
       <li>New tumour sites are written and added each week, and every week all points and scores are reviewed against new evidence, so outdated figures are corrected.</li>
       <li>Where an original paper couldn't be read in full and a figure was checked through a reliable report instead, the entry says so.</li>
     </ul>
@@ -665,23 +705,26 @@ function fillAbout(){
   loadScores().then(d => { $('abScores').textContent = d.scores.length; }).catch(() => {});
   loadNodes().then(d => { $('abNodes').textContent = d.sites.length; }).catch(() => {});
   loadDrugs().then(d => { $('abDrugs').textContent = d.drugs.length; }).catch(() => {});
+  loadTrials().then(d => { $('abTrials').textContent = d.trials.length; }).catch(() => {});
 }
 
 function route(){
   let h = location.hash.slice(1) || 'today';
   let m, openScore = null;
-  if ((m = h.match(/^day-([1-7])(?:-([a-z0-9-]+))?$/))) { viewDay = +m[1] - 1; viewSite = m[2] || null; h = 'today'; }
+  if (h !== 'trial-of-the-week' && (m = h.match(/^trial-([a-z0-9-]+)$/))) { openScore = m[1]; h = 'trial-of-the-week'; }
+  else if ((m = h.match(/^day-([1-7])(?:-([a-z0-9-]+))?$/))) { viewDay = +m[1] - 1; viewSite = m[2] || null; h = 'today'; }
   else if ((m = h.match(/^week-([a-z0-9-]+)$/))) { planSite = m[1]; h = 'week'; }
   else if ((m = h.match(/^score-([a-z0-9-]+)$/))) { openScore = m[1]; h = 'scores'; }
   else if ((m = h.match(/^node-([a-z0-9-]+)$/))) { openScore = m[1]; h = 'nodes'; }
   else if ((m = h.match(/^drug-([a-z0-9-]+)$/))) { openScore = m[1]; h = 'drugs'; }
   else if (h === 'today') { viewDay = null; viewSite = null; }
   else if (h === 'week') { planSite = null; }
-  const VIEWS = ['today','week','browse','scores','nodes','drugs'], PAGES = {'how-to-use': 'howto', 'about': 'about'};
+  const VIEWS = ['today','week','browse','scores','nodes','drugs'], PAGES = {'trial-of-the-week': 'trials', 'how-to-use': 'howto', 'about': 'about'};
   if (!VIEWS.includes(h) && !PAGES[h]) h = 'today';
   for (const s of VIEWS) { $(s).hidden = s !== h; $('nav-' + s).removeAttribute('aria-current'); if (s === h) $('nav-' + s).setAttribute('aria-current','page'); }
   for (const [k, id] of Object.entries(PAGES)) { $(id).hidden = k !== h; $('menu-' + k).toggleAttribute('aria-current', k === h); if (k === h) $('menu-' + k).setAttribute('aria-current', 'page'); }
   setMenu(false);
+  if (h === 'trial-of-the-week') { showTrials(openScore); return; }
   if (PAGES[h]) { if (h === 'about') fillAbout(); window.scrollTo(0, 0); return; }
   if (h === 'scores') { showScores(openScore); return; }
   if (h === 'nodes') { showNodes(openScore); return; }
@@ -768,6 +811,93 @@ function renderDrugs(){
 }
 $('dq').addEventListener('input', () => dg && renderDrugs());
 document.addEventListener('click', e => { const b = e.target.closest('[data-dgs]'); if (b && dg) { dgSite = b.dataset.dgs; renderDrugs(); } });
+
+// ---- Trial of the week (trials.json, opened from the Menu). weeks maps each site to the trial shown in its week. ----
+let tr = null, trLoading = null, trSite = 'all';
+function loadTrials(){
+  if (tr) return Promise.resolve(tr);
+  if (!trLoading) trLoading = fetch('trials.json').then(r => { if (!r.ok) throw new Error(r.status); return r.json(); })
+    .then(d => (tr = d)).catch(e => { trLoading = null; throw e; });
+  return trLoading;
+}
+function weekTrialId(){ return bank && tr ? (tr.weeks || {})[liveSite().id] || null : null; }
+const tlist = a => `<ul>${(a || []).map(t => `<li>${esc(t)}</li>`).join('')}</ul>`;
+function trialBody(x){
+  const row = (t, v) => v ? `<dt>${t}</dt><dd>${v}</dd>` : '';
+  const links = [`<a href="${esc(x.url)}" target="_blank" rel="noopener">Open paper</a>`,
+    ...(x.links || []).map(l => `<a href="${esc(l.u)}" target="_blank" rel="noopener">${esc(l.t)}</a>`)];
+  return `<dl class="tfl">
+    ${row('Setting', esc(x.setting))}
+    ${row('Phase', esc(x.phase))}
+    ${row('Centres', esc(x.centres))}
+    ${row('Design', esc(x.design))}
+    ${row('Treatment arms', tlist(x.arms))}
+    ${row('Patients', esc(x.n))}
+    ${row('Inclusion criteria', tlist(x.inclusion))}
+    ${row('Exclusion criteria', tlist(x.exclusion))}
+    ${row('Baseline characteristics', (x.baselineNote ? `<small>${esc(x.baselineNote)}</small>` : '') + tlist(x.baseline))}
+    ${row('Follow-up', esc(x.followup))}
+    ${row('Endpoints', x.endpoints ? `<ul><li><b>Primary:</b> ${esc(x.endpoints.primary)}</li><li><b>Secondary:</b> ${esc(x.endpoints.secondary)}</li></ul>` : '')}
+    ${row('Results', tlist(x.results))}
+    ${row('Overall response rate', esc(x.orr))}
+    ${row('Adverse events', tlist(x.ae))}
+    ${row('Interpretation (the authors)', esc(x.interpretation))}
+    ${row('Methodology', esc(x.methodology))}
+    ${row('Criticisms (Oncology 3\u2019s view)', `<div class="tview">${tlist(x.criticisms)}</div>`)}
+    ${row('Practice changing? (Oncology 3\u2019s view)', x.practice ? `<div class="tview"><span class="tverdict">${esc(x.practice.verdict)}</span>${esc(x.practice.text)}</div>` : '')}
+  </dl>
+  <p class="src">${esc(x.source)}.${x.nct ? ` Registry ${esc(x.nct)}.` : ''}${x.checked && fmtDate(x.checked) ? ` Checked ${esc(fmtDate(x.checked))}.` : ''}</p>
+  <p class="dlinks">${links.join(' · ')}</p>`;
+}
+const tchips = x => `<ul class="tchips">${[x.phase, x.setting, /^Multicentre/i.test(x.centres) ? 'Multicentre' : /^Single/i.test(x.centres) ? 'Single centre' : '', bank ? siteName(x.site) : x.site].filter(Boolean).map(c => `<li>${esc(c)}</li>`).join('')}</ul>`;
+function trialCard(x){
+  return `<article class="drug trial" aria-labelledby="tw-${esc(x.id)}">
+    <p class="dlab">Trial of the week · ${esc(bank ? liveSite().name : '')} week</p>
+    <h3 class="dname" id="tw-${esc(x.id)}">${esc(x.name)}</h3>
+    <p class="dcls">${esc(x.drug)}</p>
+    ${tchips(x)}
+    <p class="tq"><b>The question.</b> ${esc(x.question)}</p>
+    ${trialBody(x)}
+  </article>`;
+}
+function setMenuTrial(){
+  const x = tr && tr.trials.find(t => t.id === weekTrialId());
+  if (x) $('menuTrialSub').textContent = `This week: ${x.name}`;
+}
+function showTrials(openId){
+  loadTrials().then(() => {
+    setMenuTrial();
+    const wid = weekTrialId(), w = wid && tr.trials.find(t => t.id === wid);
+    $('trWeek').innerHTML = w ? trialCard(w) : (bank ? '<p class="theme">No trial for this week\u2019s site yet. Pick one from the list below.</p>' : '<p class="theme">Loading the trial…</p>');
+    const want = openId && tr.trials.find(x => x.id === openId);
+    if (want && !trMatch(want)) { trSite = 'all'; $('tq').value = ''; }
+    renderTrials();
+    if (openId) {
+      const el = $('tr-' + openId);
+      if (el) { el.open = true; setTimeout(() => el.scrollIntoView({block:'start'}), 0); return; }
+    }
+    window.scrollTo(0, 0);
+  }).catch(() => { $('trWeek').innerHTML = '<p class="theme">The trials could not load. Check your connection and open the app again.</p>'; });
+}
+function trMatch(x){
+  if (trSite !== 'all' && x.site !== trSite) return false;
+  const q = $('tq').value.trim().toLowerCase();
+  if (!q) return true;
+  return JSON.stringify(x).toLowerCase().includes(q) || (bank && siteName(x.site).toLowerCase().includes(q));
+}
+function renderTrials(){
+  const sites = [...new Set(tr.trials.map(x => x.site))];
+  $('trChips').innerHTML = ['all', ...sites].map(s => `<button type="button" data-trs="${esc(s)}" aria-pressed="${s === trSite}">${s === 'all' ? 'All' : esc(bank ? siteName(s) : s)}</button>`).join('');
+  // A to Z by trial name, as on the Scores, Nodes and Drugs pages.
+  const list = tr.trials.filter(trMatch).sort((a, b) => a.name.localeCompare(b.name, 'en', {sensitivity: 'base', numeric: true}));
+  $('trCount').textContent = `${list.length} of ${tr.trials.length} trials · checked ${fmtDate(tr.checked)}`;
+  const wid = weekTrialId();
+  $('trList').innerHTML = list.map(x => `<details class="sc dg" id="tr-${esc(x.id)}">
+    <summary><span class="nm"><span>${esc(x.name)}${x.id === wid ? '<span class="dtag">This week</span>' : ''}</span></span><span class="us">${esc(x.drug)}</span><span class="gp">${esc(bank ? siteName(x.site) : x.site)} · ${esc(x.phase)} · ${esc(x.setting)}</span></summary>
+    <div class="in"><p class="tq"><b>The question.</b> ${esc(x.question)}</p>${trialBody(x)}</div></details>`).join('') || '<p class="theme">No trials match. Try another word or site.</p>';
+}
+$('tq').addEventListener('input', () => tr && renderTrials());
+document.addEventListener('click', e => { const b = e.target.closest('[data-trs]'); if (b && tr) { trSite = b.dataset.trs; renderTrials(); } });
 
 // ---- Scores and classifications (scores.json, kept apart from the daily points) ----
 let sc = null, scGroup = 'all', scLoading = null;
@@ -1286,6 +1416,7 @@ fetch('points.json').then(r => { if (!r.ok) throw new Error(r.status); return r.
   else if (fmtDate(bank.checked)) $('checked').textContent = 'on ' + fmtDate(bank.checked);
   setSub();
   route();
+  loadTrials().then(setMenuTrial).catch(() => {});
 }).catch(() => { $('todayList').innerHTML = '<p class="theme">The points could not load. Check your connection and open the app again.</p>'; });
 }
 </script>

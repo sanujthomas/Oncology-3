@@ -1,0 +1,236 @@
+{
+  "checked": "2026-12-30",
+  "note": "Trial of the week: one landmark or practice-relevant trial per tumour-site week. 'weeks' maps each site to the trial shown in its current week; every trial stays in the archive. Figures come from the paper or registry opened; where only a report could be read, the source line says so. Criticisms and the practice verdict are Oncology 3's own view.",
+  "weeks": {"colorectal": "keynote-177", "breast": "destiny-breast04", "lung": "keynote-189"},
+  "trials": [
+    {
+      "id": "keynote-177",
+      "site": "colorectal",
+      "name": "KEYNOTE-177",
+      "drug": "Pembrolizumab vs chemotherapy",
+      "question": "In untreated MSI-H or dMMR metastatic colorectal cancer, does pembrolizumab alone beat standard chemotherapy?",
+      "setting": "Metastatic (stage IV), first line",
+      "phase": "Phase 3",
+      "centres": "Multicentre: 193 sites in 23 countries",
+      "design": "Randomised 1:1, open-label, active control. Dual primary endpoints. The chemotherapy arm could cross over to pembrolizumab after progression confirmed by blinded central review.",
+      "arms": [
+        "Pembrolizumab 200 mg IV every 3 weeks",
+        "Investigator's choice every 2 weeks: mFOLFOX6 or FOLFIRI, alone or with bevacizumab 5 mg/kg or cetuximab (400 mg/m² first dose, then 250 mg/m² weekly)"
+      ],
+      "n": "307 randomised: 153 pembrolizumab, 154 chemotherapy (143 treated). Enrolled Feb 2016 to Feb 2018.",
+      "inclusion": [
+        "Age 18 or older, ECOG performance status 0 or 1",
+        "Stage IV colorectal cancer that is MSI-H or dMMR on local testing",
+        "Measurable disease by RECIST 1.1",
+        "No systemic therapy for metastatic disease; adjuvant therapy allowed if finished at least 6 months before randomisation",
+        "Adequate organ function (for example neutrophils 1500/µL or more, platelets 100,000/µL or more, haemoglobin 9 g/dL or more)"
+      ],
+      "exclusion": [
+        "Any prior systemic therapy for stage IV disease",
+        "Active autoimmune disease that needed systemic treatment in the past 2 years",
+        "Immunodeficiency",
+        "Systemic steroids or other immunosuppressants within 7 days before randomisation"
+      ],
+      "baseline": [
+        "Median age 63.0 vs 62.5 years",
+        "Men 46% vs 53%; ECOG 0 in 49% vs 55%",
+        "Right-sided primary 67% vs 70%",
+        "BRAF V600E 23% vs 29%; KRAS or NRAS mutant 22% vs 25%; mutation status unknown 28% vs 20%",
+        "No prior therapy 75% vs 71%; adjuvant therapy only 22% vs 24%"
+      ],
+      "baselineNote": "Pembrolizumab vs chemotherapy.",
+      "followup": "Median 44.5 months at the final analysis (data cut-off 19 Feb 2021)",
+      "endpoints": {
+        "primary": "Progression-free survival (RECIST 1.1, blinded central review) and overall survival",
+        "secondary": "Objective response rate, safety; PFS2 also reported"
+      },
+      "results": [
+        "PFS: median 16.5 vs 8.2 months, HR 0.59 (95% CI 0.45 to 0.79). Superiority was already shown at the second interim analysis. PFS at 36 months 42.3% vs 11.1%.",
+        "OS: median not reached vs 36.7 months, HR 0.74 (95% CI 0.53 to 1.03), p = 0.036. This missed the prespecified one-sided significance level of 0.0246, so the OS gain is not statistically proven. OS at 36 months 61.4% vs 50.3%.",
+        "Crossover: 60% of the chemotherapy arm later had anti-PD-1 or PD-L1 therapy (36% on study, 24% off study).",
+        "PFS2 (progression on the next line): median 54.0 vs 24.9 months, HR 0.61 (95% CI 0.44 to 0.83).",
+        "The PFS curves crossed early: a subset progressed quickly on pembrolizumab, which the authors put down to primary resistance, possible misclassified MSS tumours and pseudoprogression."
+      ],
+      "orr": "45.1% vs 33.1%; complete response 13.1% vs 3.9%. Median duration of response not reached vs 10.6 months.",
+      "ae": [
+        "Grade 3 or worse treatment-related adverse events 22% vs 66%",
+        "Grade 3 or worse adverse events of any cause 56% vs 78%",
+        "Immune-mediated adverse events and infusion reactions 31% vs 15% (grade 3 or worse 9% vs 2%)",
+        "No treatment-related deaths with pembrolizumab; one with chemotherapy (intestinal perforation)"
+      ],
+      "interpretation": "The authors conclude that pembrolizumab gives longer PFS, more durable responses and fewer serious side effects than chemotherapy, and should be a standard first-line treatment for MSI-H/dMMR metastatic colorectal cancer. They put the non-significant OS result down mainly to the high crossover rate.",
+      "methodology": "An open-label randomised phase 3 trial with PFS judged by blinded central review and OS as dual primary endpoints, analysed by intention to treat; crossover after confirmed progression protected patients but blurred the OS comparison.",
+      "criticisms": [
+        "Open-label, although blinded central review of progression limits bias in PFS.",
+        "MSI-H/dMMR status was tested locally without central confirmation, so some MSS tumours may have been enrolled and may explain part of the early progression on pembrolizumab.",
+        "A subset progressed early on pembrolizumab alone (the crossing PFS curves), which leaves room for a combination such as nivolumab plus ipilimumab.",
+        "OS did not reach significance; with 60% crossover the trial could not really answer whether giving immunotherapy first rather than later saves lives. PFS2 supports giving it first.",
+        "The control arm mixed several regimens with and without biologics, and the trial was not powered for subgroups such as RAS or BRAF mutant disease."
+      ],
+      "practice": {
+        "verdict": "Yes",
+        "text": "It made pembrolizumab alone a first-line standard for MSI-H/dMMR metastatic colorectal cancer and made MMR or MSI testing at diagnosis essential. CheckMate 8HW has since shown that nivolumab plus ipilimumab also beats chemotherapy here, so one drug or two is now the live question."
+      },
+      "source": "Diaz LA Jr et al, Lancet Oncol 2022;23:659-70 (final analysis), read in full on PubMed Central. First report: André T et al, N Engl J Med 2020.",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9533375/",
+      "nct": "NCT02563002",
+      "links": [],
+      "checked": "2026-12-30"
+    },
+    {
+      "id": "destiny-breast04",
+      "site": "breast",
+      "name": "DESTINY-Breast04",
+      "drug": "Trastuzumab deruxtecan vs physician's choice chemotherapy",
+      "question": "In HER2-low metastatic breast cancer that has had chemotherapy, does trastuzumab deruxtecan (T-DXd) beat chemotherapy of the physician's choice?",
+      "setting": "Metastatic, after 1 or 2 lines of chemotherapy",
+      "phase": "Phase 3",
+      "centres": "Multicentre, international (Asia, Europe, North America and Israel)",
+      "design": "Randomised 2:1, open-label. Stratified by HER2 status (IHC 1+ vs IHC 2+ with negative ISH), 1 vs 2 prior lines of chemotherapy, and hormone receptor status (positive with or without a prior CDK4/6 inhibitor, or negative).",
+      "arms": [
+        "Trastuzumab deruxtecan 5.4 mg/kg IV every 3 weeks",
+        "Physician's choice: capecitabine, eribulin, gemcitabine, paclitaxel or nab-paclitaxel (eribulin in 51%)"
+      ],
+      "n": "557 randomised: 373 T-DXd, 184 chemotherapy. Hormone receptor-positive cohort 494 (331 vs 163); hormone receptor-negative 63.",
+      "inclusion": [
+        "Unresectable or metastatic HER2-low breast cancer on central testing: IHC 1+, or IHC 2+ with negative ISH",
+        "1 or 2 prior lines of chemotherapy for metastatic disease, or recurrence during or within 6 months of adjuvant chemotherapy",
+        "Hormone receptor-positive disease (ER or PR in 1% or more of nuclei): at least one prior line of endocrine therapy",
+        "Treated, stable brain metastases allowed"
+      ],
+      "exclusion": [
+        "Non-infectious interstitial lung disease (ILD) or pneumonitis that needed steroids",
+        "Suspected ILD on screening imaging"
+      ],
+      "baseline": [
+        "Median age 56.8 vs 55.7 years",
+        "HER2 IHC 1+ 58% and IHC 2+/ISH-negative 42% in both arms",
+        "Prior CDK4/6 inhibitor 70% vs 71%",
+        "Liver metastases 75% vs 71%; brain metastases 5% vs 4%",
+        "Three or more prior lines of any therapy for metastatic disease 67% vs 66%"
+      ],
+      "baselineNote": "Hormone receptor-positive cohort, T-DXd vs chemotherapy.",
+      "followup": "Median 18.4 months for survival",
+      "endpoints": {
+        "primary": "Progression-free survival by blinded central review in the hormone receptor-positive cohort",
+        "secondary": "PFS in all patients, OS in the hormone receptor-positive cohort and in all patients, objective response, duration of response, safety"
+      },
+      "results": [
+        "PFS, hormone receptor-positive: median 10.1 vs 5.4 months, HR 0.51 (95% CI 0.40 to 0.64), p < 0.001.",
+        "PFS, all patients: median 9.9 vs 5.1 months, HR 0.50 (95% CI 0.40 to 0.63), p < 0.001.",
+        "OS, hormone receptor-positive: median 23.9 vs 17.5 months, HR 0.64 (95% CI 0.48 to 0.86), p = 0.003.",
+        "OS, all patients: median 23.4 vs 16.8 months, HR 0.64 (95% CI 0.49 to 0.84), p = 0.001.",
+        "Hormone receptor-negative (exploratory, 63 patients): PFS 8.5 vs 2.9 months (HR 0.46, 95% CI 0.24 to 0.89); OS 18.2 vs 8.3 months (HR 0.48, 95% CI 0.24 to 0.95)."
+      ],
+      "orr": "Confirmed response 52.6% vs 16.3% in the hormone receptor-positive cohort and 52.3% vs 16.3% in all patients. Median duration of response 10.7 vs 6.8 months (hormone receptor-positive).",
+      "ae": [
+        "Grade 3 or worse adverse events 52.6% vs 67.4%",
+        "Drug-related ILD or pneumonitis (adjudicated) 12.1% with T-DXd, fatal in 0.8% (3 patients); one grade 1 case with chemotherapy",
+        "Left ventricular dysfunction 4.6% with T-DXd",
+        "Drug-related nausea 73.0% vs 23.8%",
+        "Stopped treatment for adverse events 16.2% vs 8.1%; dose reduced 22.6% vs 38.4%"
+      ],
+      "interpretation": "The authors conclude that T-DXd gave significantly longer PFS and OS than chemotherapy in HER2-low metastatic breast cancer, whatever the hormone receptor status.",
+      "methodology": "An open-label randomised phase 3 trial with central HER2 testing and PFS by blinded central review in the hormone receptor-positive cohort as the primary endpoint, with OS tested in hierarchy; the hormone receptor-negative group was small and exploratory.",
+      "criticisms": [
+        "Open-label, although blinded central review of progression limits bias in PFS.",
+        "HER2-low rests on separating IHC 0 from 1+, which pathologists often disagree on; the test was never designed for that cut-off.",
+        "Later data in HER2-ultralow disease (DESTINY-Breast06) suggest the benefit may owe more to the cytotoxic payload than to HER2 targeting, so 'HER2-low' may be a working label rather than a biology.",
+        "The hormone receptor-negative group was small (63 patients) and exploratory, so the triple-negative result needs caution.",
+        "ILD in 1 in 8 patients, sometimes fatal, means careful selection and monitoring.",
+        "The control was single-agent chemotherapy (mostly eribulin), with no other antibody-drug conjugate as comparator."
+      ],
+      "practice": {
+        "verdict": "Yes",
+        "text": "It created HER2-low as a treatment category and made T-DXd a standard option after chemotherapy for HER2-low metastatic breast cancer. It also made it routine to look hard at IHC 0 versus 1+. DESTINY-Breast06 has since taken T-DXd before chemotherapy in hormone receptor-positive disease."
+      },
+      "source": "Modi S et al, N Engl J Med 2022;387:9-20, read in full (copy in the University of Edinburgh repository)",
+      "url": "https://doi.org/10.1056/NEJMoa2203690",
+      "nct": "NCT03734029",
+      "links": [
+        {"t": "Free full text (university repository)", "u": "https://www.pure.ed.ac.uk/ws/files/279758838/nejmoa2203690.pdf"}
+      ],
+      "checked": "2026-12-30"
+    },
+    {
+      "id": "keynote-189",
+      "site": "lung",
+      "name": "KEYNOTE-189",
+      "drug": "Pembrolizumab or placebo with pemetrexed and platinum",
+      "question": "In untreated metastatic non-squamous NSCLC without EGFR or ALK alterations, does adding pembrolizumab to pemetrexed and platinum improve survival, whatever the PD-L1 level?",
+      "setting": "Metastatic (stage IV), first line",
+      "phase": "Phase 3",
+      "centres": "Multicentre, international",
+      "design": "Randomised 2:1, double-blind, placebo-controlled. Placebo-arm patients could cross over to pembrolizumab alone at progression confirmed by blinded central review. Enrolled regardless of PD-L1.",
+      "arms": [
+        "Pembrolizumab 200 mg every 3 weeks for up to 35 cycles, plus chemotherapy",
+        "Placebo every 3 weeks, plus chemotherapy",
+        "Chemotherapy in both arms: pemetrexed 500 mg/m² with cisplatin 75 mg/m² or carboplatin AUC 5 every 3 weeks for 4 cycles, then pemetrexed maintenance"
+      ],
+      "n": "616 randomised: 410 pembrolizumab, 206 placebo",
+      "inclusion": [
+        "Stage IV non-squamous NSCLC confirmed by histology or cytology",
+        "EGFR- or ALK-directed therapy not indicated",
+        "No prior systemic treatment for advanced disease",
+        "Measurable disease, tumour tissue available for PD-L1 testing",
+        "ECOG performance status 0 or 1, life expectancy 3 months or more, adequate organ function, age 18 or older"
+      ],
+      "exclusion": [
+        "Predominantly squamous histology",
+        "Prior anti-PD-1, PD-L1 or PD-L2 therapy",
+        "Active CNS metastases",
+        "Active autoimmune disease needing systemic treatment in the past 2 years, or chronic systemic steroids",
+        "Interstitial lung disease or pneumonitis that needed steroids",
+        "HIV, or active hepatitis B or C; a live vaccine recently"
+      ],
+      "baseline": [
+        "Median age 65 years (range 34 to 84); men 62%",
+        "ECOG 0 or 1 in all but one patient",
+        "Current or former smokers 88%; adenocarcinoma 96%",
+        "PD-L1 tumour proportion score below 1% in 31%, 1 to 49% in 31%, 50% or more in 32%, not evaluable in 6%"
+      ],
+      "baselineNote": "Pembrolizumab arm, as reported at the first analysis; the arms were described as well balanced.",
+      "followup": "10.5 months at the first analysis, 23.1 months at the 2020 update, 64.6 months at 5 years",
+      "endpoints": {
+        "primary": "Progression-free survival (RECIST 1.1, blinded central review) and overall survival",
+        "secondary": "Objective response rate, duration of response, safety"
+      },
+      "results": [
+        "First analysis (2018): OS at 12 months 69.2% vs 49.4%, HR 0.49 (95% CI 0.38 to 0.64), p < 0.001. Median PFS 8.8 vs 4.9 months, HR 0.52 (95% CI 0.43 to 0.64).",
+        "2020 update: median OS 22.0 vs 10.7 months, HR 0.56 (95% CI 0.45 to 0.70); median PFS 9.0 vs 4.9 months, HR 0.48 (95% CI 0.40 to 0.58).",
+        "OS by PD-L1 (2020): below 1% HR 0.52 (0.36 to 0.74); 1 to 49% HR 0.62 (0.42 to 0.92); 50% or more HR 0.59 (0.39 to 0.88).",
+        "5 years: OS HR 0.60 (95% CI 0.50 to 0.72), 5-year OS 19.4% vs 11.3%; PFS HR 0.50 (0.42 to 0.60), 5-year PFS 7.5% vs 0.6%. Effective crossover in the placebo arm 57.3%.",
+        "The 57 patients who finished 35 cycles of pembrolizumab: response rate 86%, and 71.9% alive 3 years after finishing."
+      ],
+      "orr": "47.6% vs 18.9% at the first analysis; 48.3% vs 19.9% at 5 years. Median duration of response 12.7 vs 7.1 months at 5 years.",
+      "ae": [
+        "Grade 3 or worse adverse events 71.9% vs 66.8% (2020 update)",
+        "Acute kidney injury 5.2% vs 0.5% (first analysis)",
+        "Immune-mediated adverse events 22.7% vs 11.9%, grade 3 or worse 8.9% vs 4.5% (first analysis)",
+        "Adverse events leading to death 6.7% vs 5.9%, including 3 pneumonitis deaths with pembrolizumab (first analysis)",
+        "All study drugs stopped for adverse events 13.8% vs 7.9% (first analysis)"
+      ],
+      "interpretation": "At 5 years the authors conclude that pembrolizumab with pemetrexed and platinum keeps its OS and PFS advantage regardless of PD-L1 expression, with manageable toxicity, supporting it as a first-line standard for metastatic non-squamous NSCLC.",
+      "methodology": "A double-blind, placebo-controlled randomised phase 3 trial with dual primary endpoints (PFS by blinded central review and OS) by intention to treat, which makes it one of the cleanest first-line immunotherapy trials; crossover at progression was allowed.",
+      "criticisms": [
+        "Only fit patients (ECOG 0 or 1) without active brain metastases, so the results may overstate benefit in frailer patients seen in clinic.",
+        "There was no pembrolizumab-alone arm, so for PD-L1 50% or more it does not tell you whether chemotherapy adds to pembrolizumab monotherapy (KEYNOTE-024).",
+        "The PD-L1 subgroups were not powered on their own, though the HRs were similar across them.",
+        "Crossover (57%) was good for patients but means the later OS comparison understates the true effect.",
+        "Kidney injury was more common with the combination, so watch renal function closely with pemetrexed and a platinum."
+      ],
+      "practice": {
+        "verdict": "Yes",
+        "text": "It made pembrolizumab with pemetrexed and platinum a first-line standard for metastatic non-squamous NSCLC without a targetable driver, at any PD-L1 level. The 5-year data show a real long-term survival tail."
+      },
+      "source": "Garassino MC et al, J Clin Oncol 2023;41:1992-8 (5-year results), read in full on PubMed Central. First analysis (Gandhi L et al, N Engl J Med 2018) and baseline figures via OncLive; 2020 update (Gadgeel S et al, J Clin Oncol 2020) via ASCO Post; eligibility from ClinicalTrials.gov",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10082311/",
+      "nct": "NCT02578680",
+      "links": [
+        {"t": "First analysis (OncLive report)", "u": "https://www.onclive.com/view/frontline-pembrolizumab-combo-significantly-improves-survival-in-nsclc"},
+        {"t": "2020 update (ASCO Post report)", "u": "https://ascopost.com/articles/2020/03-march/adding-pembrolizumab-to-pemetrexedplatinum-for-nonsquamous-nsclc/"}
+      ],
+      "checked": "2026-12-30"
+    }
+  ]
+}
