@@ -663,7 +663,7 @@
   {
    "id": "ctcae",
    "group": "tox",
-   "name": "CTCAE v5.0 grades",
+   "name": "CTCAE v6.0 grades",
    "use": "General meaning of adverse-event grades 1 to 5.",
    "tables": [
     {
@@ -678,7 +678,7 @@
       ],
       [
        "2",
-       "Moderate; minimal, local or non-invasive intervention; limits age-appropriate instrumental ADL"
+       "Moderate; minimal, local or non-invasive intervention; limits instrumental ADL (in children, mild to moderate impact on normal daily activity)"
       ],
       [
        "3",
@@ -696,11 +696,13 @@
     }
    ],
    "notes": [
-    "Instrumental ADL: cooking, shopping, using the phone, managing money. Self-care ADL: bathing, dressing, feeding, using the toilet, taking medicines, not bedridden.",
-    "Each event has its own grade definitions in the full CTCAE; these are the general rules. NCI has also published CTCAE v6.0."
+    "Instrumental ADL: preparing meals, shopping, using the phone, managing money. Self-care ADL: bathing, dressing, feeding, using the toilet, taking medicines.",
+    "Each event has its own grade definitions in the full CTCAE; these are the general rules, unchanged in substance from v5.0 (2017).",
+    "v6.0 reworks grading when baseline lab values are abnormal, immunotherapy-related events and cardiac events, so check the full term. New NCI CTEP studies move to v6.0; studies already reporting in v5.0 stay on v5.0."
    ],
-   "source": "NCI Common Terminology Criteria for Adverse Events v5.0, 27 Nov 2017.",
-   "url": "https://dctd.cancer.gov/research/ctep-trials/for-sites/adverse-events/ctcae-v5-5x7.pdf"
+   "source": "NCI Common Terminology Criteria for Adverse Events v6.0, published 22 Jul 2025. Changes and study use from NCI's v6.0 news page and FAQ.",
+   "url": "https://dctd.cancer.gov/research/ctep-trials/for-sites/adverse-events/ctcae-v6.pdf",
+   "checked": "2026-12-30"
   },
   {
    "id": "mascc",
@@ -1712,9 +1714,9 @@
     "Survival is from the 2004 pre-rituximab cohort.",
     "FLIPI-2 uses β2-microglobulin above normal, largest node over 6 cm, marrow involvement, haemoglobin under 12 g/dL and age over 60."
    ],
-   "source": "Solal-Céligny P et al. Blood 2004;104:1258–65. Checked in a review (Arcaini, Sci World J 2012, PMC) and at MDCalc (secondary).",
+   "source": "Solal-Céligny P et al. Blood 2004;104:1258–65. Factors and survival checked in the full paper (abstract and Table 5); the link goes to a PMC review that reproduces it.",
    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3417199",
-   "secondary": true
+   "checked": "2026-12-30"
   },
   {
    "id": "ips",
@@ -2689,9 +2691,9 @@
    "notes": [
     "ALBI score = (log₁₀ bilirubin in µmol/L × 0.66) + (albumin in g/L × −0.085)."
    ],
-   "source": "Johnson PJ et al. J Clin Oncol 2015;33:550–8. Formula and cut-offs checked in a review (PMC).",
-   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8411239",
-   "secondary": true
+   "source": "Johnson PJ et al. J Clin Oncol 2015;33:550–8 (PMC full text; formula and cut-offs as printed).",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4322258",
+   "checked": "2026-12-30"
   },
   {
    "id": "bclc",
