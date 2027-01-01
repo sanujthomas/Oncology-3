@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>Oncology 3</title>
-<meta name="claude:search" content="Oncology 3 is a daily study app for medical oncology residents: three points a day, one quiz with a tap-to-reveal answer and two facts, each with an evidence tag and a source link. It follows a weekly tumour-site plan, has a browse view with search and a review list, a Scores page of oncology risk scores and classifications with simple calculators, a Nodes page with drawn lymph node maps showing regional and distant nodes for each tumour site, a Drug of the day card under the daily points with dose, mechanism, pharmacokinetics and adverse effects from the FDA label, a Drugs page listing every drug A to Z, a Trial of the week page in the menu at the top right with a full breakdown of one key trial per tumour-site week (setting, phase, eligibility, baseline characteristics, response rate, results, adverse events, interpretation, criticisms and whether it changed practice) and an archive of past trials, a How to use page and an About page in the same menu, and has a theme choice in the menu: Auto (white from 6 am, dark from 6 pm), Light or Dark, with teal highlights. Like a flashcard or daily-learning app.">
+<meta name="claude:search" content="Oncology 3 is a daily study app for medical oncology residents: three points a day, one quiz with a tap-to-reveal answer and two facts, each with an evidence tag and a source link. It follows a weekly tumour-site plan with a Past weeks archive of the weeks already shown, has a browse view with search and a review list, a Scores page of oncology risk scores and classifications with simple calculators, a Nodes page with drawn lymph node maps showing regional and distant nodes for each tumour site, a Drug of the day card under the daily points with dose, mechanism, pharmacokinetics and adverse effects from the FDA label, a Drugs page listing every drug A to Z, a Trial of the week page in the menu at the top right with a full breakdown of one key trial per tumour-site week (setting, phase, eligibility, baseline characteristics, response rate, results, adverse events, interpretation, criticisms and whether it changed practice) and an archive of past trials, a How to use page and an About page in the same menu, and has a theme choice in the menu: Auto (white from 6 am, dark from 6 pm), Light or Dark, with teal highlights. Like a flashcard or daily-learning app.">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#0d8080">
 <link rel="manifest" href="manifest.webmanifest">
@@ -69,6 +69,15 @@ h2{font-size:20px;line-height:1.2;margin:0 0 12px}
 .days .dt{font-weight:650}
 .days .dp{display:block;color:var(--mute);font-size:14px}
 .days li.now a{background:var(--tealbg);border-radius:10px}
+#trOld{margin-top:18px}
+.stag{display:inline-block;font-size:12px;font-weight:700;color:var(--mute);border:1.5px solid var(--line);border-radius:999px;padding:0 8px;margin-left:8px;vertical-align:2px}
+.superseded{background:var(--tealbg);border-radius:10px;padding:8px 12px;margin:0 0 10px;font-size:15px}
+.pastlink{margin:14px 0 4px}
+.pastlink a{display:block;border:1.5px solid var(--teal);border-radius:12px;padding:10px 14px;color:var(--teal);text-decoration:none;min-height:44px}
+.pastlink a span{display:block;color:var(--mute);font-size:14px;font-weight:400}
+.pastlink a:hover{background:var(--tealbg)}
+.pday{margin:18px 0 6px;font-size:16px}
+.pday small{display:block;color:var(--mute);font-weight:400;font-size:14px}
 .sites{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 20px;padding:0;list-style:none}
 .sites li{border:1.5px solid var(--line);border-radius:999px;padding:6px 12px;font-size:14px;color:var(--mute)}
 .sites li.live{border-color:var(--teal);color:var(--teal);font-weight:700;padding:0}
@@ -341,6 +350,7 @@ code.h{font-size:14px;background:var(--card);border:1px solid var(--line);border
     <ul class="sites" id="sites"></ul>
     <h2 id="weekHead">This week</h2>
     <ol class="days" id="days"></ol>
+    <p class="pastlink"><a href="#past-weeks"><b>Past weeks</b><span>The weeks already shown, day by day, kept in an archive</span></a></p>
     <div class="install">
       <h3>Put it on your home screen</h3>
       <p>Android, in Chrome: open the menu and choose Install app or Add to Home screen.</p>
@@ -348,6 +358,14 @@ code.h{font-size:14px;background:var(--card);border:1px solid var(--line);border
       <p>Once installed from its own web address, it works offline.</p>
       <button class="reveal" id="installBtn" type="button">Install Oncology 3</button>
     </div>
+  </section>
+
+  <section id="past" hidden>
+    <h2 id="pastHead">Past weeks</h2>
+    <p class="theme" id="pastTheme">Every week already shown, with the quiz and two facts of each day as they appeared. Every six months, on 1 January and 1 July, the finished weeks move here from the live files. This archive loads only when you open this page.</p>
+    <div class="chips" id="pastChips" role="group" aria-label="Tumour site"></div>
+    <p class="count" id="pastCount"></p>
+    <div id="pastList"><p class="theme">Loading past weeks…</p></div>
   </section>
 
   <section id="browse" hidden>
@@ -396,6 +414,7 @@ code.h{font-size:14px;background:var(--card);border:1px solid var(--line);border
       <div class="chips" id="trChips" role="group" aria-label="Tumour site"></div>
       <p class="count" id="trCount"></p>
       <div id="trList"></div>
+      <div id="trOld"><button type="button" class="reveal" id="trOldBtn">Show older trials</button></div>
     </div>
   </section>
 
@@ -444,6 +463,7 @@ code.h{font-size:14px;background:var(--card);border:1px solid var(--line);border
       <li>The row of sites at the top lists the full schedule. Written sites take turns each Monday, and those marked <b>coming soon</b> join once their points are written and checked.</li>
       <li>Tap a written site to see its week, then tap any day to read that day's points early or catch up on one you missed. <b>Back to today</b> brings you home.</li>
       <li>Today's row is shaded, so you can see where you are in the week.</li>
+      <li><b>Past weeks</b>, under the plan, keeps the weeks already shown: tap a week to see each day's quiz and two facts as they appeared, or pick a site to see only its weeks. Every six months, on 1 January and 1 July, finished weeks move there from the live files, so the app stays quick to open. The archive loads only when you open it, so the first time needs a connection.</li>
     </ul>
 
     <h3 id="hu-browse">Browse: every point in one list</h3>
@@ -491,6 +511,7 @@ code.h{font-size:14px;background:var(--card);border:1px solid var(--line);border
       <li>It ends with a sentence on the methodology, our criticisms and whether the trial changed practice. These last parts are Oncology 3's own view, marked as such, so read them as a starting point for discussion.</li>
       <li>Trials are included whether or not the drug is approved. Every figure comes from the paper or registry linked under the trial; where only a report could be read, the source line says so.</li>
       <li>Past and coming trials stay under <b>All trials</b> on the same page, A to Z, with search and site buttons. This week's trial is marked <b>This week</b>.</li>
+      <li><b>Show older trials</b>, under the list, opens trials whose last week as Trial of the week was more than two years ago. They move there every six months and load only when you tap it. Five years on, each is checked against current NCCN and ESMO guidelines: one that newer evidence has replaced stays, marked <b>Superseded by</b> the trial that replaced it, so you can see how practice moved on.</li>
     </ul>
 
     <h3 id="hu-links">Links straight to a page</h3>
@@ -499,6 +520,7 @@ code.h{font-size:14px;background:var(--card);border:1px solid var(--line);border
       <li><code class="h">#today</code>, <code class="h">#week</code>, <code class="h">#browse</code>, <code class="h">#scores</code>, <code class="h">#nodes</code>, <code class="h">#drugs</code> for each tab.</li>
       <li><code class="h">#score-ipi</code> opens one score, <code class="h">#node-cervix</code> opens one node map, and <code class="h">#drug-osimertinib</code> opens one drug. The name after the dash is the score, site or drug.</li>
       <li><code class="h">#trial-of-the-week</code> opens this week's trial, and <code class="h">#trial-keynote-189</code> opens one trial from the list.</li>
+      <li><code class="h">#past-weeks</code> opens Past weeks, and <code class="h">#past-2026-12-21</code> opens the week that started on that Monday.</li>
       <li><code class="h">#how-to-use</code> and <code class="h">#about</code> open these pages.</li>
     </ul>
 
@@ -659,8 +681,8 @@ function card(p, opts = {}){
 function quizButton(p){ return `<button class="reveal" type="button" data-show="${esc(p.id)}" aria-expanded="false">Show answer</button>`; }
 function shownAnswer(p){
   const m = marks[p.id];
-  return `<div class="ans"><p>${esc(p.answer)}</p><p class="src">${esc(p.source)}${p.url ? ` · <a href="${esc(p.url)}" target="_blank" rel="noopener">Open source</a>` : ''}</p></div>
-  <div class="mark"><button type="button" data-mark="got" data-id="${esc(p.id)}" aria-pressed="${m==='got'}">I knew it</button><button type="button" data-mark="again" data-id="${esc(p.id)}" aria-pressed="${m==='again'}">Review again</button></div>`;
+  return `<div class="ans"><p>${esc(p.answer)}</p><p class="src">${esc(p.source)}${p.url ? ` · <a href="${esc(p.url)}" target="_blank" rel="noopener">Open source</a>` : ''}</p></div>` + (p.set ? '' : `
+  <div class="mark"><button type="button" data-mark="got" data-id="${esc(p.id)}" aria-pressed="${m==='got'}">I knew it</button><button type="button" data-mark="again" data-id="${esc(p.id)}" aria-pressed="${m==='again'}">Review again</button></div>`);
 }
 
 // Date and this week's site under the title, on every page.
@@ -756,16 +778,21 @@ function route(){
   if (h !== 'trial-of-the-week' && (m = h.match(/^trial-([a-z0-9-]+)$/))) { openScore = m[1]; h = 'trial-of-the-week'; }
   else if ((m = h.match(/^day-([1-7])(?:-([a-z0-9-]+))?$/))) { viewDay = +m[1] - 1; viewSite = m[2] || null; h = 'today'; }
   else if ((m = h.match(/^week-([a-z0-9-]+)$/))) { planSite = m[1]; h = 'week'; }
+  else if ((m = h.match(/^past-(\d{4}-\d{2}-\d{2})$/))) { openScore = m[1]; h = 'past-weeks'; }
   else if ((m = h.match(/^score-([a-z0-9-]+)$/))) { openScore = m[1]; h = 'scores'; }
   else if ((m = h.match(/^node-([a-z0-9-]+)$/))) { openScore = m[1]; h = 'nodes'; }
   else if ((m = h.match(/^drug-([a-z0-9-]+)$/))) { openScore = m[1]; h = 'drugs'; }
   else if (h === 'today') { viewDay = null; viewSite = null; }
   else if (h === 'week') { planSite = null; }
   const VIEWS = ['today','week','browse','scores','nodes','drugs'], PAGES = {'trial-of-the-week': 'trials', 'how-to-use': 'howto', 'about': 'about'};
-  if (!VIEWS.includes(h) && !PAGES[h]) h = 'today';
-  for (const s of VIEWS) { $(s).hidden = s !== h; $('nav-' + s).removeAttribute('aria-current'); if (s === h) $('nav-' + s).setAttribute('aria-current','page'); }
+  const past = h === 'past-weeks';
+  $('past').hidden = !past;
+  if (!VIEWS.includes(h) && !PAGES[h] && !past) h = 'today';
+  // Past weeks sits under the Week plan tab.
+  for (const s of VIEWS) { $(s).hidden = s !== h; $('nav-' + s).removeAttribute('aria-current'); if (s === (past ? 'week' : h)) $('nav-' + s).setAttribute('aria-current','page'); }
   for (const [k, id] of Object.entries(PAGES)) { $(id).hidden = k !== h; $('menu-' + k).toggleAttribute('aria-current', k === h); if (k === h) $('menu-' + k).setAttribute('aria-current', 'page'); }
   setMenu(false);
+  if (past) { showPast(openScore); window.scrollTo(0, 0); return; }
   if (h === 'trial-of-the-week') { showTrials(openScore); return; }
   if (PAGES[h]) { if (h === 'about') fillAbout(); window.scrollTo(0, 0); return; }
   if (h === 'scores') { showScores(openScore); return; }
@@ -775,6 +802,66 @@ function route(){
   if (h === 'today') renderToday(); else if (h === 'week') renderWeek(); else renderBrowse();
   window.scrollTo(0, 0);
 }
+
+// ---- Past weeks (archive/index.json, then one archive/weeks-<from>-to-<to>.json per half year). ----
+// Nothing here loads when the app opens: the index loads when Past weeks is opened, and a half year's
+// file only when one of its weeks is opened. Each point in a weeks file is keyed <id>@<site checked date>.
+let arcIdx = null, arcIdxLoading = null, arcFiles = {}, arcById = {}, pastSite = 'all';
+function loadArcIndex(){
+  if (arcIdx) return Promise.resolve(arcIdx);
+  if (!arcIdxLoading) arcIdxLoading = fetch('archive/index.json').then(r => {
+      if (r.status === 404) return {files: [], weeks: []};
+      if (!r.ok) throw new Error(r.status); return r.json(); })
+    .then(d => (arcIdx = d)).catch(e => { arcIdxLoading = null; throw e; });
+  return arcIdxLoading;
+}
+function loadArcFile(f){
+  if (!arcFiles[f]) arcFiles[f] = fetch(f).then(r => { if (!r.ok) throw new Error(r.status); return r.json(); })
+    .then(d => { Object.assign(arcById, d.points); return d; }).catch(e => { delete arcFiles[f]; throw e; });
+  return arcFiles[f];
+}
+const fmtWeek = s => { const c = new Date(s + 'T00:00:00'); return isNaN(c) ? s : c.toLocaleDateString(undefined, {day:'numeric', month:'short', year:'numeric'}); };
+function arcSiteName(id){ return (arcIdx && arcIdx.sites && arcIdx.sites[id]) || (bank ? siteName(id) : id); }
+function showPast(start){
+  $('pastHead').textContent = 'Past weeks';
+  $('pastList').innerHTML = '<p class="theme">Loading past weeks…</p>';
+  loadArcIndex().then(ix => {
+    if (!start) { renderPast(); return; }
+    const w = ix.weeks.find(x => x.start === start);
+    if (!w) { renderPast(); return; }
+    $('pastChips').innerHTML = ''; $('pastCount').textContent = '';
+    loadArcFile(w.file).then(d => renderPastWeek(d.weeks.find(x => x.start === start)))
+      .catch(() => { $('pastList').innerHTML = '<p class="theme">This week could not load. Check your connection and try again.</p>'; });
+  }).catch(() => { $('pastChips').innerHTML = ''; $('pastList').innerHTML = '<p class="theme">Past weeks could not load. Check your connection and try again.</p>'; });
+}
+function renderPast(){
+  const ws = arcIdx.weeks;
+  if (!ws.length) {
+    $('pastChips').innerHTML = ''; $('pastCount').textContent = '';
+    $('pastList').innerHTML = '<p class="theme">Nothing is archived yet. The first weeks move here on 1 July 2027. Until then, every written site\u2019s points are in <a href="#week">Week plan</a> and <a href="#browse">Browse</a>.</p>';
+    return;
+  }
+  const sites = [...new Set(ws.map(w => w.site))];
+  if (pastSite !== 'all' && !sites.includes(pastSite)) pastSite = 'all';
+  $('pastChips').innerHTML = [['all', 'All sites'], ...sites.map(id => [id, arcSiteName(id)])]
+    .map(([id, n]) => `<button type="button" data-past-site="${esc(id)}" aria-pressed="${id === pastSite}">${esc(n)}</button>`).join('');
+  const list = ws.filter(w => pastSite === 'all' || w.site === pastSite).slice().sort((a, b) => b.start.localeCompare(a.start));
+  $('pastCount').textContent = `${list.length} week${list.length === 1 ? '' : 's'}, newest first`;
+  $('pastList').innerHTML = `<ol class="days">${list.map(w => `<li><a href="#past-${esc(w.start)}"><span class="dn">${esc(new Date(w.start + 'T00:00:00').toLocaleDateString(undefined, {day:'numeric', month:'short'}))}</span><span><span class="dt">${esc(w.name || arcSiteName(w.site))} week</span><span class="dp">Week of ${esc(fmtWeek(w.start))}</span></span></a></li>`).join('')}</ol>`;
+}
+function renderPastWeek(w){
+  if (!w) { renderPast(); return; }
+  $('pastHead').textContent = `${w.name || arcSiteName(w.site)} · week of ${fmtWeek(w.start)}`;
+  $('pastList').innerHTML = w.days.map(d => {
+    const day = new Date(d.date + 'T00:00:00');
+    return `<h3 class="pday">${esc(day.toLocaleDateString(undefined, {weekday:'long', day:'numeric', month:'long'}))}<small>${esc(d.theme)}${d.site !== w.site ? ' · ' + esc(arcSiteName(d.site)) : ''}</small></h3>` +
+      d.ids.map((id, n) => arcById[id] ? card(arcById[id], {n: n + 1}) : '').join('');
+  }).join('') + `<p class="readon">Points are kept as they were last checked for that week's set. Tap <b>Open source</b> to read the paper behind each one.</p><p><a href="#past-weeks">All past weeks</a> · <a href="#today">Back to today</a></p>`;
+}
+document.addEventListener('click', e => {
+  const b = e.target.closest('[data-past-site]');
+  if (b && arcIdx) { pastSite = b.dataset.pastSite; renderPast(); }
+});
 
 // ---- Drug of the day (drugs.json). days maps each written site to 7 drug ids, Monday to Sunday. ----
 let dg = null, dgLoading = null, dgSite = 'all';
@@ -917,6 +1004,14 @@ function showTrials(openId){
     if (openId) {
       const el = $('tr-' + openId);
       if (el) { el.open = true; setTimeout(() => el.scrollIntoView({block:'start'}), 0); return; }
+      // Not in trials.json: it may be an older trial in the archive.
+      showOldTrials().then(() => {
+        const x = trOld && trOld.trials.find(t => t.id === openId);
+        if (x && !trMatch(x)) { trSite = 'all'; $('tq').value = ''; renderTrials(); }
+        const o = $('tr-' + openId);
+        if (o) { o.open = true; setTimeout(() => o.scrollIntoView({block:'start'}), 0); }
+      });
+      return;
     }
     window.scrollTo(0, 0);
   }).catch(() => { $('trWeek').innerHTML = '<p class="theme">The trials could not load. Check your connection and open the app again.</p>'; });
@@ -934,10 +1029,39 @@ function renderTrials(){
   const list = tr.trials.filter(trMatch).sort((a, b) => a.name.localeCompare(b.name, 'en', {sensitivity: 'base', numeric: true}));
   $('trCount').textContent = `${list.length} of ${tr.trials.length} trials · checked ${fmtDate(tr.checked)}`;
   const wid = weekTrialId();
-  $('trList').innerHTML = list.map(x => `<details class="sc dg" id="tr-${esc(x.id)}">
-    <summary><span class="nm"><span>${esc(x.name)}${x.id === wid ? '<span class="dtag">This week</span>' : ''}</span></span><span class="us">${esc(x.drug)}</span><span class="gp">${esc(bank ? siteName(x.site) : x.site)} · ${esc(x.phase)} · ${esc(x.setting)}</span></summary>
-    <div class="in"><p class="tq"><b>The question.</b> ${esc(x.question)}</p>${trialBody(x)}</div></details>`).join('') || '<p class="theme">No trials match. Try another word or site.</p>';
+  $('trList').innerHTML = list.map(x => trialItem(x, wid)).join('') || '<p class="theme">No trials match. Try another word or site.</p>';
+  if (trOld) renderOldTrials();
 }
+// One trial in the All trials or Older trials list. An archived trial checked at 5 years against
+// NCCN and ESMO may carry guideline {status: "superseded", by, note, date}.
+function trialItem(x, wid){
+  const g = x.guideline || {}, sup = g.status === 'superseded' && g.by;
+  return `<details class="sc dg" id="tr-${esc(x.id)}">
+    <summary><span class="nm"><span>${esc(x.name)}${x.id === wid ? '<span class="dtag">This week</span>' : ''}${sup ? `<span class="stag">Superseded by ${esc(g.by)}</span>` : ''}</span></span><span class="us">${esc(x.drug)}</span><span class="gp">${esc(bank ? siteName(x.site) : x.site)} · ${esc(x.phase)} · ${esc(x.setting)}</span></summary>
+    <div class="in">${sup ? `<p class="superseded"><b>Superseded by ${esc(g.by)}.</b>${g.note ? ' ' + esc(g.note) : ''}${g.date && fmtDate(g.date) ? ` Checked against NCCN and ESMO guidelines on ${esc(fmtDate(g.date))}.` : ''}</p>` : ''}${g.status === 'still cited' && g.date && fmtDate(g.date) ? `<p class="superseded">Still cited in NCCN and ESMO guidelines, checked ${esc(fmtDate(g.date))}.</p>` : ''}<p class="tq"><b>The question.</b> ${esc(x.question)}</p>${trialBody(x)}</div></details>`;
+}
+// Older trials (archive/trials-archive.json): trials move there 2 years after their last week as
+// Trial of the week. Loaded only when Show older trials is tapped, or a link opens an archived trial.
+let trOld = null, trOldLoading = null;
+function loadOldTrials(){
+  if (trOld) return Promise.resolve(trOld);
+  if (!trOldLoading) trOldLoading = fetch('archive/trials-archive.json').then(r => {
+      if (r.status === 404) return {trials: []};
+      if (!r.ok) throw new Error(r.status); return r.json(); })
+    .then(d => (trOld = d)).catch(e => { trOldLoading = null; throw e; });
+  return trOldLoading;
+}
+function renderOldTrials(){
+  if (!trOld.trials.length) { $('trOld').innerHTML = '<h2>Older trials</h2><p class="theme">No older trials yet. A trial moves here two years after its last week as Trial of the week, so the first ones arrive in 2029.</p>'; return; }
+  const list = trOld.trials.filter(trMatch).sort((a, b) => a.name.localeCompare(b.name, 'en', {sensitivity: 'base', numeric: true}));
+  $('trOld').innerHTML = `<h2>Older trials</h2><p class="count">${list.length} of ${trOld.trials.length} older trials, from weeks more than two years ago</p>` +
+    (list.map(x => trialItem(x, null)).join('') || '<p class="theme">No older trials match. Try another word or site.</p>');
+}
+function showOldTrials(){
+  $('trOld').innerHTML = '<p class="theme">Loading older trials…</p>';
+  return loadOldTrials().then(renderOldTrials).catch(() => { $('trOld').innerHTML = '<p class="theme">Older trials could not load. Check your connection and try again.</p><button type="button" class="reveal" id="trOldBtn">Show older trials</button>'; });
+}
+document.addEventListener('click', e => { if (e.target.closest('#trOldBtn')) showOldTrials(); });
 $('tq').addEventListener('input', () => tr && renderTrials());
 document.addEventListener('click', e => { const b = e.target.closest('[data-trs]'); if (b && tr) { trSite = b.dataset.trs; renderTrials(); } });
 
@@ -1391,7 +1515,7 @@ document.addEventListener('click', e => {
 
 document.addEventListener('click', e => {
   const show = e.target.closest('[data-show]');
-  if (show) { const p = byId[show.dataset.show]; show.parentElement.innerHTML = shownAnswer(p); return; }
+  if (show) { const p = byId[show.dataset.show] || arcById[show.dataset.show]; if (p) show.parentElement.innerHTML = shownAnswer(p); return; }
   const mk = e.target.closest('[data-mark]');
   if (mk) {
     const id = mk.dataset.id, v = mk.dataset.mark;
