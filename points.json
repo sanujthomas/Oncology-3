@@ -1,5 +1,5 @@
 {
- "checked": "2026-12-26",
+ "checked": "2027-01-02",
  "sites": [
   {
    "id": "colorectal",
@@ -25,7 +25,8 @@
   {
    "id": "upper-gi",
    "name": "Oesophagus and stomach",
-   "live": false
+   "live": true,
+   "checked": "2027-01-02"
   },
   {
    "id": "hcc-pancreas",
@@ -251,6 +252,66 @@
     "f": [
      "lng-f13",
      "lng-f14"
+    ]
+   }
+  ],
+  "upper-gi": [
+   {
+    "theme": "Epidemiology and risk",
+    "q": "ugi-q1",
+    "f": [
+     "ugi-f1",
+     "ugi-f2"
+    ]
+   },
+   {
+    "theme": "Biomarkers and staging",
+    "q": "ugi-q2",
+    "f": [
+     "ugi-f3",
+     "ugi-f4"
+    ]
+   },
+   {
+    "theme": "Resectable oesophageal and GEJ cancer",
+    "q": "ugi-q3",
+    "f": [
+     "ugi-f5",
+     "ugi-f6"
+    ],
+    "alt": "ugi-x1"
+   },
+   {
+    "theme": "Resectable gastric cancer",
+    "q": "ugi-q4",
+    "f": [
+     "ugi-f7",
+     "ugi-f8"
+    ]
+   },
+   {
+    "theme": "HER2-positive advanced disease",
+    "q": "ugi-q5",
+    "f": [
+     "ugi-f9",
+     "ugi-f10"
+    ]
+   },
+   {
+    "theme": "HER2-negative advanced disease",
+    "q": "ugi-q6",
+    "f": [
+     "ugi-f11",
+     "ugi-f12"
+    ],
+    "alt": "ugi-x2"
+   },
+   {
+    "theme": "Oesophageal squamous cell carcinoma",
+    "q": "ugi-q7",
+    "f": [
+     "ugi-f13",
+     "ugi-f14"
     ]
    }
   ]
@@ -1041,6 +1102,271 @@
    "detail": "509 patients after platinum chemotherapy. Median OS 13.6 vs 8.3 months (HR 0.60); 1-year OS 53% vs 37%. Cytokine release syndrome in 56%, mostly grade 1 or 2 and in the first two doses. Grade 3 or worse treatment-related events 27% vs 62%.",
    "source": "Mountzios et al. · NEJM 2025;393:349 (checked via ASCO Post report)",
    "url": "https://ascopost.com/articles/2025/08-august/potential-new-second-line-standard-of-care-emerges-in-small-cell-lung-cancer/"
+  },
+  {
+   "id": "ugi-q1",
+   "site": "upper-gi",
+   "kind": "quiz",
+   "domain": "Epi",
+   "level": "RCT",
+   "title": "First-degree relatives of people with gastric cancer who carry H. pylori: does eradication prevent gastric cancer?",
+   "answer": "Yes. In a Korean double-blind trial of 1,838 infected relatives, a week of lansoprazole, amoxicillin and clarithromycin cut gastric cancer to 1.2% vs 2.7% with placebo over a median 9.2 years (HR 0.45, 95% CI 0.21 to 0.94). Where eradication worked, the rate was 0.8% vs 2.9% with persistent infection (HR 0.27).",
+   "source": "Choi et al · NEJM 2020;382:427 (PubMed abstract)",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/31995688/"
+  },
+  {
+   "id": "ugi-f1",
+   "site": "upper-gi",
+   "kind": "fact",
+   "domain": "Epi",
+   "level": "Registry",
+   "title": "About 980,000 new stomach cancers and 642,000 deaths worldwide in 2024",
+   "detail": "Stomach cancer ranks 5th for both new cases and deaths; Asia carries about 71% of cases. Oesophageal cancer: about 494,000 new cases (13th) but 442,000 deaths (7th), so almost as many die as are diagnosed each year.",
+   "source": "IARC Global Cancer Observatory, GLOBOCAN 2024 fact sheets (stomach and oesophagus)",
+   "url": "https://gco.iarc.who.int/media/globocan/factsheets/cancers/7-stomach-fact-sheet.pdf"
+  },
+  {
+   "id": "ugi-f2",
+   "site": "upper-gi",
+   "kind": "fact",
+   "domain": "Epi",
+   "level": "Registry",
+   "title": "Squamous cell carcinoma makes up about 85% of oesophageal cancer worldwide, and over 90% in India",
+   "detail": "GLOBOCAN 2020: 512,500 squamous cell carcinomas vs 85,700 adenocarcinomas. Eastern Asia had 324,443 of the squamous cancers; adenocarcinoma rates are highest in Northern Europe and North America. India: 58,303 of 63,180 oesophageal cancers were squamous. Men are affected 2 to 3 times as often.",
+   "source": "Morgan et al · Gastroenterology 2022;163:649 (GLOBOCAN 2020)",
+   "url": "https://pureadmin.qub.ac.uk/ws/files/366800068/PIIS0016508522006084.pdf"
+  },
+  {
+   "id": "ugi-q2",
+   "site": "upper-gi",
+   "kind": "quiz",
+   "domain": "Workup",
+   "level": "Consensus",
+   "title": "Advanced gastric or GEJ adenocarcinoma: which predictive biomarkers should be tested at diagnosis?",
+   "answer": "HER2, MMR or MSI, PD-L1 (combined positive score, CPS) and claudin 18 (CLDN18.2), as reflex tests for every patient, with NTRK fusions at diagnosis or before third line. CLDN18 is positive when 75% or more of viable tumour cells show moderate-to-strong (2+ or 3+) membrane staining. Take at least six biopsy fragments, because these tumours are heterogeneous.",
+   "source": "Brezden-Masley et al · Curr Oncol 2024;31:7770 (Canadian consensus)",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11674259/"
+  },
+  {
+   "id": "ugi-f3",
+   "site": "upper-gi",
+   "kind": "fact",
+   "domain": "Workup",
+   "level": "Guideline",
+   "title": "HER2 in gastro-oesophageal adenocarcinoma is scored by its own rules, not the breast criteria",
+   "detail": "Use the Rüschoff/Hofmann method: IHC first, then ISH only for 2+. Complete, basolateral or lateral membrane staining counts. In a resection, 3+ means moderate-to-strong staining in more than 10% of tumour cells; in a biopsy, one cluster of at least 5 strongly stained tumour cells is enough.",
+   "source": "Bartley et al · Arch Pathol Lab Med 2016;140:1345 (CAP/ASCP/ASCO guideline); scoring table from Arch Pathol Lab Med 2012;136:610",
+   "url": "https://documents.cap.org/documents/gastroesophageal-adenocarcinoma-her2-summary-recommendations.pdf"
+  },
+  {
+   "id": "ugi-f4",
+   "site": "upper-gi",
+   "kind": "fact",
+   "domain": "Workup",
+   "level": "Guideline",
+   "title": "AJCC 8th edition oesophagus: separate clinical, pathological and post-neoadjuvant stage groups",
+   "detail": "cTNM and pTNM have separate groupings for squamous cell carcinoma and adenocarcinoma; ypTNM is the same for both. Tumours with an epicentre no more than 2 cm into the gastric cardia are staged as oesophageal. N1 is 1 to 2 nodes, N2 3 to 6, N3 7 or more. The 8th edition is still current for oesophagus and stomach in 2026.",
+   "source": "Rice et al · Ann Cardiothorac Surg 2017;6:119; current version from the AJCC 2026 staging list",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5387145/"
+  },
+  {
+   "id": "ugi-q3",
+   "site": "upper-gi",
+   "kind": "quiz",
+   "domain": "Tx",
+   "level": "Ph III",
+   "title": "CROSS: what is the regimen, and what did it do to survival in resectable oesophageal cancer?",
+   "answer": "Weekly carboplatin AUC 2 and paclitaxel 50 mg/m² for 5 weeks with 41.4 Gy in 23 fractions, then surgery. Median OS 48.6 vs 24.0 months with surgery alone (HR 0.68) at a median 84 months of follow-up. The gain was largest in squamous cell carcinoma: 81.6 vs 21.1 months (HR 0.48); adenocarcinoma 43.2 vs 27.1 months (HR 0.73). 366 patients analysed.",
+   "source": "Shapiro et al · Lancet Oncol 2015;16:1090 (PubMed abstract)",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/26254683/"
+  },
+  {
+   "id": "ugi-f5",
+   "site": "upper-gi",
+   "kind": "fact",
+   "domain": "Tx",
+   "level": "Ph III",
+   "survival": true,
+   "title": "CheckMate 577: a year of adjuvant nivolumab for residual disease after chemoradiotherapy and surgery",
+   "detail": "794 patients with oesophageal or GEJ cancer without a pathological complete response. Disease-free survival 21.8 vs 10.8 months (HR 0.76) at 5 years or more of follow-up. Final OS 51.7 vs 35.3 months (HR 0.85) did not reach statistical significance.",
+   "source": "Kelly et al · NEJM 2021; final OS ASCO 2025 (checked via OncLive report)",
+   "url": "https://www.onclive.com/view/sustained-dfs-benefit-with-adjuvant-nivolumab-reinforces-soc-role-after-crt-in-esophageal-gej-cancer"
+  },
+  {
+   "id": "ugi-f6",
+   "site": "upper-gi",
+   "kind": "fact",
+   "domain": "Tx",
+   "level": "Ph III",
+   "survival": true,
+   "title": "ESOPEC: perioperative FLOT beat CROSS in resectable oesophageal adenocarcinoma",
+   "detail": "438 patients. 3-year OS 57.4% vs 50.7% (HR 0.70, 95% CI 0.53 to 0.92); median OS 66 vs 37 months. 3-year PFS 51.6% vs 35.0%. Serious adverse events 47.3% vs 41.8%. Squamous cancers were not included, so CROSS remains a standard there.",
+   "source": "Hoeppner et al · NEJM 2025 (checked via ASCO Post report)",
+   "url": "https://ascopost.com/articles/2025/01-january/perioperative-chemotherapy-vs-preoperative-chemoradiotherapy-in-resectable-locally-advanced-esophageal-carcinoma/"
+  },
+  {
+   "id": "ugi-x1",
+   "site": "upper-gi",
+   "kind": "fact",
+   "domain": "Tx",
+   "level": "Ph III",
+   "survival": true,
+   "title": "JCOG1109 NExT: neoadjuvant docetaxel, cisplatin and 5-FU for oesophageal squamous cell carcinoma",
+   "detail": "601 Japanese patients, three arms before surgery. 3-year OS 72.1% with DCF, 68.3% with CF plus 41.4 Gy, 62.6% with CF; DCF vs CF HR 0.68 (95% CI 0.50 to 0.92), chemoradiotherapy vs CF HR 0.84 (not significant). Grade 3 or 4 neutropenia 85% with DCF and febrile neutropenia 16%.",
+   "source": "Kato et al · Lancet 2024 (checked via ASCO Post report)",
+   "url": "https://ascopost.com/articles/2024/06-june/esophageal-cancer-neoadjuvant-triplet-or-doublet-chemotherapy-with-or-without-radiotherapy/"
+  },
+  {
+   "id": "ugi-q4",
+   "site": "upper-gi",
+   "kind": "quiz",
+   "domain": "Tx",
+   "level": "Ph III",
+   "title": "FLOT4: what is FLOT, and what did it add over ECF or ECX for resectable gastric or GEJ adenocarcinoma?",
+   "answer": "Docetaxel 50 mg/m², oxaliplatin 85 mg/m², leucovorin 200 mg/m² and 5-FU 2,600 mg/m² over 24 h, every 2 weeks: 4 cycles before and 4 after surgery. Median OS 50 vs 35 months (HR 0.77, 95% CI 0.63 to 0.94). 716 patients at 38 German hospitals and practices; related serious adverse events 27% in both arms.",
+   "source": "Al-Batran et al · Lancet 2019;393:1948 (abstract)",
+   "url": "https://research.uni-luebeck.de/en/publications/perioperative-chemotherapy-with-fluorouracil-plus-leucovorin-oxal/"
+  },
+  {
+   "id": "ugi-f7",
+   "site": "upper-gi",
+   "kind": "fact",
+   "domain": "Tx",
+   "level": "Ph III",
+   "survival": true,
+   "title": "MATTERHORN: perioperative durvalumab with FLOT improved survival in resectable gastric and GEJ cancer",
+   "detail": "948 patients, stage II to IVA. Durvalumab 1,500 mg with FLOT before and after surgery, then alone. 2-year EFS 67.4% vs 58.5%. Final OS HR 0.78 (95% CI 0.63 to 0.96); 3-year OS 68.6% vs 61.9%.",
+   "source": "Janjigian et al · NEJM 2025;393:217; final OS ESMO 2025 (checked via ASCO Post and OncLive reports)",
+   "url": "https://ascopost.com/articles/2025/12-december/final-overall-survival-confirms-benefit-of-durvalumab-plus-flot-in-resectable-gastric-and-gastroesophageal-junction-adenocarcinomas/"
+  },
+  {
+   "id": "ugi-f8",
+   "site": "upper-gi",
+   "kind": "fact",
+   "domain": "Tx",
+   "level": "Ph III",
+   "survival": true,
+   "title": "CLASSIC: adjuvant capecitabine and oxaliplatin after D2 gastrectomy",
+   "detail": "1,035 patients with stage II to IIIB gastric cancer in Asia. 8 cycles of capecitabine 1,000 mg/m² twice daily on days 1 to 14 and oxaliplatin 130 mg/m² every 3 weeks. 5-year DFS 68% vs 53% (HR 0.58); 5-year OS 78% vs 69% (HR 0.66) vs surgery alone.",
+   "source": "Noh et al · Lancet Oncol 2014;15:1389 (abstract)",
+   "url": "https://ir.ymlib.yonsei.ac.kr/handle/22282913/138326?mode=full"
+  },
+  {
+   "id": "ugi-q5",
+   "site": "upper-gi",
+   "kind": "quiz",
+   "domain": "Tx",
+   "level": "Ph III",
+   "title": "ToGA: HER2-positive advanced gastric or GEJ cancer. What did adding trastuzumab to cisplatin and a fluoropyrimidine achieve?",
+   "answer": "Median OS 13.8 vs 11.1 months (HR 0.74, 95% CI 0.60 to 0.91). 594 patients, HER2-positive by IHC or FISH, 6 cycles of cisplatin with capecitabine or 5-FU every 3 weeks. It made first-line trastuzumab with chemotherapy the standard.",
+   "source": "Bang et al · Lancet 2010;376:687 (abstract)",
+   "url": "https://pure.fujita-hu.ac.jp/en/publications/trastuzumab-in-combination-with-chemotherapy-versus-chemotherapy-/"
+  },
+  {
+   "id": "ugi-f9",
+   "site": "upper-gi",
+   "kind": "fact",
+   "domain": "Tx",
+   "level": "Ph III",
+   "survival": true,
+   "title": "KEYNOTE-811: pembrolizumab with trastuzumab and chemotherapy, first line for HER2-positive disease",
+   "detail": "698 patients. Final OS 20.0 vs 16.8 months (HR 0.80); median PFS 10.0 vs 8.1 months (HR 0.73); response rate 72.6% vs 60.1%. The benefit was in PD-L1 CPS 1 or more (OS HR 0.79); none was seen below CPS 1.",
+   "source": "Janjigian et al · Lancet 2023;402:2197; final OS ESMO 2024 (checked via ASCO Post report)",
+   "url": "https://ascopost.com/articles/2024/10-october/keynote-811-pembrolizumab-combination-in-first-line-setting-improves-overall-survival-in-gastric-cancer/"
+  },
+  {
+   "id": "ugi-f10",
+   "site": "upper-gi",
+   "kind": "fact",
+   "domain": "Tx",
+   "level": "Ph III",
+   "survival": true,
+   "title": "DESTINY-Gastric04: trastuzumab deruxtecan beat ramucirumab and paclitaxel in the second line",
+   "detail": "494 patients whose HER2 positivity was confirmed on a new biopsy after progression on trastuzumab. T-DXd 6.4 mg/kg every 3 weeks. Median OS 14.7 vs 11.4 months (HR 0.70); response rate 44.3% vs 29.1%. Interstitial lung disease 13.9% vs 1.3%, mostly low grade.",
+   "source": "Shitara et al · NEJM 2025 (checked via ASCO Post report)",
+   "url": "https://ascopost.com/articles/2025/06-june/in-second-line-setting-t-dxd-improves-survival-outcomes-in-her2-positive-gastric-or-gastroesophageal-junction-cancer/"
+  },
+  {
+   "id": "ugi-q6",
+   "site": "upper-gi",
+   "kind": "quiz",
+   "domain": "Tx",
+   "level": "Ph III",
+   "title": "CheckMate 649: first-line nivolumab with FOLFOX or XELOX in HER2-negative gastric, GEJ or oesophageal adenocarcinoma. Who benefits?",
+   "answer": "In PD-L1 CPS 5 or more, median OS 14.4 vs 11.1 months (HR 0.71); at 3 years, 21% vs 10% alive. OS HR 0.77 in CPS 1 or more and 0.80 in all 1,581 patients. The benefit was small below CPS 5 (HR 0.94) and below CPS 1 (HR 0.92). The US label now limits this use to PD-L1 1 or more.",
+   "source": "Janjigian et al · Lancet 2021;398:27; 3-year update J Clin Oncol 2024;42:2012; US indication from the Opdivo label (rev 8/2026)",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8436782/"
+  },
+  {
+   "id": "ugi-f11",
+   "site": "upper-gi",
+   "kind": "fact",
+   "domain": "Tx",
+   "level": "Ph III",
+   "survival": true,
+   "title": "SPOTLIGHT: zolbetuximab with mFOLFOX6 for claudin 18.2-positive, HER2-negative disease",
+   "detail": "565 patients; 38% of those screened were CLDN18.2-positive. Median OS 18.23 vs 15.54 months (HR 0.75); PFS 10.61 vs 8.67 months (HR 0.75). Nausea 82% vs 61% and vomiting 67% vs 36%, mostly with the first doses.",
+   "source": "Shitara et al · Lancet 2023;401:1655",
+   "url": "https://www.icm.unicancer.fr/sites/default/files/resources/Docs%20%C3%A0%20t%C3%A9l%C3%A9charger/Publication%202023%20SPOTLIGHT.pdf"
+  },
+  {
+   "id": "ugi-f12",
+   "site": "upper-gi",
+   "kind": "fact",
+   "domain": "Tx",
+   "level": "Ph III",
+   "survival": true,
+   "title": "RAINBOW: ramucirumab with weekly paclitaxel in the second line",
+   "detail": "665 patients. Ramucirumab 8 mg/kg on days 1 and 15 with paclitaxel 80 mg/m² on days 1, 8 and 15 of a 28-day cycle. Median OS 9.6 vs 7.4 months (HR 0.807). Grade 3 or worse neutropenia 41% vs 19%, hypertension 14% vs 2%.",
+   "source": "Wilke et al · Lancet Oncol 2014;15:1224 (abstract)",
+   "url": "https://scholars.mssm.edu/en/publications/ramucirumab-plus-paclitaxel-versus-placebo-plus-paclitaxel-in-pat-2/"
+  },
+  {
+   "id": "ugi-x2",
+   "site": "upper-gi",
+   "kind": "fact",
+   "domain": "Tx",
+   "level": "Ph III",
+   "survival": true,
+   "title": "KEYNOTE-859: pembrolizumab with chemotherapy, first line for HER2-negative gastric or GEJ cancer",
+   "detail": "1,579 patients, with cisplatin and 5-FU or capecitabine and oxaliplatin. Median OS 12.9 vs 11.5 months (HR 0.78) overall, 13.0 vs 11.4 (HR 0.74) in CPS 1 or more, and 15.7 vs 11.8 (HR 0.65) in CPS 10 or more: the higher the CPS, the bigger the gain.",
+   "source": "Rha et al · Lancet Oncol 2023;24:1181 (abstract)",
+   "url": "https://ir.ymlib.yonsei.ac.kr/handle/22282913/197827"
+  },
+  {
+   "id": "ugi-q7",
+   "site": "upper-gi",
+   "kind": "quiz",
+   "domain": "Tx",
+   "level": "Ph III",
+   "title": "RTOG 85-01: locally advanced oesophageal cancer. Chemoradiotherapy or radiotherapy alone?",
+   "answer": "Chemoradiotherapy: 50 Gy in 25 fractions with cisplatin and continuous-infusion 5-FU 1 g/m²/day on days 1 to 4 in weeks 1, 5, 8 and 11. 5-year OS 26% vs 0% with 64 Gy alone. Persistent disease 26% vs 37%. It made definitive chemoradiotherapy the standard for patients not having surgery.",
+   "source": "RTOG 85-01, Cooper et al · JAMA 1999 (abstract)",
+   "url": "https://www.qxmd.com/r/10235156"
+  },
+  {
+   "id": "ugi-f13",
+   "site": "upper-gi",
+   "kind": "fact",
+   "domain": "Tx",
+   "level": "Ph III",
+   "survival": true,
+   "title": "KEYNOTE-590: pembrolizumab with cisplatin and 5-FU, first line for advanced oesophageal cancer",
+   "detail": "749 patients, 73% squamous. Median OS 12.4 vs 9.8 months (HR 0.73) overall; 13.9 vs 8.8 months (HR 0.57) in squamous cancers with CPS 10 or more. Grade 3 or worse treatment-related adverse events 72% vs 68%.",
+   "source": "Sun et al · Lancet 2021;398:759",
+   "url": "https://www.icm.unicancer.fr/sites/default/files/resources/Publication%202021%20KEYNOTE-590.pdf"
+  },
+  {
+   "id": "ugi-f14",
+   "site": "upper-gi",
+   "kind": "fact",
+   "domain": "Tx",
+   "level": "Ph III",
+   "survival": true,
+   "title": "CheckMate 648: nivolumab with chemotherapy, or with ipilimumab, for advanced oesophageal squamous cell carcinoma",
+   "detail": "970 patients. With PD-L1 on 1% or more of tumour cells: median OS 15.4 months with nivolumab and chemotherapy and 13.7 with nivolumab and ipilimumab vs 9.1 with chemotherapy. Overall: 13.2 and 12.7 vs 10.7 months. Grade 3 or 4 treatment-related events 47%, 32% and 36%.",
+   "source": "Doki et al · NEJM 2022;386:449",
+   "url": "https://discovery.ucl.ac.uk/id/eprint/10143133/1/nejmoa2111380.pdf"
   }
  ]
 }

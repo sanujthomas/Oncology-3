@@ -1,7 +1,7 @@
 {
-  "checked": "2026-12-30",
+  "checked": "2027-01-02",
   "note": "Trial of the week: one landmark or practice-relevant trial per tumour-site week. 'weeks' maps each site to the trial shown in its current week; every trial stays in the archive. Figures come from the paper or registry opened; where only a report could be read, the source line says so. Criticisms and the practice verdict are Oncology 3's own view.",
-  "weeks": {"colorectal": "keynote-177", "breast": "destiny-breast04", "lung": "keynote-189"},
+  "weeks": {"colorectal": "keynote-177", "breast": "destiny-breast04", "lung": "keynote-189", "upper-gi": "checkmate-649"},
   "trials": [
     {
       "id": "keynote-177",
@@ -231,6 +231,85 @@
         {"t": "2020 update (ASCO Post report)", "u": "https://ascopost.com/articles/2020/03-march/adding-pembrolizumab-to-pemetrexedplatinum-for-nonsquamous-nsclc/"}
       ],
       "checked": "2026-12-30"
+    },
+    {
+      "id": "checkmate-649",
+      "site": "upper-gi",
+      "name": "CheckMate 649",
+      "drug": "Nivolumab with XELOX or FOLFOX, vs chemotherapy alone",
+      "question": "In untreated advanced HER2-negative gastric, GEJ or oesophageal adenocarcinoma, does adding nivolumab to first-line oxaliplatin-based chemotherapy improve survival, and in whom?",
+      "setting": "Advanced or metastatic, first line",
+      "phase": "Phase 3",
+      "centres": "Multicentre: 175 sites in 29 countries",
+      "design": "Randomised, open-label. Started 1:1:1 with a nivolumab plus ipilimumab arm, then 1:1 once that arm closed to enrolment (its results are reported separately). Stratified by tumour-cell PD-L1 (1% or more vs less), region (Asia vs US and Canada vs rest of world), ECOG 0 vs 1, and XELOX vs FOLFOX. Enrolled March 2017 to April 2019, regardless of PD-L1.",
+      "arms": [
+        "Nivolumab 360 mg every 3 weeks with XELOX, or 240 mg every 2 weeks with FOLFOX, for up to 2 years",
+        "XELOX or FOLFOX alone",
+        "XELOX: capecitabine 1,000 mg/m² twice daily on days 1 to 14 and oxaliplatin 130 mg/m² on day 1, every 3 weeks. FOLFOX: oxaliplatin 85 mg/m², leucovorin 400 mg/m², 5-FU 400 mg/m² bolus and 1,200 mg/m² on days 1 and 2, every 2 weeks"
+      ],
+      "n": "1,581 randomised to the two arms: 789 nivolumab plus chemotherapy, 792 chemotherapy; 955 had PD-L1 CPS 5 or more (473 vs 482)",
+      "inclusion": [
+        "Previously untreated, unresectable advanced or metastatic gastric, GEJ or oesophageal adenocarcinoma",
+        "Any PD-L1 level; tumour tissue available for testing",
+        "Measurable or evaluable disease (RECIST 1.1)",
+        "ECOG performance status 0 or 1, adequate organ function, age 18 or older",
+        "Earlier adjuvant or neoadjuvant treatment allowed if finished at least 6 months before"
+      ],
+      "exclusion": [
+        "Known HER2-positive disease",
+        "Untreated CNS metastases",
+        "Peripheral neuropathy above grade 1",
+        "Active, known or suspected autoimmune disease",
+        "Hepatitis B or C, or known HIV"
+      ],
+      "baseline": [
+        "Median age 62 vs 61 years; men 68% vs 71%",
+        "Asian 24% in both arms",
+        "Gastric 70%, GEJ 16 to 17%, oesophageal adenocarcinoma 13 to 14%",
+        "Signet ring cell carcinoma 17 to 18%; ECOG 1 in 57 to 59%",
+        "PD-L1 CPS 5 or more in 60 to 61%"
+      ],
+      "baselineNote": "All randomised patients, nivolumab plus chemotherapy vs chemotherapy. About 40% had unknown HER2 status because testing was not routine at all sites.",
+      "followup": "Minimum 12.1 months at the primary analysis (median 13.1 vs 11.1 months); minimum 36.2 months at the 3-year update",
+      "endpoints": {
+        "primary": "Overall survival and progression-free survival (blinded central review) in PD-L1 CPS 5 or more",
+        "secondary": "Overall survival in CPS 1 or more, then in all randomised patients (hierarchical); response rate, duration of response, quality of life, safety"
+      },
+      "results": [
+        "CPS 5 or more (primary): median OS 14.4 vs 11.1 months, HR 0.71 (98.4% CI 0.59 to 0.86), p < 0.0001; 12-month OS 57% vs 46%. Median PFS 7.7 vs 6.05 months, HR 0.68 (98% CI 0.56 to 0.81).",
+        "CPS 1 or more: OS HR 0.77 (99.3% CI 0.64 to 0.92). All randomised: OS HR 0.80 (95% CI 0.68 to 0.94), p = 0.0002; PFS HR 0.77 (not formally tested).",
+        "Exploratory: OS HR 0.94 (95% CI 0.78 to 1.13) in CPS below 5 and 0.92 (0.70 to 1.23) in CPS below 1.",
+        "3-year update (CPS 5 or more): OS HR 0.70 (95% CI 0.61 to 0.81); 21% vs 10% alive at 36 months."
+      ],
+      "orr": "CPS 5 or more: 60% vs 45%, complete response 12% vs 7%; median duration of response 9.5 vs 7.0 months.",
+      "ae": [
+        "Grade 3 or 4 treatment-related adverse events 59% vs 44%",
+        "Serious treatment-related adverse events 22% vs 12%",
+        "Treatment-related deaths 16 (2%) vs 4 (under 1%)",
+        "Stopped treatment for treatment-related adverse events 36% vs 24%",
+        "Most common: nausea 39% vs 36%, diarrhoea 28% vs 24%, peripheral neuropathy 24% vs 22%; grade 3 or 4 immune-mediated events in 5% or fewer"
+      ],
+      "interpretation": "The authors conclude that nivolumab with chemotherapy is a potential new standard first-line treatment for advanced gastric, GEJ and oesophageal adenocarcinoma, with superior overall survival, progression-free survival and response in PD-L1 CPS 5 or more and in all randomised patients, and an acceptable safety profile.",
+      "methodology": "A large randomised phase 3 trial with dual primary endpoints and a pre-set hierarchy down to all patients, so the headline result is robust; but it was open-label, and the CPS 5 primary population was chosen during the trial, after tumour-cell PD-L1 had already been used for stratification.",
+      "criticisms": [
+        "Most of the benefit sits in the PD-L1 CPS 5 or more group; below CPS 5 (HR 0.94) and below CPS 1 (HR 0.92) the gain is small and uncertain, so the 'all comers' result is driven by the high-CPS patients.",
+        "The CPS 5 cut-off was chosen mid-trial and CPS prevalence (60%) was higher than in other trials, which makes cross-trial comparison with KEYNOTE-859 (CPS 1 and 10) hard.",
+        "About 40% of patients had unknown HER2 status, so some HER2-positive tumours may have been included.",
+        "Open-label design can bias quality-of-life and adverse-event attribution, though the survival endpoint is objective.",
+        "Only 8% of the chemotherapy arm got later immunotherapy, which is fair for the era but means the trial does not test first-line vs later nivolumab."
+      ],
+      "practice": {
+        "verdict": "Yes",
+        "text": "It made nivolumab with oxaliplatin-based chemotherapy a first-line standard for HER2-negative gastro-oesophageal adenocarcinoma. Because the benefit tracks PD-L1, the current US label now limits it to PD-L1 1 or more, and the case is strongest at CPS 5 or more. Test CPS, HER2, MMR and claudin 18.2 before choosing."
+      },
+      "source": "Janjigian YY et al, Lancet 2021;398:27-40, read in full on PubMed Central. 3-year update (Janjigian YY et al, J Clin Oncol 2024;42:2012-20) from its abstract; current US indication from the Opdivo label (rev 8/2026)",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8436782/",
+      "nct": "NCT02872116",
+      "links": [
+        {"t": "3-year update (J Clin Oncol 2024 abstract)", "u": "https://perfilesycapacidades.javeriana.edu.co/en/publications/first-line-nivolumab-plus-chemotherapy-for-advanced-gastric-gastr/"},
+        {"t": "Opdivo US label (FDA, rev 8/2026)", "u": "https://www.accessdata.fda.gov/drugsatfda_docs/label/2026/125554s138lbl.pdf"}
+      ],
+      "checked": "2027-01-02"
     }
   ]
 }

@@ -1,6 +1,6 @@
 {
  "note": "Drug of the day. Each drug is checked against its FDA label (source line and link). days maps each written tumour site to 7 drug ids, Monday to Sunday; a drug can serve more than one site.",
- "checked": "2026-12-30",
+ "checked": "2027-01-02",
  "drugs": [
   {
    "id": "fluorouracil",
@@ -153,7 +153,7 @@
    "name": "Trastuzumab",
    "cls": "Anti-HER2 monoclonal antibody",
    "dose": "8 mg/kg IV, then 6 mg/kg every 3 weeks; adjuvant for 52 weeks in total",
-   "regimens": "Adjuvant with chemotherapy: 4 mg/kg, then 2 mg/kg weekly for 12 weeks (paclitaxel or docetaxel) or 18 weeks (docetaxel and carboplatin); a week later, 6 mg/kg every 3 weeks to 52 weeks. Metastatic: 4 mg/kg, then 2 mg/kg weekly. Beyond one year adjuvant is not recommended.",
+   "regimens": "Adjuvant with chemotherapy: 4 mg/kg, then 2 mg/kg weekly for 12 weeks (paclitaxel or docetaxel) or 18 weeks (docetaxel and carboplatin); a week later, 6 mg/kg every 3 weeks to 52 weeks. Metastatic: 4 mg/kg, then 2 mg/kg weekly. Beyond one year adjuvant is not recommended. Metastatic gastric or GEJ cancer: 8 mg/kg, then 6 mg/kg every 3 weeks until progression, with cisplatin and capecitabine or 5-FU for 6 cycles.",
    "adjust": "Pharmacokinetics in severe renal impairment, end-stage renal disease or hepatic impairment are unknown.",
    "moa": "Targets HER2 on tumour cells and mediates antibody-dependent cellular cytotoxicity (ADCC).",
    "pd": "Exposure-response is not fully characterised. No clinically relevant effect on QTc.",
@@ -161,7 +161,7 @@
    "ae": "Boxed warning: cardiomyopathy, serious infusion reactions and pulmonary toxicity, and embryo-fetal toxicity (oligohydramnios). Common in adjuvant use: headache, diarrhoea, nausea, chills.",
    "src": "FDA label, Herceptin (rev 05/2026)",
    "url": "https://www.accessdata.fda.gov/drugsatfda_docs/label/2026/103792s5359lbl.pdf",
-   "checked": "2026-12-30"
+   "checked": "2027-01-02"
   },
   {
    "id": "abemaciclib",
@@ -342,6 +342,110 @@
     "bsa"
    ],
    "checked": "2026-12-30"
+  },
+  {
+   "id": "cisplatin",
+   "name": "Cisplatin",
+   "cls": "Platinum compound",
+   "dose": "Upper GI trials (ToGA, KEYNOTE-590): 80 mg/m² IV on day 1 every 3 weeks, with 5-FU or capecitabine",
+   "regimens": "The US label doses are for other cancers: 20 mg/m² daily for 5 days (testis), 75–100 mg/m² every 3–4 weeks (ovary), 50–70 mg/m² every 3–4 weeks (bladder). Hydrate before and for 24 h after, with strong antiemetics; give magnesium as needed.",
+   "adjust": "The label gives no CrCl cut-offs: consider another drug or a lower dose when kidney function is impaired or falls. Before a repeat course, creatinine should be below 1.5 mg/dL and/or BUN below 25 mg/dL.",
+   "moa": "Binds DNA and forms cross-links that block replication and transcription, leading to cell death.",
+   "pk": "Parent drug half-life 20–30 min; about 90% of plasma platinum protein-bound at 3 h. Total clearance 15–16 L/h/m²; renal clearance exceeds creatinine clearance. Platinum stays in tissues for up to 180 days.",
+   "metab": "Mostly non-enzymatic: its chlorine atoms are displaced by water or sulfhydryl groups. 10–40% of platinum is in urine within 24 h, 35–51% within 5 days.",
+   "ae": "Boxed warning: nephrotoxicity, peripheral neuropathy, nausea and vomiting, myelosuppression. Also ototoxicity.",
+   "src": "FDA label, cisplatin injection (Teva, DailyMed, rev 8/2022)",
+   "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=a440f077-46f6-4688-a209-65bce38d1c92",
+   "see": [
+    "crcl",
+    "bsa"
+   ],
+   "checked": "2027-01-02"
+  },
+  {
+   "id": "zolbetuximab",
+   "name": "Zolbetuximab",
+   "cls": "Anti-claudin 18.2 monoclonal antibody",
+   "dose": "800 mg/m² IV first dose, then 600 mg/m² every 3 weeks or 400 mg/m² every 2 weeks",
+   "regimens": "First line with fluoropyrimidine and platinum chemotherapy, for HER2-negative CLDN18.2-positive (75% or more of tumour cells, moderate-to-strong staining) gastric or GEJ adenocarcinoma. Give it before chemotherapy on the same day, starting slowly (first dose 100 mg/m²/h for 30–60 min). Antiemetics (NK1 and/or 5-HT3 blockers) before every infusion.",
+   "adjust": "No dose reduction; interrupt or slow for grade 2 infusion reactions and nausea, stop for grade 3–4 reactions or anaphylaxis. Mild to moderate renal (CrCl 30–89) and mild hepatic impairment did not change clearance.",
+   "moa": "Binds claudin 18.2 and kills CLDN18.2-positive cells by antibody-dependent cellular cytotoxicity and complement-dependent cytotoxicity.",
+   "pd": "Exposure-response for efficacy and safety not fully characterised.",
+   "pk": "Dose-proportional from 33 to 1,000 mg/m². Steady state by 18 weeks. Vss 14.0 L; clearance 0.013 L/h; half-life 41 days.",
+   "metab": "Expected to be broken down into small peptides and amino acids.",
+   "ae": "Nausea (82% with mFOLFOX6 vs 61%) and vomiting (67% vs 36%), grade 3–4 in about 16%, mostly with the first doses. Hypersensitivity and infusion reactions, including anaphylaxis: watch for 2 h after.",
+   "src": "FDA label, Vyloy (DailyMed, rev 8/2026)",
+   "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=e7695a21-abb6-47ac-93f8-0ece5a9c4409",
+   "see": [
+    "bsa"
+   ],
+   "checked": "2027-01-02"
+  },
+  {
+   "id": "paclitaxel",
+   "name": "Paclitaxel",
+   "cls": "Taxane (microtubule stabiliser)",
+   "dose": "US label: 135–175 mg/m² IV over 3 h every 3 weeks (ovary, breast)",
+   "regimens": "Premedicate: dexamethasone 20 mg orally 12 and 6 h before, diphenhydramine 50 mg IV and cimetidine 300 mg or ranitidine 50 mg IV 30–60 min before. Upper GI regimens come from the trials: 50 mg/m² weekly with carboplatin and radiotherapy (CROSS); 80 mg/m² on days 1, 8 and 15 of 28 with ramucirumab (RAINBOW).",
+   "adjust": "Do not give with neutrophils below 1,500/mm³. After neutrophils below 500/mm³ for 7 days or more, or severe neuropathy, cut later doses by 20%. The label has a dose table for hepatic impairment: check it before dosing.",
+   "moa": "Promotes microtubule assembly and stabilises microtubules against depolymerisation, disrupting mitosis.",
+   "pk": "Half-life about 13–53 h and clearance 12–24 L/h/m², depending on dose and infusion time. Vss 227–688 L/m² (24-h infusion). 89–98% protein-bound. Non-linear with the 3-h infusion: a 30% higher dose raised AUC by 89%.",
+   "metab": "Mainly CYP2C8 (to 6α-hydroxypaclitaxel), some CYP3A4. About 71% of a dose in faeces and 14% in urine over 5 days.",
+   "ae": "Boxed warning: anaphylaxis and severe hypersensitivity (2–4%, some fatal despite premedication); severe neutropenia. Common alone: neutropenia, alopecia (87%), anaemia, peripheral neuropathy and myalgia (60%), nausea and vomiting.",
+   "src": "FDA label, paclitaxel injection (Hospira, Pfizer labeling, effective 3/2025)",
+   "url": "https://labeling.pfizer.com/ShowLabeling.aspx?id=4559",
+   "see": [
+    "bsa"
+   ],
+   "checked": "2027-01-02"
+  },
+  {
+   "id": "docetaxel",
+   "name": "Docetaxel",
+   "cls": "Taxane (microtubule inhibitor)",
+   "dose": "Gastric: 75 mg/m² IV over 1 h with cisplatin 75 mg/m² on day 1 and 5-FU 750 mg/m²/day for 5 days, every 3 weeks",
+   "regimens": "FLOT (from the FLOT4 trial, not the label): 50 mg/m² with oxaliplatin, leucovorin and 5-FU every 2 weeks. Premedicate with dexamethasone 8 mg twice daily for 3 days from the day before.",
+   "adjust": "Avoid if bilirubin is above ULN, or AST/ALT above 1.5 × ULN with ALP above 2.5 × ULN. Neutrophils must be above 1,500/mm³. Gastric regimen: after febrile or prolonged neutropenia despite G-CSF, 75 → 60 mg/m², then 45 mg/m². Consider a 50% lower dose with strong CYP3A4 inhibitors.",
+   "moa": "A microtubule inhibitor.",
+   "metab": "Metabolised by CYP3A4, so inhibitors, inducers and substrates of CYP3A4 can change its exposure.",
+   "ae": "Boxed warning: treatment-related deaths (higher with abnormal liver tests and higher doses), hepatotoxicity, neutropenia, hypersensitivity (polysorbate 80), fluid retention. Common: infections, neutropenia, neuropathy, dysgeusia, nail changes, mucositis, alopecia, myalgia.",
+   "src": "FDA label, docetaxel injection (DailyMed, rev 11/2023)",
+   "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=0e0f06bd-d190-45da-be8b-062e8de01970",
+   "see": [
+    "bsa"
+   ],
+   "checked": "2027-01-02"
+  },
+  {
+   "id": "ramucirumab",
+   "name": "Ramucirumab",
+   "cls": "Anti-VEGFR2 monoclonal antibody",
+   "dose": "Gastric: 8 mg/kg IV every 2 weeks, alone or with weekly paclitaxel (given first)",
+   "regimens": "NSCLC: 10 mg/kg every 3 weeks with docetaxel, or every 2 weeks with erlotinib. Colorectal: 8 mg/kg every 2 weeks with FOLFIRI. HCC with AFP 400 ng/mL or more: 8 mg/kg every 2 weeks. Premedicate with an IV H1 blocker.",
+   "adjust": "Proteinuria 2 g/24 h or more: withhold, then resume at 6 mg/kg (from 8); stop above 3 g/24 h. Hold for uncontrolled hypertension and 28 days before elective surgery. CrCl 15–89 and mild to moderate hepatic impairment: no change.",
+   "moa": "Binds VEGFR2 and blocks VEGF-A, VEGF-C and VEGF-D, inhibiting endothelial proliferation, migration and angiogenesis.",
+   "pk": "Vss 5.4 L; clearance 0.015 L/h; half-life 14 days; steady state by about 12 weeks. Dose-proportional from 8 mg/kg.",
+   "metab": "An antibody; no clinically meaningful interaction with paclitaxel, docetaxel, irinotecan or erlotinib.",
+   "ae": "Bleeding, GI perforation, arterial thrombosis, hypertension, proteinuria, poor wound healing, PRES. Common with paclitaxel (30% or more): fatigue, neutropenia, diarrhoea, epistaxis.",
+   "src": "FDA label, Cyramza (Lilly US prescribing information, rev 8/2025)",
+   "url": "https://pi.lilly.com/us/cyramza-pi.pdf?s=pi",
+   "checked": "2027-01-02"
+  },
+  {
+   "id": "tislelizumab",
+   "name": "Tislelizumab",
+   "cls": "Anti-PD-1 monoclonal antibody",
+   "dose": "200 mg IV every 3 weeks (or 150 mg every 2 weeks, 300 mg every 4 weeks, 400 mg every 6 weeks)",
+   "regimens": "First line with chemotherapy for oesophageal squamous cell carcinoma and HER2-negative gastric or GEJ adenocarcinoma, both with PD-L1 1 or more; alone for previously treated ESCC. Also with zanidatamab and chemotherapy for HER2-positive disease. Until progression or unacceptable toxicity.",
+   "adjust": "No dose reduction; withhold or stop for immune-mediated reactions. Mild to moderate renal (CrCl 30 or more) and hepatic impairment did not change pharmacokinetics.",
+   "moa": "Binds PD-1 and blocks its interaction with PD-L1 and PD-L2, releasing the anti-tumour immune response.",
+   "pd": "Exposure-response and the time course of response not fully characterised.",
+   "pk": "Dose-proportional from 0.5 to 10 mg/kg. Steady state after about 12 weeks (2.1-fold accumulation). Vss 6.42 L; clearance 0.153 L/day; half-life 24 days.",
+   "metab": "An antibody; the label describes no CYP metabolism.",
+   "ae": "Immune-mediated pneumonitis, colitis, hepatitis, endocrinopathies, nephritis and skin reactions, which can be fatal; infusion reactions. With chemotherapy: low blood counts, nausea, fatigue, poor appetite, raised AST and ALT.",
+   "src": "FDA label, Tevimbra (rev 8/2026)",
+   "url": "https://www.accessdata.fda.gov/drugsatfda_docs/label/2026/761232s018lbl.pdf",
+   "checked": "2027-01-02"
   }
  ],
  "days": {
@@ -371,6 +475,15 @@
    "osimertinib",
    "pembrolizumab",
    "etoposide"
+  ],
+  "upper-gi": [
+   "cisplatin",
+   "zolbetuximab",
+   "paclitaxel",
+   "docetaxel",
+   "trastuzumab",
+   "ramucirumab",
+   "tislelizumab"
   ]
  }
 }
